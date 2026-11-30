@@ -9,8 +9,9 @@ import { ProcedureIcon } from '@/components/ui/ProcedureIcon';
 import { CheckCircle2, PhoneCall, FileCheck2, Undo2 } from 'lucide-react';
 import { useLang } from '@/i18n';
 import { submitLead, track } from '@/lib/api';
-import { attribution, trackLead } from '@/lib/analytics';
+import { attribution, trackLead, newEventId } from '@/lib/analytics';
 import { Seo } from '@/site/Seo';
+import { FormConsent } from '@/site/FormConsent';
 import { PageHero } from '@/site/PageHero';
 import { useContent, imgSrc } from '@/lib/content';
 import { Button } from '@/components/ui/Button';
@@ -37,14 +38,17 @@ export default function ForDoctors() {
     e.preventDefault();
     setState('sending');
     try {
+      const eventId = newEventId('lead');
       await submitLead({
         type: 'referral',
+        event_id: eventId,
+        page: window.location.pathname,
         name: f.docName,
         phone: f.docPhone,
         payload: { specialty: f.docSpecialty, city: f.docCity, patient: f.patientName, patientPhone: f.patientPhone, summary: f.summary, urgency: f.urgency, lang, ...attribution() },
       });
       track('form');
-      trackLead('referral');
+      trackLead('referral', eventId);
       try {
         localStorage.setItem('aes-referrer', JSON.stringify({ docName: f.docName, docSpecialty: f.docSpecialty, docPhone: f.docPhone, docCity: f.docCity }));
       } catch {
@@ -64,7 +68,7 @@ export default function ForDoctors() {
   const L2 = (x) => L(x);
   return (
     <>
-      <Seo title={t('nav.doctors')} description={t('doctorsBand.sub')} />
+      <Seo page="for-doctors" />
       <PageHero className="!pb-14 !pt-32 sm:!pb-16 sm:!pt-36" eyebrow={t('nav.doctors')} title={t('doctorsBand.title')} sub={t('doctorsBand.sub')} />
 
       {/* 1. The form, first thing on the page */}
@@ -110,6 +114,7 @@ export default function ForDoctors() {
                     <span className="mb-2 block text-sm font-medium text-deep/80">{t('refer.urgency')}</span>
                     <Segmented name="urgency" value={f.urgency} onChange={set('urgency')} options={[['routine', t('refer.routine')], ['soon', t('refer.soon')], ['urgent', t('refer.urgent')]]} />
                   </div>
+                  <FormConsent referral className="sm:col-span-2" />
                   {state === 'error' && <p className="text-sm text-[#B8461A] sm:col-span-2">{t('book.error')}</p>}
                   <Button type="submit" size="lg" className="sm:col-span-2 sm:justify-self-start" disabled={state === 'sending'}>
                     {state === 'sending' ? t('cta.sending') : t('cta.refer')}

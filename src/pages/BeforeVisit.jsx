@@ -50,7 +50,7 @@ export default function BeforeVisit() {
 
   return (
     <>
-      <Seo title={title} description={sub} />
+      <Seo page="before-your-visit" title={title} description={sub} />
       <div className="print:hidden">
         <PageHero eyebrow={en ? 'Patient guide' : 'دليل المريض'} title={title} sub={sub}>
           <div className="flex flex-wrap gap-3">

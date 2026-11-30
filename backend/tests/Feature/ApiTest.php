@@ -173,4 +173,42 @@ class ApiTest extends TestCase
         $this->post('/setup?token=test-setup-token-0123456789', ['email' => 'Doc@Clinic.test', 'password' => 'longpassword1'])->assertOk()->assertSee('Admin created');
         $this->assertTrue(User::where('email', 'doc@clinic.test')->exists());
     }
+
+    public function test_meta_conversions_api_is_off_without_token(): void
+    {
+        Http::fake();
+        DB::table('settings')->insert(['k' => 'meta_pixel_id', 'v' => '123456789012345']);
+        $this->postJson('/api/lead', ['type' => 'booking', 'name' => 'Sara', 'phone' => '01001234567', 'event_id' => 'lead_abc12345'])->assertCreated();
+        Http::assertNothingSent();
+    }
+
+    public function test_meta_conversions_api_sends_lead_and_contact_without_personal_data(): void
+    {
+        Http::fake(['graph.facebook.com/*' => Http::response(['events_received' => 1])]);
+        config(['services.meta.capi_token' => 'test-token', 'services.meta.test_event_code' => 'TEST123']);
+        DB::table('settings')->insert(['k' => 'meta_pixel_id', 'v' => '123456789012345']);
+
+        $this->withCredentials()->withUnencryptedCookie('_fbp', 'fb.1.1700000000000.123456789')
+            ->postJson('/api/lead', ['type' => 'referral', 'name' => 'Dr Sara', 'phone' => '01001234567', 'event_id' => 'lead_abc12345', 'page' => '/for-doctors', 'payload' => ['summary' => 'private']])
+            ->assertCreated();
+        $this->postJson('/api/event', ['type' => 'whatsapp', 'page' => '/procedures/avm', 'event_id' => 'contact_xyz98765'])->assertCreated();
+        $this->postJson('/api/event', ['type' => 'map', 'page' => '/'])->assertCreated();
+
+        Http::assertSentCount(2);
+        Http::assertSent(function ($req) {
+            $e = $req['data'][0];
+            $json = json_encode($req->data());
+
+            return str_contains($req->url(), '/123456789012345/events') && $e['event_name'] === 'Lead' && $e['event_id'] === 'lead_abc12345'
+                && $e['custom_data'] === ['content_category' => 'referral'] && $e['user_data']['fbp'] === 'fb.1.1700000000000.123456789'
+                && str_ends_with($e['event_source_url'], '/for-doctors') && $req['test_event_code'] === 'TEST123' && $req['access_token'] === 'test-token'
+                && ! str_contains($json, '01001234567') && ! str_contains($json, 'Dr Sara') && ! str_contains($json, 'private');
+        });
+        Http::assertSent(fn ($req) => $req['data'][0]['event_name'] === 'Contact' && $req['data'][0]['event_id'] === 'contact_xyz98765');
+    }
+
+    public function test_sitemap_lists_legal_pages(): void
+    {
+        $this->get('/sitemap.xml')->assertOk()->assertSee('/privacy</loc>', false)->assertSee('/en/terms</loc>', false);
+    }
 }

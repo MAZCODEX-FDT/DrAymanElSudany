@@ -79,7 +79,9 @@ The site goes in two folders: the built React site in `public_html`, and the Lar
    4–5 star reviews refresh once a week (or press "Refresh Google reviews now").
 9. **Analytics (optional):** paste the GA4 Measurement ID (`G-…`) and/or Meta Pixel ID into Settings. Page views, WhatsApp/call taps
    (`click_whatsapp`, `click_call`, Pixel `Contact`) and bookings (`generate_lead`, Pixel `Lead`) are sent with the procedure slug and the
-   first page of the visit; no patient details are sent. Bookings also store landing page and source, shown in dashboard Analytics.
+   first page of the visit; no patient details are sent. Bookings also store landing page and UTM source, shown in dashboard Analytics.
+   For the server-side copy of `Lead` and `Contact` (Meta Conversions API, deduplicated with the Pixel), put `META_CAPI_TOKEN` in `.env`.
+   Full steps, the event table and the UTM link rules for the team: [`docs/TRACKING-AND-UTM.md`](docs/TRACKING-AND-UTM.md).
 10. **Bookings to the clinic WhatsApp:** after sending the form the visitor gets a "send on WhatsApp" button with the booking
    summary. For automatic delivery without the visitor, fill the `WHATSAPP_CLOUD_*` lines in `.env` (WhatsApp Business Cloud API
    token, phone number ID, the clinic number, and an approved template with 5 body parameters: type, name, phone, reason, preferred day).
@@ -96,6 +98,8 @@ uploads are checked to be real images and `uploads/.htaccess` blocks scripts the
 - Doctor's review of every medical text in `src/data/procedures.js`, `src/data/faqs.js`, `src/data/content.js`.
 - Domain, and final colour approval in the brand guide.
 - Doctor's review of `src/data/visitGuide.js` (before-your-visit guide, fasting times) and `src/data/articles.js`.
+- Legal review of the privacy policy and terms of use in `src/data/legal.js` (pages `/privacy` and `/terms`; bump `legalUpdated` on every change).
+- Meta Business account: Pixel ID → dashboard Settings, Conversions API token → `.env` (see `docs/TRACKING-AND-UTM.md`).
 
 ## Project map
 
@@ -113,6 +117,8 @@ public/
   .htaccess        HTTPS, /api → Laravel, everything else → React, caching
 backend/           Laravel API: routes/web.php, app/Http/Controllers/Api, config/clinic.php (tables and columns
                    the dashboard may edit), database/migrations, tests/Feature/ApiTest.php
+src/data/seo.js              per-page SEO titles, descriptions and keywords (table: docs/SEO-KEYWORDS.md, `npm run seo:table`)
+src/data/legal.js            privacy policy and terms of use text
 scripts/seo-files.mjs        sitemap.xml + robots.txt after build
 scripts/package-bluehost.sh  the two zips to upload
 ```

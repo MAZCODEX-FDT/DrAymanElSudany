@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Log;
 /** Live sitemap from the database, and Google Search Console file verification set from the dashboard. */
 class SeoController extends Controller
 {
-    private const PAGES = ['/', '/about', '/procedures', '/for-doctors', '/faq', '/contact', '/book', '/before-your-visit', '/articles'];
+    private const PAGES = ['/', '/about', '/procedures', '/for-doctors', '/faq', '/contact', '/book', '/before-your-visit', '/articles', '/privacy', '/terms'];
 
     public function sitemap(Request $request): Response
     {

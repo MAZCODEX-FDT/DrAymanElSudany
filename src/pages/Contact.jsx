@@ -26,7 +26,7 @@ export default function Contact() {
 
   return (
     <>
-      <Seo title={t('nav.contact')} description={t('contact.sub')} />
+      <Seo page="contact" />
       <PageHero eyebrow={t('contact.eyebrow')} title={t('contact.title')} sub={t('contact.sub')} />
 
       <section className="bg-linen py-20 sm:py-24">

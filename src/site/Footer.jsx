@@ -92,9 +92,17 @@ export function Footer() {
           <Emblem variant="tonal" className="absolute start-1/2 top-0 h-full w-auto -translate-x-1/2 rtl:translate-x-1/2" />
         </div>
         <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-linen/65 md:flex-row md:items-center md:justify-between">
-          <p>
-            © {year} {t('brand.fullName')}. {t('footer.rights')}.
-          </p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <p>
+              © {year} {t('brand.fullName')}. {t('footer.rights')}.
+            </p>
+            <Link to={to('/privacy')} className="inline-flex min-h-11 items-center hover:text-amber-soft">
+              {t('footer.privacy')}
+            </Link>
+            <Link to={to('/terms')} className="inline-flex min-h-11 items-center hover:text-amber-soft">
+              {t('footer.terms')}
+            </Link>
+          </div>
           <p className="max-w-xl">{t('footer.disclaimer')}</p>
           <p>
             {t('footer.built')}{' '}

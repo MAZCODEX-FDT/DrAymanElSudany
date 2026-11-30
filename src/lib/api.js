@@ -1,7 +1,7 @@
 // Data layer. Talks to the Laravel API at /api/... (Bluehost). If the API is not reachable
 // (local preview, design review) it falls back to demo data kept in localStorage.
 import { db, save, nextId, GOOGLE_SAMPLE } from './demo';
-import { trackAction } from './analytics';
+import { trackAction, newEventId } from './analytics';
 
 const FORCE_DEMO = import.meta.env.VITE_DEMO === '1';
 const BASE = import.meta.env.VITE_API_BASE || '/api';
@@ -158,8 +158,9 @@ export const publicTestimonials = () => call('GET', 'public-testimonials', {}, (
 
 /** Click tracking (WhatsApp, call, map, form). Fire and forget. */
 export function track(type, page = window.location.pathname) {
-  trackAction(type, page);
-  call('POST', 'event', { body: { type, page } }, () => {
+  const event_id = newEventId(type);
+  trackAction(type, page, event_id);
+  call('POST', 'event', { body: { type, page, event_id } }, () => {
     db().events.push({ id: nextId(), type, page, created_at: now() });
     save();
     return { ok: true };

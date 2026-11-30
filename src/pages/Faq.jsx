@@ -49,7 +49,7 @@ export default function Faq() {
 
   return (
     <>
-      <Seo title={t('nav.faq')} description={t('faq.title')} jsonLd={jsonLd} />
+      <Seo page="faq" jsonLd={jsonLd} />
       <PageHero eyebrow={t('faq.eyebrow')} title={t('faq.title')} />
       <section ref={top} className="bg-linen py-16 sm:py-24">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 lg:grid-cols-12">

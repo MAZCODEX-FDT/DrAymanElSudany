@@ -7,7 +7,8 @@
     "dev": "vite",
     "dev:demo": "VITE_DEMO=1 vite",
     "build": "vite build && node scripts/seo-files.mjs && node scripts/seed-content.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "seo:table": "node scripts/seo-table.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

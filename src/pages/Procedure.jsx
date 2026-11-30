@@ -53,7 +53,7 @@ export default function Procedure() {
 
   return (
     <>
-      <Seo title={L(p.title)} description={L(p.short)} jsonLd={jsonLd} />
+      <Seo page="procedure" slug={p.slug} title={L(p.title)} description={L(p.short)} jsonLd={jsonLd} />
       <PageHero eyebrow={t('procedures.eyebrow')} title={L(p.title)} sub={L(p.short)} image={p.image} imageAlt={L(p.title)}>
         <Button href={whatsappHref(s, lang, waText)} target="_blank" rel="noopener" onClick={() => track('whatsapp')} variant="amber" size="lg">
           <WhatsAppIcon size={20} /> {t('cta.whatsapp')}

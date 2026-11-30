@@ -213,6 +213,8 @@ export const strings = {
       en: 'This content is for awareness and does not replace a medical consultation. Every case is assessed individually.',
     },
     built: { ar: 'تصميم وتطوير', en: 'Designed & built by' },
+    privacy: { ar: 'سياسة الخصوصية', en: 'Privacy policy' },
+    terms: { ar: 'شروط الاستخدام', en: 'Terms of use' },
   },
   about: {
     eyebrow: { ar: 'عن الدكتور', en: 'About the doctor' },

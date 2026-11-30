@@ -3,14 +3,22 @@
 
 const ATTR = 'aes-attr';
 
-/** Remember how this visit started (first page, referrer, utm tags) so a booking can say what brought it. */
+// UTM conventions (docs/UTM.md): lowercase, words joined by hyphens, e.g.
+// ?utm_source=facebook&utm_medium=paid-social&utm_campaign=2026-12_awareness_stroke-signs&utm_content=reel-01
+const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+const clean = (v) => v.trim().toLowerCase().replace(/\s+/g, '-').slice(0, 80);
+
+/** Remember how this visit started (first page, referrer, utm tags, ad click ids) so a booking can say what brought it. */
 export function captureAttribution() {
   try {
     if (sessionStorage.getItem(ATTR)) return;
     const q = new URLSearchParams(window.location.search);
     const ref = document.referrer && !document.referrer.startsWith(window.location.origin) ? new URL(document.referrer).hostname : '';
     const a = { landing: window.location.pathname, referrer: ref };
-    for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) if (q.get(k)) a[k] = q.get(k).slice(0, 80);
+    for (const k of UTM) if (q.get(k)) a[k] = clean(q.get(k));
+    // Ads tagged only by the platform still get a source: Meta adds fbclid, Google Ads adds gclid.
+    if (!a.utm_source && q.get('fbclid')) Object.assign(a, { utm_source: 'facebook', utm_medium: 'paid-social' });
+    if (!a.utm_source && q.get('gclid')) Object.assign(a, { utm_source: 'google', utm_medium: 'cpc' });
     sessionStorage.setItem(ATTR, JSON.stringify(a));
   } catch {
     /* optional */
@@ -22,6 +30,12 @@ export function attribution() {
   } catch {
     return {};
   }
+}
+
+/** One id per Pixel event, sent to both the browser Pixel and the server (Conversions API) so Meta counts it once. */
+export function newEventId(prefix = 'ev') {
+  const rnd = window.crypto?.randomUUID ? window.crypto.randomUUID().replace(/-/g, '') : Math.random().toString(36).slice(2) + Date.now().toString(36);
+  return `${prefix}_${rnd}`.slice(0, 64);
 }
 
 const procedureOf = (path) => (path.match(/\/procedures\/([a-z0-9-]+)/) || [])[1];
@@ -79,22 +93,22 @@ export function pageView(path) {
   }
 }
 
-/** WhatsApp, call and map taps. */
-export function trackAction(type, path = window.location.pathname) {
+/** WhatsApp, call and map taps. `eventId` matches the server-side Contact event. */
+export function trackAction(type, path = window.location.pathname, eventId) {
   try {
     window.gtag?.('event', `click_${type}`, { page_path: path, procedure: procedureOf(path), landing: attribution().landing });
-    if (type === 'whatsapp' || type === 'call') window.fbq?.('track', 'Contact', { method: type });
+    if (type === 'whatsapp' || type === 'call') window.fbq?.('track', 'Contact', { content_category: type }, eventId ? { eventID: eventId } : undefined);
   } catch {
     /* optional */
   }
 }
 
-/** A booking or referral form was sent. */
-export function trackLead(kind) {
+/** A booking or referral form was sent. `eventId` matches the server-side Lead event. */
+export function trackLead(kind, eventId) {
   try {
     const a = attribution();
     window.gtag?.('event', 'generate_lead', { form: kind, landing: a.landing, procedure: procedureOf(a.landing || ''), source: a.utm_source || a.referrer || 'direct' });
-    window.fbq?.('track', 'Lead', { content_category: kind });
+    window.fbq?.('track', 'Lead', { content_category: kind }, eventId ? { eventID: eventId } : undefined);
   } catch {
     /* optional */
   }
