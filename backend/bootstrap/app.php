@@ -20,6 +20,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->validateCsrfTokens(except: ['api/*']);
         // Signed-out API calls get 401 JSON (the React dashboard shows its own sign-in), never a redirect.
         $middleware->redirectGuestsTo(fn () => null);
+        // Meta's own Pixel cookies are read as-is by the Conversions API (App\Services\MetaConversions).
+        $middleware->encryptCookies(except: ['_fbp', '_fbc']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // The React app reads { error: "..." } from every failed API call.

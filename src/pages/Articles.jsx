@@ -40,7 +40,7 @@ export default function Articles() {
 
   return (
     <>
-      <Seo title={title} description={sub} />
+      <Seo page="articles" title={title} description={sub} />
       <PageHero eyebrow={en ? 'Articles' : 'مقالات'} title={title} sub={sub} />
       <section className="bg-linen py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6">

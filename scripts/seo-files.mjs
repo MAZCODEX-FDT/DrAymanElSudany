@@ -8,7 +8,7 @@ if (!process.env.SITE_URL) console.warn('[seo-files] SITE_URL not set; using htt
 
 // Static copy for hosts without PHP (GitHub Pages). On Bluehost, /sitemap.xml is served live by api/sitemap.php from the database.
 const { procedures, articles } = seedContent();
-const paths = ['/', '/about', '/procedures', ...procedures.map((p) => `/procedures/${p.slug}`), '/for-doctors', '/faq', '/contact', '/book', '/before-your-visit', '/articles', ...articles.map((a) => `/articles/${a.slug}`)];
+const paths = ['/', '/about', '/procedures', ...procedures.map((p) => `/procedures/${p.slug}`), '/for-doctors', '/faq', '/contact', '/book', '/before-your-visit', '/articles', ...articles.map((a) => `/articles/${a.slug}`), '/privacy', '/terms'];
 const today = new Date().toISOString().slice(0, 10);
 const url = (p) => {
   const ar = `${site}${p}`;

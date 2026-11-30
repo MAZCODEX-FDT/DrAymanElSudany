@@ -38,7 +38,7 @@ export default function Article() {
 
   return (
     <>
-      <Seo title={L(a.title)} description={L(a.excerpt) || plainText(L(a.body)).slice(0, 155)} jsonLd={jsonLd} />
+      <Seo page="article" slug={a.slug} title={L(a.title)} description={L(a.excerpt) || plainText(L(a.body)).slice(0, 155)} jsonLd={jsonLd} />
       <PageHero eyebrow={L(a.category)} title={L(a.title)} sub={L(a.excerpt)} />
       <article className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-6">

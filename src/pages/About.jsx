@@ -24,7 +24,7 @@ export default function About() {
 
   return (
     <>
-      <Seo title={t('nav.about')} description={intro} />
+      <Seo page="about" description={intro} />
       <PageHero eyebrow={t('about.eyebrow')} title={t('about.title')} sub={intro} image={photo?.url} imageAlt={photo ? L(photo.alt) : ''} />
 
       {about.statement && L(about.statement.body) && (

@@ -12,7 +12,7 @@ export default function ProceduresIndex() {
   const { procedures } = useContent();
   return (
     <>
-      <Seo title={t('nav.procedures')} description={t('procedures.sub')} />
+      <Seo page="procedures" />
       <PageHero eyebrow={t('procedures.eyebrow')} title={t('procedures.title')} sub={t('procedures.sub')} />
       <section className="bg-deep-900 on-dark min-h-[50vh] py-20">
         <AnimatedContent stagger={0.1} className="mx-auto grid max-w-7xl gap-5 px-6 sm:grid-cols-2 lg:grid-cols-3">

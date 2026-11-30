@@ -15,6 +15,7 @@ const Book = lazy(() => import('@/pages/Book'));
 const BeforeVisit = lazy(() => import('@/pages/BeforeVisit'));
 const Articles = lazy(() => import('@/pages/Articles'));
 const Article = lazy(() => import('@/pages/Article'));
+const Legal = lazy(() => import('@/pages/Legal'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 const Dashboard = lazy(() => import('@/dashboard/DashboardApp'));
 
@@ -34,6 +35,8 @@ function siteRoutes(prefix) {
       <Route path="before-your-visit" element={<BeforeVisit />} />
       <Route path="articles" element={<Articles />} />
       <Route path="articles/:slug" element={<Article />} />
+      <Route path="privacy" element={<Legal kind="privacy" />} />
+      <Route path="terms" element={<Legal kind="terms" />} />
       <Route path="*" element={<NotFound />} />
     </Route>
   );

@@ -28,6 +28,14 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    // Meta Pixel + Conversions API (see App\Services\MetaConversions). The Pixel ID normally comes from Dashboard > Settings.
+    'meta' => [
+        'pixel_id' => env('META_PIXEL_ID', ''),
+        'capi_token' => env('META_CAPI_TOKEN', ''),
+        'test_event_code' => env('META_TEST_EVENT_CODE', ''),
+        'graph_version' => env('META_GRAPH_VERSION', 'v21.0'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

@@ -4,9 +4,10 @@ import { useLang } from '@/i18n';
 import { useSettings, whatsappHref } from '@/lib/settings';
 import { useContent, imgSrc } from '@/lib/content';
 import { submitLead, track } from '@/lib/api';
-import { attribution, trackLead } from '@/lib/analytics';
+import { attribution, trackLead, newEventId } from '@/lib/analytics';
 import { Link } from 'react-router-dom';
 import { Seo } from '@/site/Seo';
+import { FormConsent } from '@/site/FormConsent';
 import { PageHero } from '@/site/PageHero';
 import { Button } from '@/components/ui/Button';
 import { Field, Input, Select, Textarea, Segmented } from '@/components/ui/Form';
@@ -39,9 +40,10 @@ export default function Book() {
     e.preventDefault();
     setState('sending');
     try {
-      await submitLead({ type: 'booking', name: form.name, phone: form.phone, payload: { relation: form.relation, reason: form.reason, preferred: form.preferred, notes: form.notes, hasScans: form.hasScans, lang, ...attribution() } });
+      const eventId = newEventId('lead');
+      await submitLead({ type: 'booking', name: form.name, phone: form.phone, event_id: eventId, page: window.location.pathname, payload: { relation: form.relation, reason: form.reason, preferred: form.preferred, notes: form.notes, hasScans: form.hasScans, lang, ...attribution() } });
       track('form');
-      trackLead('booking', form.reason);
+      trackLead('booking', eventId);
       setState('done');
     } catch {
       setState('error');
@@ -50,7 +52,7 @@ export default function Book() {
 
   return (
     <>
-      <Seo title={t('nav.book')} description={t('book.sub')} />
+      <Seo page="book" />
       <PageHero eyebrow={t('book.eyebrow')} title={t('book.title')} sub={t('book.sub')} image={media.book?.url} imageAlt={media.book ? L(media.book.alt) : ''} />
       <section className="bg-linen py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-12">
@@ -104,6 +106,7 @@ export default function Book() {
                     <input type="checkbox" checked={form.hasScans} onChange={set('hasScans')} className="h-5 w-5 accent-[#1B2D8F]" />
                     {t('book.hasScans')}
                   </label>
+                  <FormConsent className="sm:col-span-2" />
                   {state === 'error' && <p className="text-sm text-[#B8461A] sm:col-span-2">{t('book.error')}</p>}
                   <div className="flex flex-wrap gap-3 sm:col-span-2">
                     <Button type="submit" size="lg" disabled={state === 'sending'}>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Services\GoogleReviews;
+use App\Services\MetaConversions;
 use App\Services\Notifier;
 use App\Support\Rows;
 use App\Support\Settings;
@@ -48,7 +49,7 @@ class PublicController extends Controller
         return response()->json($google->get());
     }
 
-    public function lead(Request $request, Notifier $notifier): JsonResponse
+    public function lead(Request $request, Notifier $notifier, MetaConversions $meta): JsonResponse
     {
         $type = in_array($request->input('type'), ['booking', 'referral', 'contact'], true) ? $request->input('type') : 'contact';
         $name = trim((string) $request->input('name', ''));
@@ -66,17 +67,22 @@ class PublicController extends Controller
             'status' => 'open',
         ]));
         $notifier->newLead($type, $name, $phone, $payload);
+        // Server-side copy of the browser Pixel's Lead event; only the form kind, never what was written in it.
+        $meta->send($request, 'Lead', $request->input('event_id'), $request->input('page'), ['content_category' => $type]);
 
         return response()->json(['ok' => true, 'id' => $row['id']], 201);
     }
 
-    public function event(Request $request): JsonResponse
+    public function event(Request $request, MetaConversions $meta): JsonResponse
     {
         $type = $request->input('type');
         if (! in_array($type, ['whatsapp', 'call', 'map', 'form'], true)) {
             return response()->json(['error' => 'bad type'], 422);
         }
         Rows::insert('events', ['type' => $type, 'page' => mb_substr((string) $request->input('page', ''), 0, 190)]);
+        if ($type === 'whatsapp' || $type === 'call') {
+            $meta->send($request, 'Contact', $request->input('event_id'), $request->input('page'), ['content_category' => $type]);
+        }
 
         return response()->json(['ok' => true], 201);
     }
