@@ -82,6 +82,8 @@ The site goes in two folders: the built React site in `public_html`, and the Lar
    first page of the visit; no patient details are sent. Bookings also store landing page and UTM source, shown in dashboard Analytics.
    For the server-side copy of `Lead` and `Contact` (Meta Conversions API, deduplicated with the Pixel), put `META_CAPI_TOKEN` in `.env`.
    Full steps, the event table and the UTM link rules for the team: [`docs/TRACKING-AND-UTM.md`](docs/TRACKING-AND-UTM.md).
+
+Domain, SSL, weekly backups and the launch-day checks: [`docs/LAUNCH-ON-BLUEHOST.md`](docs/LAUNCH-ON-BLUEHOST.md).
 10. **Bookings to the clinic WhatsApp:** after sending the form the visitor gets a "send on WhatsApp" button with the booking
    summary. For automatic delivery without the visitor, fill the `WHATSAPP_CLOUD_*` lines in `.env` (WhatsApp Business Cloud API
    token, phone number ID, the clinic number, and an approved template with 5 body parameters: type, name, phone, reason, preferred day).
