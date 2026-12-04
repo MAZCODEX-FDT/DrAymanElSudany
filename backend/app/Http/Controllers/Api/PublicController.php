@@ -26,7 +26,11 @@ class PublicController extends Controller
         $out = [];
         foreach (config('clinic.content') as $r) {
             $flag = $r === 'faqs' ? 'published' : 'enabled';
-            $out[$r] = DB::table($r)->where($flag, true)->orderBy('sort')->orderBy('id')->get()->map(Rows::clean(...))->all();
+            $q = DB::table($r)->where($flag, true);
+            if ($r === 'articles') {
+                Rows::onlyPublishedArticles($q);
+            }
+            $out[$r] = $q->orderBy('sort')->orderBy('id')->get()->map(Rows::clean(...))->all();
         }
 
         return response()->json($out);

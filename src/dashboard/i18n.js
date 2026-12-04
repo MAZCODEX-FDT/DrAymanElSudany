@@ -236,7 +236,7 @@ export const D = {
   kind_step: { ar: 'خطوة فى «إزاى بيمشى الكشف» (العنوان = الخطوة، النص = الشرح). بتظهر بالترتيب.', en: 'A step in “How a visit goes” (title = the step, text = the explanation). Shown in order.' },
   f_category: { ar: 'القسم', en: 'Category' },
   w_articles: { ar: 'المقالات', en: 'Articles' },
-  w_articlesHint: { ar: 'مقالات قصيرة بترد على أسئلة الأهل وبتساعد الموقع يظهر فى جوجل. فى النص: سطر فاضى = فقرة جديدة، ## = عنوان، - = نقطة.', en: 'Short articles answering families’ questions; they help the site rank on Google. In the text: blank line = new paragraph, ## = heading, - = bullet.' },
+  w_articlesHint: { ar: 'مقالات قصيرة بترد على أسئلة الأهل وبتساعد الموقع يظهر فى جوجل. فى النص: سطر فاضى = فقرة جديدة، ## = عنوان، - = نقطة. لو تاريخ النشر لسه مجاش، المقال بيبقى مجدول ويظهر على الموقع فى يومه.', en: 'Short articles answering families’ questions; they help the site rank on Google. In the text: blank line = new paragraph, ## = heading, - = bullet. An article with a future publish date is scheduled and appears on the site on that day.' },
   addArticle: { ar: 'مقال جديد', en: 'New article' },
   f_date: { ar: 'تاريخ النشر', en: 'Publish date' },
   f_excerpt: { ar: 'ملخص فى سطرين', en: 'Two-line summary' },

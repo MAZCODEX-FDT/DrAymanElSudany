@@ -87,6 +87,14 @@ class Rows
         return $row;
     }
 
+    /** Scheduled articles: one whose published_on is still ahead (Cairo date) stays off the public site. */
+    public static function onlyPublishedArticles(\Illuminate\Database\Query\Builder $q): \Illuminate\Database\Query\Builder
+    {
+        $today = now('Africa/Cairo')->toDateString();
+
+        return $q->where(fn ($w) => $w->whereNull('published_on')->orWhere('published_on', '<=', $today));
+    }
+
     public static function insert(string $resource, array $fields): array
     {
         $id = DB::table($resource)->insertGetId($fields + ['created_at' => gmdate('Y-m-d H:i:s')]);

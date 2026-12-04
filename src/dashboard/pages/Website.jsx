@@ -3,6 +3,7 @@ import { Plus, Pencil, Trash2, ArrowUp, ArrowDown, ImagePlus, X, Stethoscope, He
 import { useLang } from '@/i18n';
 import * as api from '@/lib/api';
 import { imgSrc } from '@/lib/content';
+import { isScheduled } from '@/lib/schedule';
 import { MEDIA_SLOTS, ABOUT_KINDS } from '@/data/seed';
 import { STOCK_SLOTS, STOCK_GALLERY, STOCK_NOTE } from '@/data/stock';
 import { ProcedureIcon } from '@/components/ui/ProcedureIcon';
@@ -471,7 +472,7 @@ function useTabs() {
       publicLink: '/articles',
       blank: () => ({ slug: '', category_ar: '', category_en: '', title_ar: '', title_en: '', excerpt_ar: '', excerpt_en: '', body_ar: '', body_en: '', image: '', published_on: new Date().toISOString().slice(0, 10), enabled: true }),
       thumb: (a) => a.image || <Newspaper size={18} />,
-      row: (a, lang) => ({ title: a[`title_${lang}`] || a.title_ar, sub: [a.published_on, a[`category_${lang}`] || a.category_ar, `/articles/${a.slug}`].filter(Boolean).join(' · ') }),
+      row: (a, lang) => ({ title: a[`title_${lang}`] || a.title_ar, sub: [isScheduled(a.published_on) ? `${lang === 'ar' ? 'مجدول' : 'Scheduled'} ${a.published_on}` : a.published_on, a[`category_${lang}`] || a.category_ar, `/articles/${a.slug}`].filter(Boolean).join(' · ') }),
       fields: [
         { key: 'title', label: 'f_title', bi: true },
         { key: 'slug', label: 'f_slug', dir: 'ltr' },
