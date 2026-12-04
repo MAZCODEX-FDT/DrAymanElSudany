@@ -68,7 +68,7 @@ export default function Contact() {
         )}
       </section>
 
-      <BranchSection />
+      <BranchSection withMap />
     </>
   );
 }

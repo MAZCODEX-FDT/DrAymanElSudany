@@ -31,7 +31,7 @@ export default function Home() {
       <ClinicGallery />
       <Cost />
       <FaqPreview />
-      <BranchSection />
+      <BranchSection withMap />
       <DoctorsBand />
       <ClosingCta />
     </>
