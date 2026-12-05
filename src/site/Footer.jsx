@@ -4,6 +4,7 @@ import { useLang } from '@/i18n';
 import { useSettings, whatsappHref, telHref } from '@/lib/settings';
 import { track } from '@/lib/api';
 import { useContent } from '@/lib/content';
+import { doctorTitles } from '@/data/content';
 import { LogoFull, Emblem } from '@/components/ui/Logo';
 import { SocialIcon, SOCIAL_NAMES, filledSocials } from '@/components/ui/SocialIcons';
 
@@ -21,7 +22,11 @@ export function Footer() {
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
             <LogoFull light />
-            <p className="mt-6 max-w-sm leading-relaxed text-linen/65">{t('hero.sub')}</p>
+            <ul className="mt-6 max-w-sm space-y-1.5 text-sm leading-relaxed text-linen/70">
+              {doctorTitles.map((ti) => (
+                <li key={ti.ar}>{L(ti)}</li>
+              ))}
+            </ul>
           </div>
           <div className="md:col-span-3">
             <p className="eyebrow mb-5">{t('nav.procedures')}</p>
@@ -72,6 +77,15 @@ export function Footer() {
             {telHref(s) && (
               <a href={telHref(s)} onClick={() => track('call')} className="flex gap-3 text-linen/70 hover:text-linen" dir="ltr">
                 <Phone size={18} className="mt-1 shrink-0 text-amber" /> {s.phone}
+              </a>
+            )}
+            {s.cath_phone && (
+              <a href={`tel:${s.cath_phone.replace(/\s/g, '')}`} onClick={() => track('call')} className="flex gap-3 text-linen/70 hover:text-linen">
+                <Phone size={18} className="mt-1 shrink-0 text-amber" />
+                <span>
+                  <span className="block text-sm text-linen/55">{t('contact.cathHint')}</span>
+                  <span dir="ltr">{s.cath_phone}</span>
+                </span>
               </a>
             )}
             <a href={whatsappHref(s, lang)} onClick={() => track('whatsapp')} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center text-amber-soft underline-offset-4 hover:underline">

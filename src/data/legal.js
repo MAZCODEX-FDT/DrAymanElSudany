@@ -1,7 +1,7 @@
 // Privacy policy and terms of use (Arabic first, English second).
 // DRAFT: written from what the site actually collects (booking form, doctor-referral form, click and visit analytics,
 // Meta Pixel / Conversions API, Google Analytics). Have a lawyer review before launch, and update `updated` on every change.
-// Each section is { h: {ar,en}, p: [{ar,en}, ...] } or { h, list: [{ar,en}, ...] }. {email} and {phone} are filled from Settings.
+// Each section is { h: {ar,en}, p: [{ar,en}, ...] } or { h, list: [{ar,en}, ...] }. {phone} is filled from Settings.
 
 export const legalUpdated = '2026-11-30';
 
@@ -16,8 +16,8 @@ export const privacy = {
       h: { ar: 'مين المسؤول عن بياناتك', en: 'Who is responsible for your data' },
       p: [
         {
-          ar: 'الموقع ده تابع لعيادة د. أيمن السودانى للمخ والأعصاب والقسطرة المخية، والعيادة هى المسؤولة عن البيانات اللى بتبعتها من خلاله. للتواصل بخصوص الخصوصية: {email} أو {phone}.',
-          en: 'This website belongs to the clinic of Dr. Ayman El Sudany (neurology and brain catheterization), which is responsible for the data you send through it. For privacy questions: {email} or {phone}.',
+          ar: 'الموقع ده تابع لعيادة د. أيمن السودانى للمخ والأعصاب والقسطرة المخية، والعيادة هى المسؤولة عن البيانات اللى بتبعتها من خلاله. للتواصل بخصوص الخصوصية: واتساب {phone}.',
+          en: 'This website belongs to the clinic of Dr. Ayman El-Sudany (neurology and brain catheterization), which is responsible for the data you send through it. For privacy questions: WhatsApp {phone}.',
         },
       ],
     },
@@ -92,8 +92,8 @@ export const privacy = {
       h: { ar: 'حقوقك', en: 'Your rights' },
       p: [
         {
-          ar: 'من حقك تعرف إيه البيانات اللى عندنا عنك، تطلب نسخة منها، تصححها، أو تطلب مسحها لو مفيش التزام قانونى أو طبى بالاحتفاظ بيها، وتسحب موافقتك على التواصل فى أى وقت، وده وفقًا لقانون حماية البيانات الشخصية رقم 151 لسنة 2020. ابعت طلبك على {email} أو واتساب {phone}، وهنرد عليك فى أقرب وقت.',
-          en: 'You may ask what data we hold about you, request a copy, correct it, ask for it to be deleted where no legal or medical duty requires us to keep it, and withdraw your consent to be contacted at any time, in line with Egypt’s Personal Data Protection Law No. 151 of 2020. Send your request to {email} or WhatsApp {phone} and we will reply as soon as we can.',
+          ar: 'من حقك تعرف إيه البيانات اللى عندنا عنك، تطلب نسخة منها، تصححها، أو تطلب مسحها لو مفيش التزام قانونى أو طبى بالاحتفاظ بيها، وتسحب موافقتك على التواصل فى أى وقت، وده وفقًا لقانون حماية البيانات الشخصية رقم 151 لسنة 2020. ابعت طلبك على واتساب {phone}، وهنرد عليك فى أقرب وقت.',
+          en: 'You may ask what data we hold about you, request a copy, correct it, ask for it to be deleted where no legal or medical duty requires us to keep it, and withdraw your consent to be contacted at any time, in line with Egypt’s Personal Data Protection Law No. 151 of 2020. Send your request on WhatsApp {phone} and we will reply as soon as we can.',
         },
       ],
     },
@@ -218,8 +218,8 @@ export const terms = {
       h: { ar: 'القانون والتعديلات', en: 'Law and changes' },
       p: [
         {
-          ar: 'الشروط دى بتخضع للقانون المصرى. ممكن نحدّثها من وقت للتانى، والنسخة المنشورة هنا هى المعمول بيها. لأى سؤال: {email} أو {phone}.',
-          en: 'These terms are governed by Egyptian law. We may update them from time to time, and the version published here is the one in force. Questions: {email} or {phone}.',
+          ar: 'الشروط دى بتخضع للقانون المصرى. ممكن نحدّثها من وقت للتانى، والنسخة المنشورة هنا هى المعمول بيها. لأى سؤال: واتساب {phone}.',
+          en: 'These terms are governed by Egyptian law. We may update them from time to time, and the version published here is the one in force. Questions: WhatsApp {phone}.',
         },
       ],
     },

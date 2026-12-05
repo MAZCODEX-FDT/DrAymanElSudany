@@ -6,7 +6,6 @@ import { useD, Card, DField, DInput, Btn } from '../ui';
 const CLINIC = [
   ['phone', 'ltr'],
   ['whatsapp', 'ltr'],
-  ['email', 'ltr'],
   ['website', 'ltr'],
   ['address_ar', 'rtl'],
   ['address_en', 'ltr'],
@@ -14,6 +13,8 @@ const CLINIC = [
   ['hours_en', 'ltr'],
   ['map_url', 'ltr'],
   ['review_url', 'ltr'],
+  ['cath_phone', 'ltr'],
+  ['directorate_url', 'ltr'],
   ['google_reviews', 'ltr'],
   ['google_reviews_goal', 'ltr'],
 ];

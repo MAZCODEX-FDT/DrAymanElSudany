@@ -8,6 +8,9 @@ export const press = [
   { ar: 'صدى البلد', en: 'Sada El Balad', url: 'https://www.elbalad.news/7137650' },
 ];
 
+// Years of experience (doctor's edits, Dec 2026).
+export const experience = { neurology: 18, cath: 14 };
+
 export const journey = [
   {
     n: '01',
@@ -22,7 +25,7 @@ export const journey = [
   {
     n: '03',
     title: { ar: 'فى الكشف', en: 'At the consultation' },
-    body: { ar: 'بنسمع الحكاية كاملة ونراجع الأشعة، وحضرتك بتخرج بملخص مكتوب: الحالة، هل محتاجة قسطرة، والخطوات.', en: 'We hear the full story and review the imaging. You leave with a written summary: the condition, whether a catheter is needed, and the next steps.' },
+    body: { ar: 'بنسمع الحكاية كاملة ونراجع الأشعة، وحضرتك بتخرج بملخص مكتوب: الحالة، هل محتاجة قسطرة مخية، والخطوات.', en: 'We hear the full story and review the imaging. You leave with a written summary: the condition, whether a catheter is needed, and the next steps.' },
   },
   {
     n: '04',
@@ -35,7 +38,7 @@ export const personas = [
   {
     key: 'family',
     tab: { ar: 'ابن أو بنت المريض', en: 'The son or daughter' },
-    fear: { ar: 'إن القسطرة خطيرة على سن كبير', en: 'That a catheter procedure is dangerous at an older age' },
+    fear: { ar: 'إن القسطرة المخية خطيرة على سن كبير', en: 'That a catheter procedure is dangerous at an older age' },
     message: { ar: 'هنشرحلك الحالة بوضوح قبل أى قرار، ونرد على كل أسئلة العيلة.', en: 'We will explain the condition clearly before any decision, and answer every family question.' },
     points: {
       ar: ['ملخص مكتوب تقدر توريه للعيلة', 'مكالمة متابعة بعد 3 أيام', 'شرح بلغة بسيطة من غير مصطلحات'],
@@ -46,9 +49,9 @@ export const personas = [
     key: 'patient',
     tab: { ar: 'المريض نفسه', en: 'The patient' },
     fear: { ar: 'التكلفة ومضاعفات الإجراء', en: 'The cost and possible complications' },
-    message: { ar: 'رأى واضح: محتاج قسطرة ولا لأ، وليه.', en: 'A clear opinion: whether you need a catheter procedure or not, and why.' },
+    message: { ar: 'رأى واضح: محتاج قسطرة مخية ولا لأ، وليه.', en: 'A clear opinion: whether you need a catheter procedure or not, and why.' },
     points: {
-      ar: ['رأى تانى بصراحة', 'التكلفة بتتقال بالتفصيل فى العيادة', 'مش كل حالة محتاجة قسطرة'],
+      ar: ['رأى تانى بصراحة', 'التكلفة بتتقال بالتفصيل فى العيادة', 'مش كل حالة محتاجة قسطرة مخية'],
       en: ['An honest second opinion', 'Costs explained in detail at the clinic', 'Not every case needs a catheter'],
     },
   },
@@ -73,15 +76,22 @@ export const costFactors = [
 
 export const about = {
   intro: {
-    ar: 'د. أيمن حسن السودانى، استشارى المخ والأعصاب وقسطرة المخ. بيستقبل المرضى من كل مكان، وعمل أول قسطرة مخية فى الشرقية فى أكتوبر 2026.',
-    en: 'Dr. Ayman Hassan El Sudany is a consultant in neurology and brain catheterization who welcomes patients from everywhere. He performed the first brain catheterization in Sharqia in October 2026.',
+    ar: 'د. أيمن حسن السودانى، استشارى أمراض المخ والأعصاب والقسطرة المخية، وأستاذ مساعد بكلية الطب، جامعة عين شمس. خبرة 18 سنة فى المخ والأعصاب، و14 سنة فى القسطرة المخية.',
+    en: 'Dr. Ayman Hassan El-Sudany is a consultant in neurology and brain catheterization and an Assistant Professor at the Faculty of Medicine, Ain Shams University, with 18 years in neurology and 14 years in brain catheterization.',
   },
   philosophy: {
-    ar: 'أكتر كلمة المرضى بيوصفوه بيها: «مستمع جيد». وده أساس طريقته: يسمع الحكاية كاملة، يشرح للمريض وأهله بلغة بسيطة، ويقول بصراحة لو الحالة مش محتاجة قسطرة.',
+    ar: 'أكتر كلمة المرضى بيوصفوه بيها: «مستمع جيد». وده أساس طريقته: يسمع الحكاية كاملة، يشرح للمريض وأهله بلغة بسيطة، ويقول بصراحة لو الحالة مش محتاجة قسطرة مخية.',
     en: 'The words patients use for him most often: “a good listener”. That is the core of his approach: hear the whole story, explain simply to the patient and family, and say honestly when a case does not need a catheter.',
   },
   // Longer About page. DRAFT copy for the doctor to approve.
   sections: [
+    {
+      title: { ar: 'نبذة عن الدكتور', en: 'About Dr. Ayman' },
+      body: {
+        ar: 'د. أيمن حسن السودانى حاصل على الدكتوراة فى طب المخ والأعصاب، وأستاذ مساعد بكلية الطب، جامعة عين شمس. بقاله 18 سنة بيعالج أمراض المخ والأعصاب، ومنهم 14 سنة فى القسطرة المخية لعلاج جلطات ونزيف المخ.\nبيجمع بين الاتنين: التشخيص والعلاج الدوائى والمتابعة كاستشارى مخ وأعصاب، والعلاج بالقسطرة المخية لما الحالة تحتاجها. وده معناه إن المريض بيفضل مع نفس الدكتور من أول كشف، للأشعة، للقسطرة المخية لو محتاجها، لحد المتابعة بعدها.',
+        en: 'Dr. Ayman Hassan El-Sudany holds a doctorate in neurology and is an Assistant Professor at the Faculty of Medicine, Ain Shams University. He has treated brain and nerve conditions for 18 years, 14 of them in brain catheterization for brain clots and brain bleeding.\nHe brings both together: diagnosis, medication and follow-up as a neurology consultant, and brain catheterization when a case needs it. So the patient stays with the same doctor from the first visit, through the scans and any brain catheterization, to the follow-up afterwards.',
+      },
+    },
     {
       title: { ar: 'ليه اختار قسطرة المخ', en: 'Why brain catheterization' },
       body: {
@@ -92,7 +102,7 @@ export const about = {
     {
       title: { ar: 'القرار الصح قبل الإجراء', en: 'The right decision before any procedure' },
       body: {
-        ar: 'مش كل حالة محتاجة قسطرة. قبل أى خطوة بيراجع الأشعة والتاريخ المرضى بالكامل، وبيقارن بين العلاج الدوائى والمتابعة والتدخل. ولو الحالة مش محتاجة قسطرة، بيقول ده بوضوح.\nالهدف إن المريض وأهله يخرجوا من الكشف فاهمين الحالة والاختيارات، ومرتاحين للقرار.',
+        ar: 'مش كل حالة محتاجة قسطرة مخية. قبل أى خطوة بيراجع الأشعة والتاريخ المرضى بالكامل، وبيقارن بين العلاج الدوائى والمتابعة والتدخل. ولو الحالة مش محتاجة قسطرة مخية، بيقول ده بوضوح.\nالهدف إن المريض وأهله يخرجوا من الكشف فاهمين الحالة والاختيارات، ومرتاحين للقرار.',
         en: 'Not every case needs a catheter. Before any step he reviews the scans and full history, and compares medication, follow-up and intervention. If a case does not need a catheter, he says so clearly.\nThe aim is that the patient and family leave the visit understanding the condition and the options, and comfortable with the decision.',
       },
     },
@@ -113,14 +123,18 @@ export const about = {
   ],
   steps: [
     { title: { ar: 'نسمع الحكاية', en: 'We listen' }, body: { ar: 'الأعراض من أولها، والأدوية، والتاريخ المرضى، وأسئلة الأهل.', en: 'The symptoms from the start, medication, history and the family’s questions.' } },
-    { title: { ar: 'نراجع الأشعة', en: 'We review the scans' }, body: { ar: 'الرنين أو المقطعية أو أى قسطرة سابقة، ولو محتاجين أشعة إضافية بنقول ليه.', en: 'MRI, CT or any previous angiography, and if more imaging is needed we explain why.' } },
-    { title: { ar: 'نشرح الاختيارات', en: 'We explain the options' }, body: { ar: 'علاج دوائى، متابعة، أو تدخل بالقسطرة، مع مميزات وعيوب كل اختيار.', en: 'Medication, follow-up or catheter treatment, with the pros and cons of each.' } },
+    { title: { ar: 'نراجع الأشعة', en: 'We review the scans' }, body: { ar: 'الرنين أو المقطعية أو أى قسطرة مخية سابقة، ولو محتاجين أشعة إضافية بنقول ليه.', en: 'MRI, CT or any previous angiography, and if more imaging is needed we explain why.' } },
+    { title: { ar: 'نشرح الاختيارات', en: 'We explain the options' }, body: { ar: 'علاج دوائى، متابعة، أو تدخل بالقسطرة المخية، مع مميزات وعيوب كل اختيار.', en: 'Medication, follow-up or catheter treatment, with the pros and cons of each.' } },
     { title: { ar: 'نتابع معاك', en: 'We follow up' }, body: { ar: 'خطة مكتوبة ومواعيد متابعة، ونفضل معاك بعد الكشف أو الإجراء.', en: 'A written plan and follow-up dates, and we stay with you after the visit or procedure.' } },
   ],
-  // Placeholder until the doctor sends the approved CV, certificates and current title.
+  // Titles exactly as on the doctor's card (Dec 2026), with the Ain Shams title he asked for.
   credentials: [
-    { ar: '[السيرة المعتمدة من الدكتور]', en: '[Doctor-approved CV]' },
-    { ar: '[الشهادات والزمالات]', en: '[Certificates and fellowships]' },
-    { ar: '[اللقب الأكاديمى بعد التأكيد]', en: '[Academic title once confirmed]' },
+    { ar: 'دكتوراة طب المخ والأعصاب', en: 'Doctorate (MD) in Neurology' },
+    { ar: 'استشارى أمراض المخ والأعصاب والعمود الفقرى', en: 'Consultant in brain, nerve and spine disorders' },
+    { ar: 'استشارى القسطرة المخية لعلاج جلطات ونزيف المخ', en: 'Consultant in brain catheterization for brain clots and bleeding' },
+    { ar: 'أستاذ مساعد بكلية الطب، جامعة عين شمس', en: 'Assistant Professor, Faculty of Medicine, Ain Shams University' },
   ],
 };
+
+// The doctor's titles, in the order of his card. Shown under his name on the home page and in the footer.
+export const doctorTitles = about.credentials;

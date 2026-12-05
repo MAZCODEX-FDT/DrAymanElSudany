@@ -1,8 +1,8 @@
 // UI strings. Medical copy lives in src/data and must be approved by the doctor before launch.
 export const strings = {
   brand: {
-    name: { ar: 'د. أيمن السودانى', en: 'Dr. Ayman El Sudany' },
-    fullName: { ar: 'د. أيمن حسن السودانى', en: 'Dr. Ayman Hassan El Sudany' },
+    name: { ar: 'د. أيمن السودانى', en: 'Dr. Ayman El-Sudany' },
+    fullName: { ar: 'د. أيمن حسن السودانى', en: 'Dr. Ayman Hassan El-Sudany' },
     tagline: { ar: 'مخ وأعصاب · قسطرة المخ', en: 'Neurology · Brain Catheterization' },
   },
   nav: {
@@ -30,6 +30,7 @@ export const strings = {
     refer: { ar: 'حوّل حالة', en: 'Refer a patient' },
     send: { ar: 'إرسال', en: 'Send' },
     sending: { ar: 'جارى الإرسال…', en: 'Sending…' },
+    sendWhatsapp: { ar: 'ابعت على واتساب', en: 'Send on WhatsApp' },
   },
   hero: {
     eyebrow: { ar: 'مخ وأعصاب · قسطرة المخ', en: 'Neurology · Neuro-intervention' },
@@ -48,6 +49,8 @@ export const strings = {
   proof: {
     eyebrow: { ar: 'ليه د. أيمن', en: 'Why Dr. Ayman' },
     reviews: { ar: 'تقييم من المرضى على فيزيتا، بمتوسط 4.5', en: 'patient reviews on Vezeeta, averaging 4.5' },
+    years: { ar: 'سنة خبرة فى أمراض المخ والأعصاب', en: 'years in neurology' },
+    cathYears: { ar: 'سنة خبرة فى القسطرة المخية', en: 'years in brain catheterization' },
     rare: { ar: 'تخصص نادر: استشارى مخ وأعصاب وقسطرة مخية فى نفس الوقت', en: 'A rare specialty: one consultant for both neurology and brain catheterization' },
     listener: { ar: 'مرة اتكتب عنه «مستمع جيد» فى تقييمات المرضى', en: 'patient reviews call him “a good listener”' },
     pressTitle: { ar: 'اتكتب عنه فى', en: 'As covered by' },
@@ -58,17 +61,18 @@ export const strings = {
     title: { ar: 'أول قسطرة مخية فى الشرقية', en: 'The first brain catheterization in Sharqia' },
     body: {
       ar: 'فى أكتوبر 2026 عمل د. أيمن حسن السودانى أول قسطرة مخية فى الشرقية. خطوة بتخلّى قسطرة المخ أقرب لمرضى كتير وأهاليهم، بنفس الدقة فى كل خطوة.',
-      en: 'In October 2026, Dr. Ayman Hassan El Sudany performed the first brain catheterization in Sharqia: a step that brings brain catheterization closer to many patients and their families, with the same precision at every step.',
+      en: 'In October 2026, Dr. Ayman Hassan El-Sudany performed the first brain catheterization in Sharqia: a step that brings brain catheterization closer to many patients and their families, with the same precision at every step.',
     },
-    factDate: { ar: 'تاريخ أول قسطرة', en: 'date of the first procedure' },
+    factDate: { ar: 'تاريخ أول قسطرة مخية', en: 'date of the first procedure' },
     factFirst: { ar: 'الأولى', en: '1st' },
     factFirstText: { ar: 'قسطرة مخية فى الشرقية', en: 'brain catheterization in Sharqia' },
     pressTitle: { ar: 'اتكتب عن الخبر فى', en: 'Reported by' },
+    directorate: { ar: 'الخبر من مديرية الصحة بالشرقية', en: 'The Sharqia health directorate post' },
     cta: { ar: 'اعرف أكتر عن الدكتور', en: 'More about the doctor' },
   },
   manifesto: {
     text: {
-      ar: 'مش كل حالة محتاجة قسطرة، وهنقولك بصراحة. بنسمع الأول، بنشرح لك ولأهلك الصورة كاملة، وبعدين نقرر سوا.',
+      ar: 'مش كل حالة محتاجة قسطرة مخية، وهنقولك بصراحة. بنسمع الأول، بنشرح لك ولأهلك الصورة كاملة، وبعدين نقرر سوا.',
       en: 'Not every case needs a catheter, and we will tell you so honestly. We listen first, explain the full picture to you and your family, then decide together.',
     },
   },
@@ -98,7 +102,7 @@ export const strings = {
   },
   families: {
     eyebrow: { ar: 'لكل واحد كلام يخصه', en: 'The right words for each person' },
-    title: { ar: 'قرار القسطرة بياخده تلاتة', en: 'A catheterization decision involves three people' },
+    title: { ar: 'قرار القسطرة المخية بياخده تلاتة', en: 'A catheterization decision involves three people' },
   },
   voices: {
     eyebrow: { ar: 'آراء المرضى', en: 'Patient voices' },
@@ -134,18 +138,18 @@ export const strings = {
     whatsappHint: { ar: 'أسرع طريقة للحجز وإرسال الأشعة', en: 'The fastest way to book and send scans' },
     call: { ar: 'اتصال', en: 'Call' },
     callHint: { ar: 'كلّمنا فى مواعيد العمل', en: 'Call us during working hours' },
-    email: { ar: 'الإيميل', en: 'Email' },
-    emailHint: { ar: 'للتقارير والاستفسارات المكتوبة', en: 'For reports and written questions' },
     website: { ar: 'الموقع', en: 'Website' },
     websiteHint: { ar: 'كل المعلومات فى مكان واحد', en: 'Everything in one place' },
     openChat: { ar: 'ابدأ المحادثة', en: 'Start a chat' },
     social: { ar: 'تابعنا', en: 'Follow us' },
+    cath: { ar: 'أسئلة القسطرة المخية', en: 'Brain cath questions' },
+    cathHint: { ar: 'لو عندك سؤال خاص بالقسطرة المخية', en: 'If you have a question about brain catheterization' },
     branches: { ar: 'أماكن الكشف', en: 'Where to find us' },
   },
   doctorsBand: {
     title: { ar: 'زميل؟ المريض بيرجعلك بتقرير كامل', en: 'A colleague? Your patient returns to you with a full report' },
     sub: {
-      ar: 'لدكاترة المخ والأعصاب والباطنة: طريق واضح لتحويل أى حالة محتاجة قسطرة.',
+      ar: 'لدكاترة المخ والأعصاب والباطنة: طريق واضح لتحويل أى حالة محتاجة قسطرة مخية.',
       en: 'For neurologists and internists: a clear path to refer any case that may need catheterization.',
     },
   },
@@ -166,17 +170,18 @@ export const strings = {
     preferred: { ar: 'اليوم المناسب', en: 'Preferred day' },
     notes: { ar: 'ملاحظات (اختيارى)', en: 'Notes (optional)' },
     hasScans: { ar: 'عندى أشعة أو تقارير هجيبها معايا', en: 'I have scans or reports to bring' },
-    success: { ar: 'وصلنا طلبك. هنكلمك قريب جدًا لتأكيد الميعاد.', en: 'We received your request. We will call you shortly to confirm.' },
+    success: { ar: 'فتحنالك واتساب برسالة فيها بياناتك. دوس «إرسال» هناك، وهنرد عليك لتأكيد الميعاد.', en: 'WhatsApp is open with your details in a message. Tap Send there and we will reply to confirm your visit.' },
+    notOpened: { ar: 'واتساب ما فتحش؟ دوس هنا', en: 'WhatsApp did not open? Tap here' },
     error: { ar: 'حصلت مشكلة فى الإرسال. ممكن تكلمنا واتساب مباشرة.', en: 'Something went wrong. Please message us on WhatsApp directly.' },
     hours: { ar: 'مواعيد العيادة', en: 'Clinic hours' },
     address: { ar: 'العنوان', en: 'Address' },
     bring: { ar: 'هات معاك', en: 'Please bring' },
     bringList: {
-      ar: 'أى أشعة رنين أو مقطعية أو قسطرة سابقة، والتقارير، وقائمة الأدوية.',
+      ar: 'أى أشعة رنين أو مقطعية أو قسطرة مخية سابقة، والتقارير، وقائمة الأدوية.',
       en: 'Any previous MRI, CT or angiography, medical reports, and your medication list.',
     },
     reasons: {
-      ar: ['كشف واستشارة', 'رأى تانى فى قسطرة', 'متابعة بعد قسطرة', 'أعراض جلطة سابقة', 'صداع أو دوخة مستمرة', 'غير ذلك'],
+      ar: ['كشف واستشارة', 'رأى تانى فى قسطرة مخية', 'متابعة بعد قسطرة مخية', 'أعراض جلطة سابقة', 'صداع أو دوخة مستمرة', 'غير ذلك'],
       en: ['Consultation', 'Second opinion on catheterization', 'Follow-up after a procedure', 'Previous stroke symptoms', 'Persistent headache or dizziness', 'Other'],
     },
     emergency: {
@@ -201,7 +206,7 @@ export const strings = {
     routine: { ar: 'عادى', en: 'Routine' },
     soon: { ar: 'خلال أسبوع', en: 'Within a week' },
     urgent: { ar: 'عاجل', en: 'Urgent' },
-    success: { ar: 'شكرًا يا دكتور. الحالة وصلت وهنتواصل مع المريض النهارده.', en: 'Thank you, doctor. We received the case and will contact the patient today.' },
+    success: { ar: 'شكرًا يا دكتور. فتحنالك واتساب برسالة فيها بيانات الحالة، دوس «إرسال» هناك وهنتواصل مع المريض.', en: 'Thank you, doctor. WhatsApp is open with the case details. Tap Send there and we will contact the patient.' },
     promise1: { ar: 'تواصل مع المريض فى نفس اليوم', en: 'Same-day contact with the patient' },
     promise2: { ar: 'تقرير مكتوب كامل يرجعلك', en: 'A full written report back to you' },
     promise3: { ar: 'المريض بيرجع لمتابعته معاك', en: 'The patient returns to your care' },

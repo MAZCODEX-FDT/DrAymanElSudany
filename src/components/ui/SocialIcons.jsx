@@ -15,7 +15,7 @@ const paths = {
   vezeeta: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.3 14.5h-2.6L6.6 7.5h2.8l2.6 6 2.6-6h2.8l-4.1 9z',
 };
 // Order shown on the site. A link appears only when its URL is filled in dashboard Settings.
-export const SOCIAL_KEYS = ['facebook', 'instagram', 'tiktok', 'youtube', 'x', 'threads', 'snapchat', 'linkedin', 'telegram', 'whatsapp_channel', 'pinterest', 'vezeeta'];
+export const SOCIAL_KEYS = ['facebook', 'instagram', 'tiktok', 'x', 'threads', 'snapchat', 'linkedin', 'telegram', 'whatsapp_channel', 'pinterest', 'vezeeta'];
 /**
  * Social links worth showing: the URL must point at an account, not just the site's home page
  * (so "https://facebook.com/" or "https://t.me/" count as empty).

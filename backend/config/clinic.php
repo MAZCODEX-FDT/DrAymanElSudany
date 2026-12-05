@@ -4,8 +4,8 @@
 | Clinic API settings. The resource lists are the only tables and columns the dashboard can read or write.
 */
 
-$social = ['facebook', 'instagram', 'youtube', 'tiktok', 'x', 'threads', 'snapchat', 'linkedin', 'telegram', 'whatsapp_channel', 'pinterest', 'vezeeta'];
-$public = array_merge(['phone', 'whatsapp', 'email', 'website', 'address_ar', 'address_en', 'hours_ar', 'hours_en', 'map_url', 'review_url'], $social, ['ga_id', 'meta_pixel_id']);
+$social = ['facebook', 'instagram', 'tiktok', 'x', 'threads', 'snapchat', 'linkedin', 'telegram', 'whatsapp_channel', 'pinterest', 'vezeeta'];
+$public = array_merge(['phone', 'whatsapp', 'website', 'address_ar', 'address_en', 'hours_ar', 'hours_en', 'map_url', 'review_url', 'cath_phone', 'directorate_url'], $social, ['ga_id', 'meta_pixel_id']);
 
 return [
     'resources' => [

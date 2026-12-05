@@ -19,11 +19,11 @@ export function ScanReview() {
         [MessageCircleQuestion, 'We tell you the next step', 'Whether a visit is needed, how soon, and what to bring.'],
       ]
     : [
-        [FileScan, 'صوّر التقرير أو الأشعة', 'تقرير الرنين أو المقطعية أو القسطرة، والسى دى لو موجود.'],
+        [FileScan, 'صوّر التقرير أو الأشعة', 'تقرير الرنين أو المقطعية أو القسطرة المخية، والسى دى لو موجود.'],
         [Send, 'ابعتها على واتساب', 'مع سن المريض، والأعراض الأساسية، والأدوية الحالية.'],
         [MessageCircleQuestion, 'نقولك الخطوة الجاية', 'محتاج كشف ولا لأ، إمتى، وتجيب معاك إيه.'],
       ];
-  const msg = en ? 'Hello, I would like to send scans for Dr. Ayman El Sudany to review.' : 'السلام عليكم، عايز أبعت أشعة لدكتور أيمن السودانى يطّلع عليها.';
+  const msg = en ? 'Hello, I would like to send scans for Dr. Ayman El-Sudany to review.' : 'السلام عليكم، عايز أبعت أشعة لدكتور أيمن السودانى يطّلع عليها.';
   return (
     <section className="bg-white py-24 sm:py-28">
       <div className="mx-auto max-w-7xl px-6">

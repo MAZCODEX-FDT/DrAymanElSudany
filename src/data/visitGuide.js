@@ -10,7 +10,7 @@ export const guideSections = [
     intro: t('الكشف الأول هو اللى بنفهم فيه الحالة كويس. كل ما تجيب ورق أكتر، كل ما الشرح يبقى أوضح.', 'The first visit is where we understand the case properly. The more papers you bring, the clearer the explanation.'),
     items: [
       t('البطاقة الشخصية أو شهادة الميلاد للأطفال', 'National ID, or birth certificate for children'),
-      t('كل الأشعة: رنين، مقطعية، أو قسطرة سابقة. السى دى نفسه مع التقرير', 'All imaging: MRI, CT or previous angiography. The CD itself as well as the report'),
+      t('كل الأشعة: رنين، مقطعية، أو قسطرة مخية سابقة. السى دى نفسه مع التقرير', 'All imaging: MRI, CT or previous angiography. The CD itself as well as the report'),
       t('آخر تحاليل، خصوصًا وظائف الكلى وصورة الدم والسيولة', 'Recent blood tests, especially kidney function, blood count and clotting'),
       t('الأدوية اللى بتاخدها، أو العلب نفسها لو أسهل', 'The medicines you take, or the boxes themselves if easier'),
       t('حد من العيلة يحضر معاك الشرح', 'A family member to hear the explanation with you'),
@@ -20,7 +20,7 @@ export const guideSections = [
   {
     id: 'fasting',
     icon: 'UtensilsCrossed',
-    title: t('الصيام قبل القسطرة أو التخدير', 'Fasting before angiography or anaesthesia'),
+    title: t('الصيام قبل القسطرة المخية أو التخدير', 'Fasting before angiography or anaesthesia'),
     intro: t('دى القاعدة العامة. العيادة بتأكدلك المواعيد بالظبط قبل الإجراء بيوم.', 'This is the general rule. The clinic confirms your exact times the day before.'),
     items: [
       t('آخر أكل تقيل قبل الإجراء بـ 6 ساعات على الأقل', 'Last solid meal at least 6 hours before the procedure'),
@@ -51,7 +51,7 @@ export const guideSections = [
       t('حد مرافق معاك لازم، لأنك مش هتسوق بعدها', 'Someone must come with you, because you will not drive afterwards'),
       t('هدوم واسعة ومريحة، ومن غير دهب أو إكسسوارات', 'Loose, comfortable clothes, and no jewellery'),
       t('الدكتور بيراجع معاك الخطة ويرد على أسئلتك قبل الإجراء', 'The doctor goes over the plan and answers your questions before the procedure'),
-      t('القسطرة غالبًا بتتعمل من شريان الفخد أو الرسغ، والدكتور بيقولك أنهى واحد وليه', 'Angiography is usually done through the groin or the wrist; the doctor tells you which and why'),
+      t('القسطرة المخية غالبًا بتتعمل من شريان الفخد أو الرسغ، والدكتور بيقولك أنهى واحد وليه', 'Angiography is usually done through the groin or the wrist; the doctor tells you which and why'),
       t('بعدها فترة راحة فى السرير لعدد ساعات بيحدده الدكتور', 'Afterwards, bed rest for a number of hours the doctor decides'),
     ],
   },
@@ -76,7 +76,7 @@ export const warningSigns = {
     t('ضعف أو تنميل مفاجئ فى الوش أو الدراع أو الرجل', 'Sudden weakness or numbness in the face, arm or leg'),
     t('صعوبة مفاجئة فى الكلام أو النظر', 'Sudden difficulty speaking or seeing'),
     t('صداع شديد ومفاجئ مختلف عن العادى', 'A sudden, severe headache unlike usual'),
-    t('برودة أو تغير لون فى الرجل أو الإيد اللى اتعملت منها القسطرة', 'A cold or discoloured leg or hand on the side of the puncture'),
+    t('برودة أو تغير لون فى الرجل أو الإيد اللى اتعملت منها القسطرة المخية', 'A cold or discoloured leg or hand on the side of the puncture'),
   ],
 };
 

@@ -12,7 +12,7 @@ export const moreProcedures = [
     title: t('دعامة شرايين المخ', 'Intracranial Artery Stenting'),
     short: t('توسيع الضيق فى شرايين المخ من جوه الجمجمة، لما الأدوية لوحدها مش كفاية.', 'Widening a narrowing in the arteries inside the skull when medication alone is not enough.'),
     whatIs: t(
-      'بعض الجلطات بتحصل بسبب ضيق فى شريان جوه الجمجمة نفسها. فى حالات مختارة، وبعد تجربة العلاج الدوائى، ممكن نوسّع الضيق ببالونة دقيقة ونركّب دعامة عن طريق القسطرة، من غير فتح الجمجمة.',
+      'بعض الجلطات بتحصل بسبب ضيق فى شريان جوه الجمجمة نفسها. فى حالات مختارة، وبعد تجربة العلاج الدوائى، ممكن نوسّع الضيق ببالونة دقيقة ونركّب دعامة عن طريق القسطرة المخية، من غير فتح الجمجمة.',
       'Some strokes are caused by a narrowing in an artery inside the skull itself. In selected cases, after medical treatment has been tried, the narrowing can be widened with a fine balloon and a stent placed by catheter, without opening the skull.'
     ),
     whoFor: list(
@@ -20,7 +20,7 @@ export const moreProcedures = [
       ['Severe narrowing of an artery inside the skull on imaging', 'Repeated stroke symptoms despite proper medical treatment', 'After a full assessment shows the narrowing is the cause']
     ),
     steps: {
-      before: t('قسطرة تشخيصية أو أشعة دقيقة، وبدء أدوية مضادة للصفايح قبلها بأيام.', 'Diagnostic angiography or detailed imaging, and antiplatelet medication started days before.'),
+      before: t('قسطرة مخية تشخيصية أو أشعة دقيقة، وبدء أدوية مضادة للصفايح قبلها بأيام.', 'Diagnostic angiography or detailed imaging, and antiplatelet medication started days before.'),
       during: t('دخول من شريان الفخذ أو الرسغ، ثم بالونة دقيقة ودعامة فى مكان الضيق، غالبًا تحت تخدير كلى.', 'Access via the groin or wrist, then a fine balloon and stent at the narrowing, usually under general anesthesia.'),
       after: t('ملاحظة فى المستشفى يوم أو أكتر، واستمرار الأدوية، ومتابعة منتظمة بالأشعة.', 'A day or more of hospital observation, continued medication and regular imaging follow-up.'),
     },
@@ -34,10 +34,10 @@ export const moreProcedures = [
   {
     slug: 'vertebral-artery-stenting',
     icon: 'vertebral',
-    title: t('دعامة الشريان الفقرى', 'Vertebral Artery Stenting'),
-    short: t('علاج ضيق الشريان الفقرى اللى بيغذى مؤخرة المخ، عن طريق القسطرة.', 'Treating narrowing of the vertebral artery, which supplies the back of the brain, by catheter.'),
+    title: t('دعامة الشريان الفقرى المغذى للمخ', 'Vertebral Artery Stenting for the Brain'),
+    short: t('علاج ضيق الشريان الفقرى اللى بيغذى مؤخرة المخ، عن طريق القسطرة المخية.', 'Treating narrowing of the vertebral artery, which supplies the back of the brain, by catheter.'),
     whatIs: t(
-      'الشرايين الفقرية بتطلع من الرقبة وبتغذى المخيخ وجذع المخ. الضيق فيها ممكن يسبب دوخة متكررة أو عدم اتزان أو جلطات فى مؤخرة المخ. فى حالات مختارة بنوسّع الضيق ونركّب دعامة بالقسطرة.',
+      'الشرايين الفقرية بتطلع من الرقبة وبتغذى المخيخ وجذع المخ. الضيق فيها ممكن يسبب دوخة متكررة أو عدم اتزان أو جلطات فى مؤخرة المخ. فى حالات مختارة بنوسّع الضيق ونركّب دعامة بالقسطرة المخية.',
       'The vertebral arteries rise through the neck and supply the cerebellum and brainstem. Narrowing can cause recurrent dizziness, imbalance or strokes at the back of the brain. In selected cases the narrowing is widened and a stent placed by catheter.'
     ),
     whoFor: list(
@@ -56,19 +56,19 @@ export const moreProcedures = [
   {
     slug: 'dural-av-fistula',
     icon: 'fistula',
-    title: t('الناسور الشريانى الوريدى الجافى', 'Dural Arteriovenous Fistula'),
-    short: t('قفل الوصلة الغير طبيعية بين شريان ووريد فى أغشية المخ، عن طريق القسطرة.', 'Closing an abnormal connection between an artery and a vein in the brain’s coverings, by catheter.'),
+    title: t('الناسور الشريانى الوريدى الجافى بالمخ', 'Brain Dural Arteriovenous Fistula'),
+    short: t('قفل الوصلة الغير طبيعية بين شريان ووريد فى أغشية المخ، عن طريق القسطرة المخية.', 'Closing an abnormal connection between an artery and a vein in the brain’s coverings, by catheter.'),
     whatIs: t(
-      'الناسور الجافى وصلة مباشرة بين شريان ووريد فى الغشاء اللى حوالين المخ. ممكن يسبب صوت نبض فى الودن، أو صداع، أو فى حالات أقل نزيف. بالقسطرة بنقفل الوصلة بمواد دقيقة من جوه الشرايين أو الأوردة.',
+      'الناسور الجافى وصلة مباشرة بين شريان ووريد فى الغشاء اللى حوالين المخ. ممكن يسبب صوت نبض فى الودن، أو صداع، أو فى حالات أقل نزيف. بالقسطرة المخية بنقفل الوصلة بمواد دقيقة من جوه الشرايين أو الأوردة.',
       'A dural fistula is a direct connection between an artery and a vein in the membrane around the brain. It can cause a pulsing sound in the ear, headache or, less often, bleeding. By catheter the connection is closed with fine materials from inside the arteries or veins.'
     ),
     whoFor: list(
-      ['صوت نبض مستمر فى الودن (طنين نابض)', 'ناسور ظهر فى الرنين أو القسطرة التشخيصية', 'ناسور بيصرّف على أوردة المخ ويحتاج علاج'],
+      ['صوت نبض مستمر فى الودن (طنين نابض)', 'ناسور ظهر فى الرنين أو القسطرة المخية التشخيصية', 'ناسور بيصرّف على أوردة المخ ويحتاج علاج'],
       ['A constant pulsing sound in the ear (pulsatile tinnitus)', 'A fistula seen on MRI or diagnostic angiography', 'A fistula draining into brain veins that needs treatment']
     ),
     steps: {
-      before: t('قسطرة تشخيصية لرسم خريطة دقيقة للوصلة وتحديد طريقة العلاج.', 'Diagnostic angiography to map the connection precisely and plan treatment.'),
-      during: t('دخول بالقسطرة وقفل الوصلة بمادة لاصقة طبية أو ملفات دقيقة، غالبًا تحت تخدير كلى.', 'Catheter access and closure of the connection with medical glue or fine coils, usually under general anesthesia.'),
+      before: t('قسطرة مخية تشخيصية لرسم خريطة دقيقة للوصلة وتحديد طريقة العلاج.', 'Diagnostic angiography to map the connection precisely and plan treatment.'),
+      during: t('دخول بالقسطرة المخية وقفل الوصلة بمادة لاصقة طبية أو ملفات دقيقة، غالبًا تحت تخدير كلى.', 'Catheter access and closure of the connection with medical glue or fine coils, usually under general anesthesia.'),
       after: t('ملاحظة فى المستشفى، ومتابعة بالأشعة للتأكد من قفل الوصلة.', 'Hospital observation and imaging follow-up to confirm the connection is closed.'),
     },
     risky: t('كل ناسور ليه شكل مختلف، وبعضها محتاج متابعة بس. بنشرح لحضرتك نوع الحالة وإمتى العلاج مفيد.', 'Every fistula is different, and some only need follow-up. We explain the type and when treatment helps.'),
@@ -78,10 +78,10 @@ export const moreProcedures = [
   {
     slug: 'carotid-cavernous-fistula',
     icon: 'fistula',
-    title: t('ناسور الشريان السباتى الكهفى', 'Carotid-Cavernous Fistula'),
-    short: t('علاج الوصلة بين الشريان السباتى والجيب الكهفى ورا العين، بالقسطرة.', 'Treating the connection between the carotid artery and the cavernous sinus behind the eye, by catheter.'),
+    title: t('ناسور الشريان السباتى الكهفى بالمخ', 'Brain Carotid-Cavernous Fistula'),
+    short: t('علاج الوصلة بين الشريان السباتى والجيب الكهفى ورا العين، بالقسطرة المخية.', 'Treating the connection between the carotid artery and the cavernous sinus behind the eye, by catheter.'),
     whatIs: t(
-      'الناسور ده وصلة بين الشريان السباتى ومنطقة وريدية ورا العين. بيظهر غالبًا فى صورة احمرار وبروز فى العين، أو زغللة، أو صوت نبض. بالقسطرة بنقفل الوصلة ونحافظ على مسار الدم الطبيعى.',
+      'الناسور ده وصلة بين الشريان السباتى ومنطقة وريدية ورا العين. بيظهر غالبًا فى صورة احمرار وبروز فى العين، أو زغللة، أو صوت نبض. بالقسطرة المخية بنقفل الوصلة ونحافظ على مسار الدم الطبيعى.',
       'This fistula is a connection between the carotid artery and a venous area behind the eye. It often shows as a red, bulging eye, blurred or double vision, or a pulsing sound. By catheter the connection is closed while preserving normal blood flow.'
     ),
     whoFor: list(
@@ -89,21 +89,21 @@ export const moreProcedures = [
       ['A red, bulging eye with a pulsing sound', 'Blurred or double vision after an injury or without a clear cause', 'A fistula confirmed on imaging']
     ),
     steps: {
-      before: t('كشف عيون وأشعة، ثم قسطرة تشخيصية لتحديد نوع الناسور.', 'Eye examination and imaging, then diagnostic angiography to define the fistula type.'),
+      before: t('كشف عيون وأشعة، ثم قسطرة مخية تشخيصية لتحديد نوع الناسور.', 'Eye examination and imaging, then diagnostic angiography to define the fistula type.'),
       during: t('قفل الوصلة بملفات أو مواد دقيقة عن طريق الشريان أو الوريد، تحت تخدير كلى.', 'Closing the connection with coils or fine materials through the artery or vein, under general anesthesia.'),
       after: t('ملاحظة ومتابعة للعين، وتحسن الأعراض بيكون تدريجى.', 'Observation and eye follow-up; symptoms usually improve gradually.'),
     },
     risky: t('بنشرح لحضرتك الخطة كاملة، ودور طبيب العيون معانا فى المتابعة.', 'We explain the whole plan, and the role of the eye doctor in follow-up.'),
     costFactors: list(['نوع الناسور', 'المواد المستخدمة', 'المستشفى ومدة الإقامة'], ['The fistula type', 'The materials used', 'Hospital and length of stay']),
-    faqs: [qa('هل ده مرض فى العين؟', 'Is this an eye disease?', 'الأعراض فى العين، لكن السبب فى الأوعية الدموية ورا العين، وعلاجه بالقسطرة.', 'The symptoms are in the eye, but the cause is in the blood vessels behind it, and it is treated by catheter.')],
+    faqs: [qa('هل ده مرض فى العين؟', 'Is this an eye disease?', 'الأعراض فى العين، لكن السبب فى الأوعية الدموية ورا العين، وعلاجه بالقسطرة المخية.', 'The symptoms are in the eye, but the cause is in the blood vessels behind it, and it is treated by catheter.')],
   },
   {
     slug: 'tumor-embolization',
     icon: 'embolization',
-    title: t('قسطرة غلق الشرايين المغذية للأورام', 'Pre-operative Tumor Embolization'),
-    short: t('تقليل الدم الواصل لبعض أورام الرأس قبل الجراحة، عشان العملية تبقى أسهل وأأمن.', 'Reducing the blood supply of some head tumors before surgery, to make the operation easier and safer.'),
+    title: t('قسطرة مخية لغلق الشرايين المغذية لأورام المخ', 'Pre-operative Brain Tumor Embolization'),
+    short: t('تقليل الدم الواصل لبعض أورام المخ قبل الجراحة، عشان العملية تبقى أسهل وأأمن.', 'Reducing the blood supply of some brain tumors before surgery, to make the operation easier and safer.'),
     whatIs: t(
-      'بعض الأورام، زى أورام الأغشية السحائية، بيوصلها دم كتير. قبل الجراحة بأيام قليلة ممكن نقفل الشرايين اللى بتغذيها بالقسطرة، بالتنسيق مع جراح المخ والأعصاب.',
+      'بعض الأورام، زى أورام الأغشية السحائية، بيوصلها دم كتير. قبل الجراحة بأيام قليلة ممكن نقفل الشرايين اللى بتغذيها بالقسطرة المخية، بالتنسيق مع جراح المخ والأعصاب.',
       'Some tumors, such as meningiomas, have a rich blood supply. A few days before surgery, the arteries feeding them can be closed by catheter, in coordination with the neurosurgeon.'
     ),
     whoFor: list(
@@ -112,12 +112,12 @@ export const moreProcedures = [
     ),
     steps: {
       before: t('مراجعة الأشعة مع الجراح، وتحديد ميعاد الإجراء قريب من ميعاد العملية.', 'Reviewing the imaging with the surgeon and scheduling close to the operation date.'),
-      during: t('قسطرة تشخيصية ثم قفل الفروع المغذية للورم بمواد دقيقة.', 'Diagnostic angiography, then closing the tumor’s feeding branches with fine materials.'),
+      during: t('قسطرة مخية تشخيصية ثم قفل الفروع المغذية للورم بمواد دقيقة.', 'Diagnostic angiography, then closing the tumor’s feeding branches with fine materials.'),
       after: t('ملاحظة لحد ميعاد الجراحة، والتنسيق مع فريق الجراحة.', 'Observation until surgery, in coordination with the surgical team.'),
     },
     risky: t('الإجراء ده خطوة مساعدة للجراحة ومش بديل عنها. القرار بيتاخد مع جراح المخ.', 'This is a step that supports surgery, not a replacement for it. The decision is made with the neurosurgeon.'),
     costFactors: list(['حجم الورم وعدد الشرايين المغذية', 'المواد المستخدمة', 'المستشفى'], ['Tumor size and number of feeding arteries', 'The materials used', 'The hospital']),
-    faqs: [qa('هل القسطرة بتعالج الورم؟', 'Does the catheter treat the tumor?', 'لأ، بتجهزه للجراحة عن طريق تقليل الدم الواصل له.', 'No, it prepares for surgery by reducing the tumor’s blood supply.')],
+    faqs: [qa('هل القسطرة المخية بتعالج الورم؟', 'Does the catheter treat the tumor?', 'لأ، بتجهزه للجراحة عن طريق تقليل الدم الواصل له.', 'No, it prepares for surgery by reducing the tumor’s blood supply.')],
   },
   {
     slug: 'venous-sinus-stenting',
@@ -133,7 +133,7 @@ export const moreProcedures = [
       ['Raised brain pressure with a confirmed venous sinus narrowing', 'Persistent symptoms despite medication', 'A risk to vision according to the eye doctor']
     ),
     steps: {
-      before: t('قسطرة وريدية لقياس الضغط على جانبى الضيق، وتقييم مع طبيب العيون.', 'A venous study measuring pressure on both sides of the narrowing, with an eye assessment.'),
+      before: t('قسطرة مخية وريدية لقياس الضغط على جانبى الضيق، وتقييم مع طبيب العيون.', 'A venous study measuring pressure on both sides of the narrowing, with an eye assessment.'),
       during: t('دخول من وريد الفخذ وتركيب دعامة فى مكان الضيق.', 'Access through the groin vein and a stent placed at the narrowing.'),
       after: t('أدوية مضادة للصفايح لفترة، ومتابعة للنظر والصداع.', 'Antiplatelet medication for a period, and follow-up of vision and headache.'),
     },
@@ -144,7 +144,7 @@ export const moreProcedures = [
   {
     slug: 'spinal-angiography',
     icon: 'spinal',
-    title: t('القسطرة التشخيصية للنخاع الشوكى', 'Spinal Angiography'),
+    title: t('قسطرة المخ والنخاع الشوكى التشخيصية', 'Spinal Angiography'),
     short: t('صورة دقيقة لشرايين النخاع الشوكى لتشخيص التشوهات والوصلات الغير طبيعية.', 'A detailed view of the spinal cord arteries to diagnose malformations and abnormal connections.'),
     whatIs: t(
       'زى القسطرة المخية التشخيصية، لكن لشرايين النخاع الشوكى. بتساعد فى تشخيص تشوهات الأوعية والوصلات الغير طبيعية اللى ممكن تسبب ضعف أو تنميل فى الرجلين أو مشاكل فى التحكم فى البول.',
@@ -167,9 +167,9 @@ export const moreProcedures = [
     slug: 'vasospasm-treatment',
     icon: 'vasospasm',
     title: t('علاج تقلص شرايين المخ بعد النزيف', 'Cerebral Vasospasm Treatment'),
-    short: t('علاج انقباض شرايين المخ اللى ممكن يحصل بعد نزيف تمدد الشرايين، بالقسطرة.', 'Treating the narrowing of brain arteries that can follow a ruptured aneurysm, by catheter.'),
+    short: t('علاج انقباض شرايين المخ اللى ممكن يحصل بعد نزيف تمدد الشرايين، بالقسطرة المخية.', 'Treating the narrowing of brain arteries that can follow a ruptured aneurysm, by catheter.'),
     whatIs: t(
-      'بعد نزيف تمدد شرايين المخ، الشرايين ممكن تنقبض فى الأيام اللى بعده وتقلل وصول الدم. لما الأدوية لوحدها مش كفاية، بنوصل بالقسطرة للشريان وبنحقن دوا موسّع، أو نوسّعه ببالونة دقيقة.',
+      'بعد نزيف تمدد شرايين المخ، الشرايين ممكن تنقبض فى الأيام اللى بعده وتقلل وصول الدم. لما الأدوية لوحدها مش كفاية، بنوصل بالقسطرة المخية للشريان وبنحقن دوا موسّع، أو نوسّعه ببالونة دقيقة.',
       'After a ruptured brain aneurysm, the arteries can tighten in the following days and reduce blood flow. When medication alone is not enough, a catheter is used to deliver a widening drug into the artery or open it with a fine balloon.'
     ),
     whoFor: list(
@@ -178,7 +178,7 @@ export const moreProcedures = [
     ),
     steps: {
       before: t('متابعة لصيقة فى الرعاية المركزة وأشعة للتأكد من التقلص.', 'Close intensive care monitoring and imaging to confirm the narrowing.'),
-      during: t('قسطرة وحقن دوا موسّع داخل الشريان، أو توسيع ببالونة دقيقة.', 'A catheter to inject a widening drug into the artery, or to open it with a fine balloon.'),
+      during: t('قسطرة مخية وحقن دوا موسّع داخل الشريان، أو توسيع ببالونة دقيقة.', 'A catheter to inject a widening drug into the artery, or to open it with a fine balloon.'),
       after: t('استمرار المتابعة فى الرعاية، وممكن نحتاج نكرر الإجراء.', 'Continued intensive care monitoring; the procedure may need to be repeated.'),
     },
     risky: t('دى فترة صعبة على الأهل. بنتكلم معاكم بانتظام ونشرح كل تطور بوضوح.', 'This is a hard time for the family. We talk with you regularly and explain every change clearly.'),

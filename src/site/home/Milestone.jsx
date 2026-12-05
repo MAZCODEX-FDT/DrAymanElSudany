@@ -1,29 +1,46 @@
+import { ArrowUpRight } from 'lucide-react';
 import { useLang } from '@/i18n';
 import { press } from '@/data/content';
+import { useSettings } from '@/lib/settings';
+import { useContent, imgSrc } from '@/lib/content';
 import { Button } from '@/components/ui/Button';
 import { ArrowForward } from '@/components/ui/ArrowForward';
 import { Emblem } from '@/components/ui/Logo';
 import AnimatedContent from '@/components/reactbits/AnimatedContent';
 
-/** Home: the first brain catheterization in Sharqia (October 2026). The one place the site names a region, on purpose. */
+/**
+ * Home: the first brain catheterization in Sharqia (October 2026). The one place the site names a region, on purpose.
+ * Photo: the doctor himself (Website > Images > milestone_doctor, else the built-in cut-out), not the team press photo.
+ * Link to the Sharqia health directorate post: Dashboard > Settings > directorate_url.
+ */
 export function Milestone() {
   const { t, L, to, lang } = useLang();
+  const s = useSettings();
+  const { media } = useContent();
+  const upload = media.milestone_doctor;
   return (
     <section className="on-dark relative overflow-hidden bg-deep py-24 text-white sm:py-32">
       <Emblem variant="tonal" weight={1.2} className="pointer-events-none absolute -top-[20%] -start-[40%] w-[110vw] max-w-none opacity-60 lg:-start-[18%] lg:w-[60vw]" />
       <AnimatedContent stagger={0.12} className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <div className="relative mx-auto aspect-square w-full max-w-[280px] rounded-full bg-amber p-8 sm:max-w-[420px] sm:p-10 text-deep">
-            <div className="flex h-full flex-col items-center justify-center text-center">
+          <div className="relative mx-auto w-full max-w-[320px] sm:max-w-[440px]">
+            {upload ? (
+              <img src={imgSrc(upload.url)} alt={L(upload.alt) || t('brand.fullName')} loading="lazy" className="aspect-[4/5] w-full rounded-[2.5rem] object-cover object-top" />
+            ) : (
+              // Built-in cut-out on a Pulse Orange disc; the head rises above the circle.
+              <div className="relative aspect-[4/5] w-full">
+                <div className="absolute inset-x-0 bottom-0 aspect-square rounded-full bg-amber" />
+                <img src={imgSrc('images/dr-ayman-side.webp')} alt={t('brand.fullName')} width="726" height="1140" loading="lazy" className="absolute inset-x-0 bottom-0 mx-auto h-full w-auto max-w-none" />
+              </div>
+            )}
+            <div className="absolute -bottom-5 start-1/2 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-full bg-white px-5 py-3 text-deep shadow-xl rtl:translate-x-1/2">
               {lang === 'en' ? (
-                <span className="text-[5.5rem] font-bold leading-none sm:text-[7rem]" style={{ fontFamily: 'Outfit, sans-serif' }}>
-                  1<span className="align-top text-[0.45em]">st</span>
-                </span>
+                <span className="text-2xl font-bold leading-none" style={{ fontFamily: 'Outfit, sans-serif' }}>1<span className="align-top text-[0.6em]">st</span></span>
               ) : (
-                <span className="font-display text-7xl leading-tight sm:text-8xl">{t('milestone.factFirst')}</span>
+                <span className="font-display text-2xl leading-none">{t('milestone.factFirst')}</span>
               )}
-              <span className="font-display mt-4 text-2xl sm:text-3xl">{t('milestone.date')}</span>
-              <span className="mt-2 max-w-[14rem] text-sm leading-relaxed text-deep/80">{t('milestone.factFirstText')}</span>
+              <span className="h-6 w-px bg-deep/15" />
+              <span className="text-sm font-medium">{t('milestone.date')}</span>
             </div>
           </div>
         </div>
@@ -39,7 +56,12 @@ export function Milestone() {
               </a>
             ))}
           </div>
-          <div className="mt-10">
+          <div className="mt-10 flex flex-wrap gap-3">
+            {s.directorate_url && (
+              <Button href={s.directorate_url} target="_blank" rel="noopener" variant="amber" size="lg">
+                {t('milestone.directorate')} <ArrowUpRight size={18} className="rtl:-scale-x-100" />
+              </Button>
+            )}
             <Button to={to('/about')} variant="ghostDark" size="lg">
               {t('milestone.cta')} <ArrowForward size={18} />
             </Button>

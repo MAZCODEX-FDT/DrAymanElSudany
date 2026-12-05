@@ -17,7 +17,7 @@ function rng(seed) {
 const first = ['أحمد', 'محمد', 'محمود', 'مصطفى', 'هبة', 'منى', 'سامية', 'عادل', 'خالد', 'نادية', 'إبراهيم', 'فاطمة', 'سعيد', 'رانيا', 'حسن', 'ليلى', 'طارق', 'عبير', 'شريف', 'ياسمين'];
 const last = ['عبد الرحمن', 'السيد', 'فوزى', 'الشناوى', 'عبد الله', 'منصور', 'حسنين', 'رشاد', 'الجمال', 'عطية', 'زكى', 'سليمان'];
 const cities = ['العبور', 'الشروق', 'بدر', 'العاشر من رمضان', 'الزقازيق', 'بنها', 'مدينة نصر'];
-const reasons = ['كشف واستشارة', 'رأى تانى فى قسطرة', 'متابعة بعد قسطرة', 'أعراض جلطة سابقة', 'صداع أو دوخة مستمرة'];
+const reasons = ['كشف واستشارة', 'رأى تانى فى قسطرة مخية', 'متابعة بعد قسطرة مخية', 'أعراض جلطة سابقة', 'صداع أو دوخة مستمرة'];
 const procs = ['diagnostic-cerebral-angiography', 'carotid-stenting', 'brain-aneurysm', 'avm', 'acute-stroke', 'chronic-subdural-hematoma'];
 const docs = [
   { name: 'د. وائل عبد الحميد', specialty: 'مخ وأعصاب', city: 'العبور' },
@@ -119,7 +119,7 @@ function seed() {
       age: 38 + Math.floor(r() * 35),
       city: pick(cities),
       condition: pick(['ضيق الشريان السباتى', 'تمدد شريان بالمخ', 'جلطة سابقة', 'صداع مزمن', 'تشوه شريانى وريدى', 'نزيف مزمن تحت الأم الجافية']),
-      summary: 'تمت مراجعة الأشعة. محتاج قسطرة تشخيصية لتحديد الخطوة الجاية. تم شرح الحالة للمريض وابنه.',
+      summary: 'تمت مراجعة الأشعة. محتاج قسطرة مخية تشخيصية لتحديد الخطوة الجاية. تم شرح الحالة للمريض وابنه.',
       last_visit: isoDate(day(-Math.floor(r() * 60))),
     });
   }
@@ -157,16 +157,15 @@ function seed() {
     // Sample reviews for the demo only (source says so). Real ones are added and approved in the dashboard.
     testimonials: withIds([
       ['دكتور ممتاز، سمعنى للآخر وشرحلى أنا وولادى الحالة بالتفصيل قبل أى قرار.', 'An excellent doctor. He listened to the end and explained everything to me and my children before any decision.', 'م. ع.', 5],
-      ['أحسن حاجة إنه قال بصراحة إن والدى مش محتاج قسطرة، وكتب لنا خطة متابعة واضحة.', 'The best thing was that he honestly said my father did not need a catheter, and wrote us a clear follow-up plan.', 'س. ح.', 5],
+      ['أحسن حاجة إنه قال بصراحة إن والدى مش محتاج قسطرة مخية، وكتب لنا خطة متابعة واضحة.', 'The best thing was that he honestly said my father did not need a catheter, and wrote us a clear follow-up plan.', 'س. ح.', 5],
       ['مستمع جيد جدًا، وبيرد على الواتساب بسرعة لما بنبعت الأشعة.', 'A very good listener, and he replies quickly on WhatsApp when we send scans.', 'أ. م.', 5],
       ['الكشف كان منظم والدكتور خد وقته معانا ومحسسناش إننا مستعجلين.', 'The visit was organised and the doctor took his time with us; we never felt rushed.', 'ن. ك.', 4],
-      ['شرح القسطرة بالرسومات وبلغة بسيطة، أمى فهمت كل حاجة.', 'He explained the procedure with drawings in simple words; my mother understood everything.', 'ه. ر.', 5],
+      ['شرح القسطرة المخية بالرسومات وبلغة بسيطة، أمى فهمت كل حاجة.', 'He explained the procedure with drawings in simple words; my mother understood everything.', 'ه. ر.', 5],
       ['متابعة ممتازة بعد الإجراء، كان بيسأل علينا بنفسه.', 'Excellent follow-up after the procedure; he checked on us himself.', 'ك. ف.', 5],
     ].map(([quote_ar, quote_en, author, rating]) => ({ quote_ar, quote_en, author, source: 'مثال للمعاينة · Demo sample', rating, approved: true }))),
     settings: {
       phone: CLINIC.phone,
       whatsapp: CLINIC.whatsapp,
-      email: CLINIC.email,
       website: CLINIC.website,
       address_ar: CLINIC.address_ar,
       address_en: CLINIC.address_en,
@@ -218,7 +217,7 @@ export const GOOGLE_SAMPLE = {
   url: '',
   reviews_ar: [
     { author: 'م. ع.', rating: 5, text: 'سمعنا للآخر وشرح لنا كل حاجة قبل أى قرار.', when: 'من أسبوع' },
-    { author: 'س. ح.', rating: 5, text: 'قال بصراحة إن والدى مش محتاج قسطرة، وكتب لنا خطة متابعة واضحة.', when: 'من 3 أسابيع' },
+    { author: 'س. ح.', rating: 5, text: 'قال بصراحة إن والدى مش محتاج قسطرة مخية، وكتب لنا خطة متابعة واضحة.', when: 'من 3 أسابيع' },
     { author: 'أ. م.', rating: 5, text: 'بيرد على الواتساب بسرعة لما بنبعت الأشعة.', when: 'من شهر' },
   ],
   reviews_en: [

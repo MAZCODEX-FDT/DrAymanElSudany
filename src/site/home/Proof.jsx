@@ -1,21 +1,22 @@
 import { useLang } from '@/i18n';
-import { press } from '@/data/content';
+import { press, experience } from '@/data/content';
 import CountUp from '@/components/reactbits/CountUp';
 import AnimatedContent from '@/components/reactbits/AnimatedContent';
 import { Marquee } from '@/components/ui/Marquee';
 
 export function Proof() {
-  const { t, L, lang } = useLang();
+  const { t, L } = useLang();
   const items = [
+    { value: <CountUp to={experience.neurology} duration={1.6} />, text: t('proof.years') },
+    { value: <CountUp to={experience.cath} duration={1.6} />, text: t('proof.cathYears') },
     { value: <CountUp to={715} duration={2.2} separator="," />, suffix: '+', text: t('proof.reviews') },
-    { value: lang === 'en' ? '1 of a kind' : 'نادر', text: t('proof.rare') },
     { value: <CountUp to={58} duration={1.8} />, text: t('proof.listener') },
   ];
   return (
     <section className="relative bg-linen py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <p className="eyebrow mb-12">{t('proof.eyebrow')}</p>
-        <AnimatedContent stagger={0.15} distance={60} blur={8} className="grid gap-px overflow-hidden rounded-[2rem] border border-deep/10 bg-deep/10 md:grid-cols-3">
+        <AnimatedContent stagger={0.15} distance={60} blur={8} className="grid gap-px overflow-hidden rounded-[2rem] border border-deep/10 bg-deep/10 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((it, i) => (
             <div key={i} className="group relative bg-linen p-8 transition-colors duration-500 hover:bg-white sm:p-10">
               <div className="font-display flex items-baseline gap-1 text-5xl text-deep sm:text-6xl">

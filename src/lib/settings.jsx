@@ -24,8 +24,23 @@ export function SettingsProvider({ children }) {
 export function whatsappHref(settings, lang, text) {
   const num = (settings.whatsapp || '').replace(/\D/g, '');
   if (!num) return withBase(lang === 'en' ? '/en/book' : '/book');
-  const msg = text || (lang === 'en' ? 'Hello, I would like to book a visit with Dr. Ayman El Sudany.' : 'السلام عليكم، عايز أحجز ميعاد مع د. أيمن السودانى.');
+  const msg = text || (lang === 'en' ? 'Hello, I would like to book a visit with Dr. Ayman El-Sudany.' : 'السلام عليكم، عايز أحجز ميعاد مع د. أيمن السودانى.');
   const intl = num.startsWith('0') ? `20${num.slice(1)}` : num;
   return `https://wa.me/${intl}?text=${encodeURIComponent(msg)}`;
 }
+/**
+ * Opens WhatsApp with a ready message. Called straight from a form submit (a user tap), so the
+ * new tab is not blocked; if a browser still blocks it, the current tab goes to WhatsApp instead.
+ */
+export function openWhatsApp(href) {
+  const w = window.open(href, '_blank');
+  if (w) {
+    try {
+      w.opener = null;
+    } catch {
+      /* cross-origin */
+    }
+  } else window.location.href = href;
+}
+
 export const telHref = (settings) => (settings.phone ? `tel:${settings.phone.replace(/\s/g, '')}` : null);

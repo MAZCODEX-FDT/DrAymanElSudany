@@ -16,7 +16,6 @@ export default function Legal({ kind }) {
   const other = kind === 'privacy' ? ['/terms', terms.title] : ['/privacy', privacy.title];
   const fill = (text) =>
     L(text)
-      .replace(/\{email\}/g, s.email || 'info@DrAymanElsudany.com')
       .replace(/\{phone\}/g, s.whatsapp || s.phone || '+20 100 753 3973');
   const date = new Date(`${legalUpdated}T12:00:00Z`).toLocaleDateString(en ? 'en-GB' : 'ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
 

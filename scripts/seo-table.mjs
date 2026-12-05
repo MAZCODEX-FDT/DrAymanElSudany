@@ -22,7 +22,7 @@ Generated from \`src/data/seo.js\` by \`npm run seo:table\`. Edit that file, the
 How to use it:
 
 - The **primary keyword** goes in the page's H1 or first paragraph and in the title. Secondary keywords appear naturally in the copy, never stuffed.
-- Titles render as "Title | د. أيمن السودانى" (Arabic) or "Title | Dr. Ayman El Sudany" (English). Keep the title part under about 45 characters.
+- Titles render as "Title | د. أيمن السودانى" (Arabic) or "Title | Dr. Ayman El-Sudany" (English). Keep the title part under about 45 characters.
 - Descriptions should stay around 120 to 155 characters.
 - Rules: Arabic first, word-final ى, no prices, no promised results, no city or area names (the clinic address appears on /contact only).
 - Arabic pages live at \`/path\`, English at \`/en/path\`. Every page sets a canonical link and ar / en / x-default alternates.

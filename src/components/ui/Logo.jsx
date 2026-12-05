@@ -2,7 +2,7 @@ import { cn } from '@/lib/cn';
 import { useLang } from '@/i18n';
 
 // Logo option A (branding/v3/logos, master files): the mark joins the أ of Ayman (tall stroke, orange point) to the س of
-// El Sudany (rising teeth and bowl). The name is set in Reem Kufi (logo only); the footer uses the outlined master lockup.
+// El-Sudany (rising teeth and bowl). The name is set in Reem Kufi (logo only); the footer uses the outlined master lockup.
 export const MARK_VIEWBOX = '0 0 750 1000';
 export const MARK_PATH =
   'M 501.12 743.20 C 483.13 1041.94 98.86 1069.53 0.00 761.33 L 36.25 755.29 C 138.97 960.73 422.96 942.60 429.00 712.99 L 429.00 501.51 L 501.51 465.26 L 501.51 676.74 L 549.85 676.74 L 549.85 344.41 L 622.36 308.16 L 622.36 676.74 L 670.69 676.74 L 670.69 175.23 L 743.20 138.97 L 743.20 743.20 L 501.12 743.20 Z';
@@ -46,7 +46,7 @@ export function Logo({ light, className }) {
         {lang === 'en' ? (
           <>
             <span className={cn('block text-[19px] font-semibold tracking-tight', name)} style={OUTFIT}>
-              Dr. Ayman El Sudany
+              Dr. Ayman El-Sudany
             </span>
             <span className={cn('block text-[10px] tracking-[0.16em]', light ? 'text-linen/70' : 'text-slate')} style={OUTFIT}>
               Neurology &amp; Neuro-Intervention
@@ -74,7 +74,7 @@ export function LogoFull({ light, tight, className }) {
   return (
     <img
       src={`${import.meta.env.BASE_URL}brand/logo-horizontal-${light ? 'reverse' : 'color'}${tight ? '-tight' : ''}.svg`}
-      alt="د. أيمن السودانى · Dr. Ayman El Sudany"
+      alt="د. أيمن السودانى · Dr. Ayman El-Sudany"
       width={w}
       height={h}
       className={cn('h-auto w-72', className)}
