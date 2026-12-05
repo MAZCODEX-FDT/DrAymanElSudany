@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Support\Settings;
+use App\Support\Rows;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
@@ -19,7 +20,11 @@ class SeoController extends Controller
         $paths = self::PAGES;
         try {
             foreach (['procedures', 'articles'] as $table) {
-                foreach (DB::table($table)->where('enabled', true)->orderBy('sort')->orderBy('id')->pluck('slug') as $slug) {
+                $q = DB::table($table)->where('enabled', true);
+                if ($table === 'articles') {
+                    Rows::onlyPublishedArticles($q);
+                }
+                foreach ($q->orderBy('sort')->orderBy('id')->pluck('slug') as $slug) {
                     $paths[] = "/$table/$slug";
                 }
             }

@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { publicContent } from './api';
+import { cairoToday, isScheduled } from './schedule';
 
 // Website content managed from the dashboard (Website section): procedures, FAQs, branches,
 // about-the-doctor blocks and images. Loaded once per visit; the last copy is kept in
@@ -44,9 +45,10 @@ export function normalize(raw) {
     if (m.slot === 'gallery') gallery.push(item);
     else if (!media[m.slot]) media[m.slot] = item;
   }
+  const today = cairoToday();
   const articles = (raw.articles || [])
     .map((a) => ({ id: a.id, slug: a.slug, category: bi(a, 'category'), title: bi(a, 'title'), excerpt: bi(a, 'excerpt'), body: bi(a, 'body'), image: a.image || '', date: a.published_on || '' }))
-    .filter((a) => a.slug && (a.title.ar || a.title.en))
+    .filter((a) => a.slug && (a.title.ar || a.title.en) && !isScheduled(a.date, today))
     .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   return { procedures, faqs, branches, about, media, gallery, articles };
 }
