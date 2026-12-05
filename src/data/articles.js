@@ -5,7 +5,7 @@
 export const defaultArticles = [
   {
     slug: 'what-is-brain-angiography',
-    category_ar: 'القسطرة',
+    category_ar: 'القسطرة المخية',
     category_en: 'Angiography',
     title_ar: 'قسطرة المخ التشخيصية: إيه اللى بيحصل بالظبط؟',
     title_en: 'Diagnostic brain angiography: what actually happens?',
@@ -14,7 +14,7 @@ export const defaultArticles = [
     body_ar: `قسطرة المخ التشخيصية هى أدق طريقة نشوف بيها شرايين المخ من جوه. بنستخدمها لما الرنين أو المقطعية مش كفاية عشان ناخد قرار.
 
 ## قبلها
-الدكتور بيراجع الأشعة والتحاليل، خصوصًا وظائف الكلى، وبيسأل عن أى حساسية من الصبغة. وبيشرح للمريض وأهله ليه القسطرة محتاجينها، وإيه البدائل.
+الدكتور بيراجع الأشعة والتحاليل، خصوصًا وظائف الكلى، وبيسأل عن أى حساسية من الصبغة. وبيشرح للمريض وأهله ليه القسطرة المخية محتاجينها، وإيه البدائل.
 
 ## أثناءها
 - غالبًا بيكون المريض صاحى مع بنج موضعى، ومعاه تخدير خفيف حسب الحالة
@@ -58,7 +58,7 @@ Every case has its own details, and this is general information. Ask the doctor 
 - وجود ضغط عالى أو تدخين أو تاريخ عائلى
 
 ## الاختيارات
-فى حالات بنتابعها بالأشعة على فترات، وحالات بننصح فيها بعلاج بالقسطرة، وحالات محتاجة رأى جراحى. الدكتور بيشرح كل اختيار ومميزاته وعيوبه، والقرار بيتاخد مع المريض وأهله.
+فى حالات بنتابعها بالأشعة على فترات، وحالات بننصح فيها بعلاج بالقسطرة المخية، وحالات محتاجة رأى جراحى. الدكتور بيشرح كل اختيار ومميزاته وعيوبه، والقرار بيتاخد مع المريض وأهله.
 
 ## إمتى تروح الطوارئ فورًا؟
 لو حصل صداع مفاجئ وشديد جدًا، أو ترجيع مع تشوش، أو إغماء.`,
@@ -135,7 +135,7 @@ One sign is enough to act.`,
 - صحة المريض العامة والأمراض التانية
 
 ## الاختيارات
-العلاج بالأدوية وضبط عوامل الخطر أساسى فى كل الحالات. وفى حالات معينة بيتناقش التدخل، سواء بدعامة بالقسطرة أو بالجراحة، والدكتور بيشرح الفرق بينهم بوضوح.
+العلاج بالأدوية وضبط عوامل الخطر أساسى فى كل الحالات. وفى حالات معينة بيتناقش التدخل، سواء بدعامة بالقسطرة المخية أو بالجراحة، والدكتور بيشرح الفرق بينهم بوضوح.
 
 ## اللى نطلبه منك
 هات الدوبلر والأشعة كلها، وقائمة الأدوية، وأى تقارير عن أعراض قبل كده.`,
@@ -162,7 +162,7 @@ The Doppler and all imaging, your medicine list, and any reports of earlier symp
     title_en: "Winter and stroke: why the risk rises in the cold",
     excerpt_ar: "البرد بيرفع الضغط وبيخلى الدم أتقل. خطوات بسيطة تحمى اللى عندهم عوامل خطر.",
     excerpt_en: "Cold raises blood pressure and thickens the blood. Simple steps protect people at risk.",
-    body_ar: "فى الشتا الشرايين بتضيق عشان الجسم يحافظ على حرارته، فالضغط بيعلى. وقلة شرب المية وقلة الحركة بتخلى الدم أتقل. عشان كده حالات الجلطات بتزيد فى الشهور الباردة، خصوصًا عند كبار السن.\n\n## مين محتاج ياخد باله أكتر؟\n- مرضى الضغط والسكر\n- اللى عندهم رجفان أذينى أو أمراض قلب\n- المدخنين\n- اللى حصلهم جلطة قبل كده\n\n## خطوات بسيطة\n- قيس الضغط بانتظام فى الشتا، ولو بيعلى كلم الدكتور يظبط العلاج\n- اشرب مية حتى لو مش عطشان\n- البس تقيل واطلع من البيت الدافى للبرد بالتدريج\n- متوقفش أى دوا من نفسك\n\nلو ظهر ضعف مفاجئ فى ناحية، أو عوج فى البُق، أو تقل فى الكلام: ده طوارئ. روح أقرب مستشفى فيها قسطرة مخ فورًا.",
+    body_ar: "فى الشتا الشرايين بتضيق عشان الجسم يحافظ على حرارته، فالضغط بيعلى. وقلة شرب المية وقلة الحركة بتخلى الدم أتقل. عشان كده حالات الجلطات بتزيد فى الشهور الباردة، خصوصًا عند كبار السن.\n\n## مين محتاج ياخد باله أكتر؟\n- مرضى الضغط والسكر\n- اللى عندهم رجفان أذينى أو أمراض قلب\n- المدخنين\n- اللى حصلهم جلطة قبل كده\n\n## خطوات بسيطة\n- قيس الضغط بانتظام فى الشتا، ولو بيعلى كلم الدكتور يظبط العلاج\n- اشرب مية حتى لو مش عطشان\n- البس تقيل واطلع من البيت الدافى للبرد بالتدريج\n- متوقفش أى دوا من نفسك\n\nلو ظهر ضعف مفاجئ فى ناحية، أو عوج فى البُق، أو تقل فى الكلام: ده طوارئ. روح أقرب مستشفى فيها قسطرة مخية فورًا.",
     body_en: "In winter the arteries narrow to keep the body warm, so blood pressure rises. Drinking less and moving less make the blood thicker. That is why strokes rise in the cold months, especially in older people.\n\n## Who needs to be more careful?\n- People with high blood pressure or diabetes\n- People with atrial fibrillation or heart disease\n- Smokers\n- Anyone who has had a stroke before\n\n## Simple steps\n- Check your blood pressure regularly in winter, and if it rises ask the doctor to adjust treatment\n- Drink water even if you are not thirsty\n- Dress warmly and move from a warm house into the cold gradually\n- Never stop a medicine on your own\n\nSudden weakness on one side, a drooping mouth or slurred speech is an emergency. Go straight to the nearest hospital with brain catheterization.",
     published_on: '2026-12-10',
   },
@@ -194,11 +194,11 @@ The Doppler and all imaging, your medicine list, and any reports of earlier symp
     slug: 'thrombectomy-time-window',
     category_ar: "الجلطات",
     category_en: "Stroke",
-    title_ar: "شفط الجلطة بالقسطرة: ليه كل دقيقة بتفرق؟",
+    title_ar: "شفط الجلطة بالقسطرة المخية: ليه كل دقيقة بتفرق؟",
     title_en: "Removing a stroke clot by catheter: why every minute counts",
-    excerpt_ar: "فى جلطات الشرايين الكبيرة، القسطرة ممكن تشيل الجلطة. لكن الوقت هو العامل الأهم.",
+    excerpt_ar: "فى جلطات الشرايين الكبيرة، القسطرة المخية ممكن تشيل الجلطة. لكن الوقت هو العامل الأهم.",
     excerpt_en: "In large-artery strokes a catheter can remove the clot, but time is the key factor.",
-    body_ar: "لما جلطة تسد شريان كبير فى المخ، خلايا المخ بتبدأ تموت بسرعة. فيه علاجين ممكن يفتحوا الشريان: دوا مذيب للجلطة فى الوريد، وشفط الجلطة بالقسطرة.\n\n## يعنى إيه شفط الجلطة؟\nأنبوبة رفيعة بتدخل من شريان الفخد أو الرسغ لحد مكان الجلطة فى المخ، وبتسحبها أو تشفطها. الإجراء ده بيتعمل فى مراكز فيها قسطرة مخ وفريق جاهز.\n\n## الوقت\n- كل ما الشريان يتفتح بدرى، فرصة الحفاظ على وظايف المخ أعلى\n- فى حالات كتير بيتعمل فى أول 6 ساعات، وفى حالات مختارة لحد 24 ساعة حسب الأشعة\n\n## دورك كأهل\n- اعرف علامات الجلطة واتحرك فورًا\n- اكتب الساعة اللى المريض كان فيها كويس آخر مرة\n- روح مستشفى فيها قسطرة مخ لو ممكن\n\nقرار العلاج بيعتمد على الأشعة وحالة المريض، ومش كل جلطة مناسبة للقسطرة.",
+    body_ar: "لما جلطة تسد شريان كبير فى المخ، خلايا المخ بتبدأ تموت بسرعة. فيه علاجين ممكن يفتحوا الشريان: دوا مذيب للجلطة فى الوريد، وشفط الجلطة بالقسطرة المخية.\n\n## يعنى إيه شفط الجلطة؟\nأنبوبة رفيعة بتدخل من شريان الفخد أو الرسغ لحد مكان الجلطة فى المخ، وبتسحبها أو تشفطها. الإجراء ده بيتعمل فى مراكز فيها قسطرة مخية وفريق جاهز.\n\n## الوقت\n- كل ما الشريان يتفتح بدرى، فرصة الحفاظ على وظايف المخ أعلى\n- فى حالات كتير بيتعمل فى أول 6 ساعات، وفى حالات مختارة لحد 24 ساعة حسب الأشعة\n\n## دورك كأهل\n- اعرف علامات الجلطة واتحرك فورًا\n- اكتب الساعة اللى المريض كان فيها كويس آخر مرة\n- روح مستشفى فيها قسطرة مخية لو ممكن\n\nقرار العلاج بيعتمد على الأشعة وحالة المريض، ومش كل جلطة مناسبة للقسطرة المخية.",
     body_en: "When a clot blocks a large brain artery, brain cells start dying quickly. Two treatments can open the artery: a clot-dissolving drug through a vein, and removing the clot by catheter (thrombectomy).\n\n## What is thrombectomy?\nA thin tube goes in through the groin or wrist artery up to the clot in the brain and pulls or suctions it out. It is done in centres with brain catheterization and a team on call.\n\n## Time\n- The earlier the artery is opened, the better the chance of keeping brain function\n- It is often done within the first 6 hours, and in selected cases up to 24 hours depending on the scans\n\n## The family's role\n- Know the stroke signs and act at once\n- Note the time the patient was last seen well\n- Go to a hospital with brain catheterization if you can\n\nThe treatment decision depends on the scans and the patient's condition; not every stroke is suitable for a catheter.",
     published_on: '2027-01-25',
   },
@@ -246,7 +246,7 @@ The Doppler and all imaging, your medicine list, and any reports of earlier symp
     title_en: "Brain arteriovenous malformation: what it is and how it is treated",
     excerpt_ar: "تشابك غير طبيعى بين شرايين وأوردة المخ، ساعات بيتكشف بالصدفة وساعات بعد نزيف أو تشنجات.",
     excerpt_en: "An abnormal tangle between brain arteries and veins, sometimes found by chance and sometimes after a bleed or seizure.",
-    body_ar: "فى الطبيعى الدم بيعدى من الشرايين للشعيرات الدقيقة وبعدين للأوردة. فى التشوه الشريانى الوريدى (AVM) فيه كُبة من الأوعية بتوصل الشريان بالوريد على طول، فالضغط عليها بيبقى عالى.\n\n## بيظهر إزاى؟\n- نزيف فى المخ\n- تشنجات\n- صداع مستمر\n- أو بالصدفة فى رنين\n\n## التشخيص\nالرنين بيكشفه، وقسطرة المخ التشخيصية بترسم خريطة دقيقة للشرايين اللى بتغذيه والأوردة اللى بتصرفه.\n\n## طرق العلاج\n- القسطرة: سد الأوعية المغذية بمادة لاصقة من جوه\n- الجراحة: استئصال التشوه\n- الإشعاع الموجه\n- وأحيانًا المتابعة بس\n\nغالبًا القرار بيتاخد فى فريق، وأحيانًا بنجمع أكتر من طريقة. كل حالة ليها تفاصيلها.",
+    body_ar: "فى الطبيعى الدم بيعدى من الشرايين للشعيرات الدقيقة وبعدين للأوردة. فى التشوه الشريانى الوريدى (AVM) فيه كُبة من الأوعية بتوصل الشريان بالوريد على طول، فالضغط عليها بيبقى عالى.\n\n## بيظهر إزاى؟\n- نزيف فى المخ\n- تشنجات\n- صداع مستمر\n- أو بالصدفة فى رنين\n\n## التشخيص\nالرنين بيكشفه، وقسطرة المخ التشخيصية بترسم خريطة دقيقة للشرايين اللى بتغذيه والأوردة اللى بتصرفه.\n\n## طرق العلاج\n- القسطرة المخية: سد الأوعية المغذية بمادة لاصقة من جوه\n- الجراحة: استئصال التشوه\n- الإشعاع الموجه\n- وأحيانًا المتابعة بس\n\nغالبًا القرار بيتاخد فى فريق، وأحيانًا بنجمع أكتر من طريقة. كل حالة ليها تفاصيلها.",
     body_en: "Normally blood passes from arteries into tiny capillaries and then into veins. In an arteriovenous malformation (AVM) a tangle of vessels connects arteries straight to veins, so the pressure inside it is high.\n\n## How does it show?\n- A brain bleed\n- Seizures\n- Persistent headache\n- Or by chance on an MRI\n\n## Diagnosis\nMRI finds it, and diagnostic brain angiography draws an exact map of the arteries feeding it and the veins draining it.\n\n## Treatment options\n- Catheter: blocking the feeding vessels with a glue-like material from inside\n- Surgery: removing the malformation\n- Focused radiation\n- Sometimes observation alone\n\nThe decision is usually made by a team, and methods are sometimes combined. Every case has its own details.",
     published_on: '2027-03-25',
   },
@@ -254,11 +254,11 @@ The Doppler and all imaging, your medicine list, and any reports of earlier symp
     slug: 'aneurysm-coiling-or-clipping',
     category_ar: "تمدد الشرايين",
     category_en: "Aneurysm",
-    title_ar: "علاج تمدد شرايين المخ: القسطرة ولا الجراحة؟",
+    title_ar: "علاج تمدد شرايين المخ: القسطرة المخية ولا الجراحة؟",
     title_en: "Treating a brain aneurysm: catheter or surgery?",
-    excerpt_ar: "فيه طريقتين أساسيين: سد التمدد من جوه بالقسطرة، أو تقفيله بمشبك جراحى.",
+    excerpt_ar: "فيه طريقتين أساسيين: سد التمدد من جوه بالقسطرة المخية، أو تقفيله بمشبك جراحى.",
     excerpt_en: "There are two main ways: sealing the aneurysm from inside by catheter, or closing it with a surgical clip.",
-    body_ar: "لما الفريق يقرر إن التمدد محتاج علاج، السؤال الجاى: بأنهى طريقة؟\n\n## العلاج بالقسطرة\n- أنبوبة رفيعة بتوصل للتمدد من شريان الفخد أو الرسغ\n- بيتملى بلفايف دقيقة (coils)، وأحيانًا مع دعامة أو دعامة محولة للتدفق\n- مفيش فتح للجمجمة، والإقامة فى المستشفى غالبًا أقصر\n\n## الجراحة\n- فتح جزء صغير من الجمجمة وتركيب مشبك على رقبة التمدد\n- مناسبة لأشكال وأماكن معينة\n\n## القرار بيعتمد على\n- شكل التمدد ومكانه وحجم رقبته\n- سن المريض وحالته\n- هل حصل نزيف ولا لأ\n\nالمتابعة بعد العلاج مهمة فى الطريقتين، غالبًا بأشعة بعد شهور. الدكتور بيشرح الاختيارات المناسبة لحالتك بالتفصيل.",
+    body_ar: "لما الفريق يقرر إن التمدد محتاج علاج، السؤال الجاى: بأنهى طريقة؟\n\n## العلاج بالقسطرة المخية\n- أنبوبة رفيعة بتوصل للتمدد من شريان الفخد أو الرسغ\n- بيتملى بلفايف دقيقة (coils)، وأحيانًا مع دعامة أو دعامة محولة للتدفق\n- مفيش فتح للجمجمة، والإقامة فى المستشفى غالبًا أقصر\n\n## الجراحة\n- فتح جزء صغير من الجمجمة وتركيب مشبك على رقبة التمدد\n- مناسبة لأشكال وأماكن معينة\n\n## القرار بيعتمد على\n- شكل التمدد ومكانه وحجم رقبته\n- سن المريض وحالته\n- هل حصل نزيف ولا لأ\n\nالمتابعة بعد العلاج مهمة فى الطريقتين، غالبًا بأشعة بعد شهور. الدكتور بيشرح الاختيارات المناسبة لحالتك بالتفصيل.",
     body_en: "Once the team decides an aneurysm needs treatment, the next question is how.\n\n## Catheter treatment (endovascular)\n- A thin tube reaches the aneurysm from the groin or wrist\n- It is filled with fine coils, sometimes with a stent or a flow-diverting stent\n- No opening of the skull, and the hospital stay is usually shorter\n\n## Surgery\n- A small opening in the skull and a clip placed across the neck of the aneurysm\n- Suits certain shapes and locations\n\n## The decision depends on\n- The aneurysm's shape, location and neck size\n- The patient's age and condition\n- Whether it has bled\n\nFollow-up after treatment matters with both methods, usually with imaging months later. The doctor explains the options that fit your case in detail.",
     published_on: '2027-04-10',
   },
@@ -342,7 +342,7 @@ The Doppler and all imaging, your medicine list, and any reports of earlier symp
     title_en: "Carotid stenting: before, during and after",
     excerpt_ar: "لما ضيق شريان الرقبة يكون شديد، الدعامة بتفتحه من جوه. هنا الخطوات ببساطة.",
     excerpt_en: "When a neck artery is severely narrowed, a stent opens it from inside. Here are the steps, simply.",
-    body_ar: "دعامة الشريان السباتى بتتعمل عشان تقلل خطر الجلطة لما الضيق يكون شديد، خصوصًا لو كان عمل أعراض قبل كده.\n\n## قبلها\n- دوبلر وأشعة بالصبغة أو قسطرة تشخيصية لتحديد الضيق بالظبط\n- أدوية مضادة للصفايح قبلها بأيام\n- مراجعة وظايف الكلى والأدوية\n\n## أثناءها\n- المريض غالبًا صاحى مع بنج موضعى\n- أنبوبة رفيعة من شريان الفخد أو الرسغ لحد الرقبة\n- فلتر صغير بيحمى المخ، وبعدين الدعامة بتتفتح مكان الضيق\n\n## بعدها\n- ملاحظة يوم تقريبًا\n- أدوية مضادة للصفايح لفترة بيحددها الدكتور، متوقفهاش من نفسك\n- دوبلر متابعة بعد شهور\n\nالقرار بين الدعامة والجراحة والعلاج بالأدوية بس بيعتمد على شكل الضيق وحالة المريض. الدكتور بيشرح ده بالتفصيل.",
+    body_ar: "دعامة الشريان السباتى بتتعمل عشان تقلل خطر الجلطة لما الضيق يكون شديد، خصوصًا لو كان عمل أعراض قبل كده.\n\n## قبلها\n- دوبلر وأشعة بالصبغة أو قسطرة مخية تشخيصية لتحديد الضيق بالظبط\n- أدوية مضادة للصفايح قبلها بأيام\n- مراجعة وظايف الكلى والأدوية\n\n## أثناءها\n- المريض غالبًا صاحى مع بنج موضعى\n- أنبوبة رفيعة من شريان الفخد أو الرسغ لحد الرقبة\n- فلتر صغير بيحمى المخ، وبعدين الدعامة بتتفتح مكان الضيق\n\n## بعدها\n- ملاحظة يوم تقريبًا\n- أدوية مضادة للصفايح لفترة بيحددها الدكتور، متوقفهاش من نفسك\n- دوبلر متابعة بعد شهور\n\nالقرار بين الدعامة والجراحة والعلاج بالأدوية بس بيعتمد على شكل الضيق وحالة المريض. الدكتور بيشرح ده بالتفصيل.",
     body_en: "A carotid stent is placed to lower the risk of stroke when narrowing is severe, especially if it has already caused symptoms.\n\n## Before\n- A Doppler and a contrast scan or diagnostic angiogram to measure the narrowing exactly\n- Antiplatelet medicines for some days beforehand\n- A review of kidney function and medicines\n\n## During\n- The patient is usually awake with local anaesthetic\n- A thin tube travels from the groin or wrist up to the neck\n- A small filter protects the brain, then the stent is opened across the narrowing\n\n## After\n- About a day of observation\n- Antiplatelet medicines for a period set by the doctor; do not stop them yourself\n- A follow-up Doppler months later\n\nThe choice between stenting, surgery and medicines alone depends on the narrowing and the patient. The doctor explains this in detail.",
     published_on: '2027-07-25',
   },
@@ -354,7 +354,7 @@ The Doppler and all imaging, your medicine list, and any reports of earlier symp
     title_en: "Brain MRI or CT? The difference, simply",
     excerpt_ar: "كل أشعة ليها وقتها. المقطعية أسرع فى الطوارئ، والرنين أدق فى تفاصيل كتير.",
     excerpt_en: "Each scan has its moment. CT is faster in emergencies; MRI shows more detail in many cases.",
-    body_ar: "الأهل كتير بيسألوا: ليه الدكتور طلب مقطعية مش رنين، أو العكس؟\n\n## الأشعة المقطعية (CT)\n- سريعة جدًا، دقايق\n- ممتازة لكشف النزيف\n- أول أشعة فى طوارئ الجلطات\n- فيها إشعاع بسيط\n\n## الرنين المغناطيسى (MRI)\n- أدق فى كشف الجلطات الصغيرة والبدرية\n- بيوضح الأورام والتصلب المتعدد والتشوهات\n- أطول، وصوته عالى\n- مفيهوش إشعاع، لكن ممنوع مع بعض الأجهزة المعدنية\n\n## أشعة الشرايين\n- مقطعية أو رنين على الشرايين بتوضح التمددات والضيق\n- القسطرة التشخيصية لسه الأدق لما نحتاج قرار علاج\n\nهات كل الأشعة القديمة معاك على CD والتقارير، المقارنة بتفرق كتير فى القرار.",
+    body_ar: "الأهل كتير بيسألوا: ليه الدكتور طلب مقطعية مش رنين، أو العكس؟\n\n## الأشعة المقطعية (CT)\n- سريعة جدًا، دقايق\n- ممتازة لكشف النزيف\n- أول أشعة فى طوارئ الجلطات\n- فيها إشعاع بسيط\n\n## الرنين المغناطيسى (MRI)\n- أدق فى كشف الجلطات الصغيرة والبدرية\n- بيوضح الأورام والتصلب المتعدد والتشوهات\n- أطول، وصوته عالى\n- مفيهوش إشعاع، لكن ممنوع مع بعض الأجهزة المعدنية\n\n## أشعة الشرايين\n- مقطعية أو رنين على الشرايين بتوضح التمددات والضيق\n- القسطرة المخية التشخيصية لسه الأدق لما نحتاج قرار علاج\n\nهات كل الأشعة القديمة معاك على CD والتقارير، المقارنة بتفرق كتير فى القرار.",
     body_en: "Families often ask why the doctor ordered a CT and not an MRI, or the other way round.\n\n## CT scan\n- Very fast, a few minutes\n- Excellent for finding bleeding\n- The first scan in stroke emergencies\n- Involves a small dose of radiation\n\n## MRI\n- More precise for small and early strokes\n- Shows tumours, multiple sclerosis and malformations\n- Takes longer and is noisy\n- No radiation, but not allowed with some metal devices\n\n## Artery imaging\n- CT or MR angiography shows aneurysms and narrowing\n- Diagnostic catheter angiography is still the most precise when a treatment decision is needed\n\nBring all your previous scans on CD with their reports; comparison makes a real difference to the decision.",
     published_on: '2027-08-10',
   },
@@ -378,7 +378,7 @@ The Doppler and all imaging, your medicine list, and any reports of earlier symp
     title_en: "Hearing your pulse in your ear: sometimes the cause is in the brain's vessels",
     excerpt_ar: "الطنين اللى ماشى مع ضربات القلب يستاهل كشف، لأن أحيانًا سببه ناسور شريانى وريدى.",
     excerpt_en: "Ringing that beats with your heart deserves a check, because it is sometimes caused by an arteriovenous fistula.",
-    body_ar: "أغلب الطنين صفير ثابت سببه الودن. لكن لو الصوت ماشى مع ضربات قلبك، زى \"وش وش\" مع كل نبضة، ده اسمه طنين نابض، وليه أسباب مختلفة.\n\n## أسباب ممكنة\n- ناسور شريانى وريدى فى أغشية المخ (Dural AV fistula)\n- ضيق فى أحد أوردة المخ\n- ضيق فى شريان الرقبة\n- أسباب فى الودن نفسها\n\n## إمتى تستعجل؟\n- الصوت بدأ جديد وبيزيد\n- معاه صداع أو زغللة\n- ضعف أو تشنجات\n\n## التشخيص\nكشف، ورنين على المخ والأوعية، وأحيانًا قسطرة تشخيصية عشان نشوف الوصلات الغلط بدقة.\n\n## العلاج\nلو السبب ناسور، كتير من الحالات بتتعالج بالقسطرة بسد الوصلة من جوه. القرار على حسب نوع الناسور وخطورته.",
+    body_ar: "أغلب الطنين صفير ثابت سببه الودن. لكن لو الصوت ماشى مع ضربات قلبك، زى \"وش وش\" مع كل نبضة، ده اسمه طنين نابض، وليه أسباب مختلفة.\n\n## أسباب ممكنة\n- ناسور شريانى وريدى فى أغشية المخ (Dural AV fistula)\n- ضيق فى أحد أوردة المخ\n- ضيق فى شريان الرقبة\n- أسباب فى الودن نفسها\n\n## إمتى تستعجل؟\n- الصوت بدأ جديد وبيزيد\n- معاه صداع أو زغللة\n- ضعف أو تشنجات\n\n## التشخيص\nكشف، ورنين على المخ والأوعية، وأحيانًا قسطرة مخية تشخيصية عشان نشوف الوصلات الغلط بدقة.\n\n## العلاج\nلو السبب ناسور، كتير من الحالات بتتعالج بالقسطرة المخية بسد الوصلة من جوه. القرار على حسب نوع الناسور وخطورته.",
     body_en: "Most tinnitus is a steady whistle from the ear. But if the sound beats with your heart, a \"whoosh\" with each pulse, it is called pulsatile tinnitus and has different causes.\n\n## Possible causes\n- A dural arteriovenous fistula in the brain's coverings\n- A narrowed brain vein\n- A narrowed neck artery\n- Causes in the ear itself\n\n## When to hurry\n- The sound is new and getting louder\n- It comes with headache or blurred vision\n- Weakness or seizures\n\n## Diagnosis\nAn examination, MRI of the brain and its vessels, and sometimes diagnostic angiography to see abnormal connections precisely.\n\n## Treatment\nIf the cause is a fistula, many cases are treated by catheter, closing the connection from inside. The decision depends on the fistula's type and risk.",
     published_on: '2027-09-10',
   },
@@ -402,7 +402,7 @@ The Doppler and all imaging, your medicine list, and any reports of earlier symp
     title_en: "World Stroke Day: know the signs in 5 seconds",
     excerpt_ar: "الاتزان، العين، الوش، الدراع، الكلام، والوقت. علامات بسيطة ممكن تنقذ حياة.",
     excerpt_en: "Balance, eyes, face, arm, speech, time. Simple signs that can save a life.",
-    body_ar: "فى 29 أكتوبر من كل سنة بنفكّر الناس إن الجلطة طوارئ، وإن السرعة بتحافظ على المخ.\n\n## العلامات (BE FAST)\n- الاتزان: دوخة أو عدم اتزان مفاجئ\n- العين: زغللة أو فقدان نظر مفاجئ فى عين أو الاتنين\n- الوش: ناحية من الوش مايلة لما يبتسم\n- الدراع: دراع بيقع لما يرفع الاتنين\n- الكلام: تقل أو لخبطة أو مش فاهم الكلام\n- الوقت: اطلب الإسعاف فورًا واكتب الساعة\n\n## غلطات شائعة\n- يستنوا الأعراض تروح\n- يدوا المريض أكل أو مية أو دوا\n- يروحوا مستشفى مفيهاش أشعة أو قسطرة\n\n## شارك المعلومة\nابعت العلامات دى لأهلك وجيرانك، خصوصًا اللى عندهم كبار سن. ممكن تكون سبب فى إنقاذ حد.",
+    body_ar: "فى 29 أكتوبر من كل سنة بنفكّر الناس إن الجلطة طوارئ، وإن السرعة بتحافظ على المخ.\n\n## العلامات (BE FAST)\n- الاتزان: دوخة أو عدم اتزان مفاجئ\n- العين: زغللة أو فقدان نظر مفاجئ فى عين أو الاتنين\n- الوش: ناحية من الوش مايلة لما يبتسم\n- الدراع: دراع بيقع لما يرفع الاتنين\n- الكلام: تقل أو لخبطة أو مش فاهم الكلام\n- الوقت: اطلب الإسعاف فورًا واكتب الساعة\n\n## غلطات شائعة\n- يستنوا الأعراض تروح\n- يدوا المريض أكل أو مية أو دوا\n- يروحوا مستشفى مفيهاش أشعة أو قسطرة مخية\n\n## شارك المعلومة\nابعت العلامات دى لأهلك وجيرانك، خصوصًا اللى عندهم كبار سن. ممكن تكون سبب فى إنقاذ حد.",
     body_en: "Every 29 October we remind people that stroke is an emergency and that speed protects the brain.\n\n## The signs (BE FAST)\n- Balance: sudden dizziness or loss of balance\n- Eyes: sudden blurred vision or loss of sight in one or both eyes\n- Face: one side of the face droops when smiling\n- Arm: one arm drifts down when both are raised\n- Speech: slurred, muddled, or not understanding speech\n- Time: call an ambulance at once and note the time\n\n## Common mistakes\n- Waiting for the symptoms to pass\n- Giving the patient food, water or medicine\n- Going to a hospital without scans or catheterization\n\n## Share it\nSend these signs to your family and neighbours, especially those caring for older relatives. You might help save someone.",
     published_on: '2027-10-10',
   },
@@ -410,7 +410,7 @@ The Doppler and all imaging, your medicine list, and any reports of earlier symp
     slug: 'questions-before-catheter-procedure',
     category_ar: "زيارتك",
     category_en: "Your visit",
-    title_ar: "أسئلة تسألها للدكتور قبل أى قسطرة مخ",
+    title_ar: "أسئلة تسألها للدكتور قبل أى قسطرة مخية",
     title_en: "Questions to ask the doctor before any brain catheter procedure",
     excerpt_ar: "الفهم بيقلل القلق. قايمة أسئلة بسيطة تاخدها معاك.",
     excerpt_en: "Understanding reduces worry. A simple list of questions to take with you.",
@@ -450,7 +450,7 @@ The Doppler and all imaging, your medicine list, and any reports of earlier symp
     title_en: "Cerebral venous thrombosis: an unusual headache in young people and women",
     excerpt_ar: "نوع أقل شهرة من الجلطات، بيصيب أصغر سنًا، وأول علامة غالبًا صداع بيزيد.",
     excerpt_en: "A less-known type of stroke that affects younger people, and the first sign is often a worsening headache.",
-    body_ar: "مش كل الجلطات فى الشرايين. أحيانًا الجلطة بتحصل فى الأوردة اللى بتصرّف الدم من المخ، وده بيحصل أكتر عند الشباب والستات.\n\n## عوامل بتزود الخطر\n- حبوب منع الحمل والهرمونات\n- الحمل وبعد الولادة\n- الجفاف الشديد\n- التهابات الودن والجيوب\n- بعض أمراض الدم\n\n## العلامات\n- صداع بيزيد على مدار أيام، وممكن مع ترجيع\n- زغللة\n- تشنجات\n- ضعف أو تنميل\n\n## التشخيص والعلاج\nرنين على أوردة المخ بيأكد التشخيص. العلاج الأساسى أدوية سيولة، وأغلب المرضى بيتحسنوا كويس مع العلاج بدرى. فى حالات قليلة بنحتاج قسطرة.\n\nأى ست بعد الولادة أو على حبوب، عندها صداع جديد بيزيد: متستناش.",
+    body_ar: "مش كل الجلطات فى الشرايين. أحيانًا الجلطة بتحصل فى الأوردة اللى بتصرّف الدم من المخ، وده بيحصل أكتر عند الشباب والستات.\n\n## عوامل بتزود الخطر\n- حبوب منع الحمل والهرمونات\n- الحمل وبعد الولادة\n- الجفاف الشديد\n- التهابات الودن والجيوب\n- بعض أمراض الدم\n\n## العلامات\n- صداع بيزيد على مدار أيام، وممكن مع ترجيع\n- زغللة\n- تشنجات\n- ضعف أو تنميل\n\n## التشخيص والعلاج\nرنين على أوردة المخ بيأكد التشخيص. العلاج الأساسى أدوية سيولة، وأغلب المرضى بيتحسنوا كويس مع العلاج بدرى. فى حالات قليلة بنحتاج قسطرة مخية.\n\nأى ست بعد الولادة أو على حبوب، عندها صداع جديد بيزيد: متستناش.",
     body_en: "Not every stroke is in an artery. Sometimes the clot forms in the veins that drain blood from the brain, and this happens more in young people and women.\n\n## Factors that raise the risk\n- Contraceptive pills and hormones\n- Pregnancy and the weeks after delivery\n- Severe dehydration\n- Ear and sinus infections\n- Some blood disorders\n\n## Signs\n- A headache that worsens over days, possibly with vomiting\n- Blurred vision\n- Seizures\n- Weakness or numbness\n\n## Diagnosis and treatment\nAn MRI of the brain's veins confirms the diagnosis. The main treatment is blood thinners, and most patients recover well with early treatment. A few need a catheter procedure.\n\nAny woman after childbirth or on the pill with a new, worsening headache should not wait.",
     published_on: '2027-12-10',
   },
@@ -463,7 +463,7 @@ The Doppler and all imaging, your medicine list, and any reports of earlier symp
     excerpt_ar: "نفس العادات اللى بتحمى القلب بتحمى المخ من الجلطات وبتحافظ على الذاكرة.",
     excerpt_en: "The habits that protect the heart also protect the brain from stroke and help keep memory sharp.",
     body_ar: "أغلب الجلطات ممكن نقلل خطرها بعادات يومية بسيطة. اختار منهم اللى تقدر تبدأ بيه.\n\n## 7 عادات\n- اعرف أرقامك: الضغط والسكر والكوليسترول\n- بطّل تدخين، ده أقوى خطوة لحماية شرايين المخ\n- امشى نص ساعة أغلب الأيام\n- نام 7 ساعات، وعالج الشخير لو موجود\n- كُل خضار وسمك وزيت زيتون أكتر، وملح ومقليات أقل\n- خلى مخك شغال: قراءة، تعلم حاجة جديدة، علاقات اجتماعية\n- التزم بأدويتك ومتوقفهاش من نفسك\n\n## اعرف علامات الجلطة\nاتزان، عين، وش، دراع، كلام، وقت. وعلّمها لأهلك.\n\nكل سنة وانتم بخير وبصحة، من الدكتور أيمن السودانى وفريق العيادة.",
-    body_en: "The risk of most strokes can be lowered with simple daily habits. Pick the ones you can start with.\n\n## 7 habits\n- Know your numbers: blood pressure, sugar and cholesterol\n- Stop smoking; it is the strongest step to protect the brain's arteries\n- Walk for half an hour on most days\n- Sleep 7 hours, and treat snoring if you have it\n- Eat more vegetables, fish and olive oil, and less salt and fried food\n- Keep your brain active: reading, learning something new, staying social\n- Take your medicines and never stop them on your own\n\n## Know the stroke signs\nBalance, eyes, face, arm, speech, time. Teach them to your family.\n\nHappy new year and good health from Dr. Ayman El Sudany and the clinic team.",
+    body_en: "The risk of most strokes can be lowered with simple daily habits. Pick the ones you can start with.\n\n## 7 habits\n- Know your numbers: blood pressure, sugar and cholesterol\n- Stop smoking; it is the strongest step to protect the brain's arteries\n- Walk for half an hour on most days\n- Sleep 7 hours, and treat snoring if you have it\n- Eat more vegetables, fish and olive oil, and less salt and fried food\n- Keep your brain active: reading, learning something new, staying social\n- Take your medicines and never stop them on your own\n\n## Know the stroke signs\nBalance, eyes, face, arm, speech, time. Teach them to your family.\n\nHappy new year and good health from Dr. Ayman El-Sudany and the clinic team.",
     published_on: '2027-12-25',
   },
 ].map((a, i) => ({ ...a, image: '', enabled: true, sort: i + 1 }));

@@ -14,11 +14,11 @@ export const whenToRefer = [
   { title: t('تشوه شريانى وريدى أو ناسور', 'AVM or dural fistula'), body: t('تشوه ظهر فى الرنين، أو طنين نابض فى الودن من غير سبب واضح.', 'A malformation seen on MRI, or pulsatile tinnitus without a clear cause.') },
   { title: t('جلطات متكررة أو نوبات عابرة', 'Recurrent stroke or TIA'), body: t('تكرار الأعراض رغم العلاج، خصوصًا مع ضيق فى شرايين الرقبة أو المخ.', 'Recurring symptoms despite treatment, especially with neck or brain artery narrowing.') },
   { title: t('نزيف مزمن تحت الأم الجافية', 'Chronic subdural haematoma'), body: t('خصوصًا الحالات المتكررة أو كبار السن اللى محتاجين بديل أقل تدخلًا.', 'Especially recurrent cases or older patients who need a less invasive option.') },
-  { title: t('قسطرة تشخيصية', 'Diagnostic angiography'), body: t('لما الرنين أو المقطعية مش كفاية لتحديد الخطوة الجاية.', 'When MRI or CT is not enough to decide the next step.') },
+  { title: t('قسطرة مخية تشخيصية', 'Diagnostic angiography'), body: t('لما الرنين أو المقطعية مش كفاية لتحديد الخطوة الجاية.', 'When MRI or CT is not enough to decide the next step.') },
 ];
 
 export const whatToSend = [
-  t('الأشعة: رنين، مقطعية، أو قسطرة سابقة (السى دى أو لينك)', 'Imaging: MRI, CT or previous angiography (CD or link)'),
+  t('الأشعة: رنين، مقطعية، أو قسطرة مخية سابقة (السى دى أو لينك)', 'Imaging: MRI, CT or previous angiography (CD or link)'),
   t('آخر تقرير وملخص الحالة', 'The latest report and a case summary'),
   t('الأدوية الحالية، خصوصًا مضادات التجلط والصفايح', 'Current medicines, especially anticoagulants and antiplatelets'),
   t('وظائف الكلى وأى حساسية من الصبغة', 'Kidney function and any contrast allergy'),
@@ -26,7 +26,7 @@ export const whatToSend = [
 ];
 
 export const reportIncludes = [
-  t('التشخيص وإيه اللى ظهر فى الأشعة أو القسطرة', 'The diagnosis and imaging or angiography findings'),
+  t('التشخيص وإيه اللى ظهر فى الأشعة أو القسطرة المخية', 'The diagnosis and imaging or angiography findings'),
   t('القرار اللى اتاخد وليه، والاختيارات اللى اتشرحت', 'The decision taken and why, and the options discussed'),
   t('تفاصيل الإجراء لو اتعمل', 'Procedure details, if one was done'),
   t('الأدوية وخطة المتابعة المقترحة معاك', 'Medication and the suggested follow-up plan with you'),

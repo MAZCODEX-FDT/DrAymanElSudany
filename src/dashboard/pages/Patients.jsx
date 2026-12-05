@@ -23,7 +23,7 @@ function printSummary(p, settings) {
   <div class="top"><div><h1>د. أيمن حسن السودانى<span class="dot"></span></h1><div class="muted">مخ وأعصاب · قسطرة المخ</div></div><div class="muted">ملخص الحالة<br>${esc(fmtDate(todayIso(), 'ar'))}</div></div>
   <div class="grid"><div class="box"><div class="muted">الاسم</div>${esc(p.name)}</div><div class="box"><div class="muted">السن</div>${esc(p.age)}</div><div class="box"><div class="muted">المدينة</div>${esc(p.city)}</div></div>
   <h2>الحالة</h2><div class="lines">${esc(p.condition)}</div>
-  <h2>هل محتاجة قسطرة؟ والخطوات</h2><div class="lines">${esc(p.summary).replace(/\n/g, '<br>')}</div>
+  <h2>هل محتاجة قسطرة مخية؟ والخطوات</h2><div class="lines">${esc(p.summary).replace(/\n/g, '<br>')}</div>
   <h2>ميعاد المتابعة</h2><div class="lines" style="min-height:40px"></div>
   <footer><span class="muted">واتساب العيادة: <b dir="ltr">${esc(settings.whatsapp || '')}</b></span><span class="muted">${esc(settings.address_ar || '')}</span></footer>
   <script>setTimeout(()=>print(),600)</script></body></html>`);

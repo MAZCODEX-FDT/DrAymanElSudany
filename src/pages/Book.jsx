@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { MapPin, Clock, Phone, FileText, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { useLang } from '@/i18n';
-import { useSettings, whatsappHref } from '@/lib/settings';
+import { useSettings, whatsappHref, openWhatsApp } from '@/lib/settings';
 import { useContent, imgSrc } from '@/lib/content';
-import { submitLead, track } from '@/lib/api';
-import { attribution, trackLead, newEventId } from '@/lib/analytics';
+import { track } from '@/lib/api';
+import { trackLead, newEventId } from '@/lib/analytics';
 import { Link } from 'react-router-dom';
 import { Seo } from '@/site/Seo';
 import { FormConsent } from '@/site/FormConsent';
@@ -29,25 +29,23 @@ export default function Book() {
     en ? 'New booking request from the website' : 'طلب حجز جديد من الموقع',
     `${t('book.name')}: ${form.name}`,
     `${t('book.phone')}: ${form.phone}`,
+    `${t('book.relation')} ${form.relation === 'self' ? t('book.self') : form.relation === 'parent' ? t('book.parent') : t('book.other')}`,
     form.reason && `${t('book.reason')}: ${form.reason}`,
     form.preferred && `${t('book.preferred')}: ${form.preferred}`,
     form.notes && `${en ? 'Notes' : 'ملاحظات'}: ${form.notes}`,
+    form.hasScans && t('book.hasScans'),
   ]
     .filter(Boolean)
     .join('\n');
 
-  const submit = async (e) => {
+  // The form goes straight to the clinic's WhatsApp as a ready message (doctor's request, Dec 2026), not to the dashboard.
+  const waLink = whatsappHref(s, lang, waSummary);
+  const submit = (e) => {
     e.preventDefault();
-    setState('sending');
-    try {
-      const eventId = newEventId('lead');
-      await submitLead({ type: 'booking', name: form.name, phone: form.phone, event_id: eventId, page: window.location.pathname, payload: { relation: form.relation, reason: form.reason, preferred: form.preferred, notes: form.notes, hasScans: form.hasScans, lang, ...attribution() } });
-      track('form');
-      trackLead('booking', eventId);
-      setState('done');
-    } catch {
-      setState('error');
-    }
+    track('whatsapp');
+    trackLead('booking', newEventId('lead'));
+    openWhatsApp(waLink);
+    setState('done');
   };
 
   return (
@@ -62,14 +60,9 @@ export default function Book() {
                 <div className="py-16 text-center">
                   <CheckCircle2 size={56} className="mx-auto text-calm" />
                   <p className="font-display mt-6 text-2xl text-deep">{t('book.success')}</p>
-                  {s.whatsapp && (
-                    <>
-                      <p className="mx-auto mt-4 max-w-md text-ink/70">{en ? 'Want a faster reply? Send the same details to the clinic on WhatsApp.' : 'عايز رد أسرع؟ ابعت نفس التفاصيل للعيادة على واتساب.'}</p>
-                      <Button className="mt-6" href={whatsappHref(s, lang, waSummary)} target="_blank" rel="noopener" onClick={() => track('whatsapp')}>
-                        <WhatsAppIcon size={18} /> {en ? 'Send on WhatsApp' : 'ابعتها على واتساب'}
-                      </Button>
-                    </>
-                  )}
+                  <Button className="mt-6" variant="outline" href={waLink} target="_blank" rel="noopener">
+                    <WhatsAppIcon size={18} /> {t('book.notOpened')}
+                  </Button>
                   <p className="mt-8">
                     <Link to={to('/before-your-visit')} className="inline-flex min-h-11 items-center font-medium text-deep underline underline-offset-4">
                       {en ? 'Before your visit: what to bring and how to prepare' : 'قبل زيارتك: تجيب معاك إيه وتجهز إزاى'}
@@ -107,13 +100,9 @@ export default function Book() {
                     {t('book.hasScans')}
                   </label>
                   <FormConsent className="sm:col-span-2" />
-                  {state === 'error' && <p className="text-sm text-[#B8461A] sm:col-span-2">{t('book.error')}</p>}
                   <div className="flex flex-wrap gap-3 sm:col-span-2">
-                    <Button type="submit" size="lg" disabled={state === 'sending'}>
-                      {state === 'sending' ? t('cta.sending') : t('cta.send')}
-                    </Button>
-                    <Button href={whatsappHref(s, lang)} target="_blank" rel="noopener" onClick={() => track('whatsapp')} variant="outline" size="lg">
-                      <WhatsAppIcon size={18} /> {t('cta.whatsapp')}
+                    <Button type="submit" size="lg" className="bg-[#178245] hover:bg-[#126b39]">
+                      <WhatsAppIcon size={18} /> {t('cta.sendWhatsapp')}
                     </Button>
                   </div>
                 </form>
@@ -164,6 +153,15 @@ export default function Book() {
                 </div>
               </div>
             ))}
+            {s.cath_phone && (
+              <a href={`tel:${s.cath_phone.replace(/\s/g, '')}`} onClick={() => track('call')} className="flex gap-4 rounded-[2rem] bg-amber p-8 text-deep-900">
+                <Phone className="shrink-0" />
+                <span>
+                  <span className="block font-medium">{t('contact.cathHint')}</span>
+                  <span className="font-display mt-1 block text-2xl" dir="ltr" style={{ textAlign: 'start' }}>{s.cath_phone}</span>
+                </span>
+              </a>
+            )}
             <div className="rounded-[2rem] border border-deep/10 bg-white p-8">
               <FileText className="text-calm" />
               <p className="font-display mt-5 text-lg text-deep">{t('book.bring')}</p>

@@ -3,7 +3,10 @@
 export const CLINIC = {
   phone: '+20 100 753 3973',
   whatsapp: '+20 100 753 3973',
-  email: 'info@DrAymanElsudany.com',
+  // Mobile on the doctor's card, for questions about brain catheterization.
+  cath_phone: '01110805581',
+  // Sharqia health directorate post on the first brain catheterization (Oct 2026). Empty = button hidden.
+  directorate_url: '',
   website: 'https://DrAymanElsudany.com',
   address_ar: 'مدينة العبور، الحى الأول، أمام سنتر العبور، أعلى ماركت الفرجانى، الدور الثانى',
   address_en: 'Obour City, First District, opposite Obour Center, above El Fargany Market, 2nd floor',

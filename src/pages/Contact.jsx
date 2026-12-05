@@ -1,4 +1,4 @@
-import { Phone, Mail, Globe, ArrowUpRight } from 'lucide-react';
+import { Phone, Globe, ArrowUpRight } from 'lucide-react';
 import { useLang } from '@/i18n';
 import { useSettings, whatsappHref } from '@/lib/settings';
 import { track } from '@/lib/api';
@@ -10,7 +10,7 @@ import { SocialIcon, SOCIAL_NAMES, filledSocials } from '@/components/ui/SocialI
 import AnimatedContent from '@/components/reactbits/AnimatedContent';
 import { cn } from '@/lib/cn';
 
-// Contact cards (WhatsApp, call, email, website) and social links come from dashboard Settings; places from Website > Branches.
+// Contact cards (WhatsApp, call, website) and social links come from dashboard Settings; places from Website > Branches.
 export default function Contact() {
   const { t, lang } = useLang();
   const s = useSettings();
@@ -19,7 +19,7 @@ export default function Contact() {
   const cards = [
     { key: 'whatsapp', icon: <WhatsAppIcon size={24} />, label: t('contact.whatsapp'), hint: t('contact.whatsappHint'), value: s.whatsapp || t('contact.openChat'), href: whatsappHref(s, lang), ext: !!s.whatsapp, onClick: () => track('whatsapp'), tone: 'bg-[#178245] text-white' },
     s.phone && { key: 'call', icon: <Phone size={22} />, label: t('contact.call'), hint: t('contact.callHint'), value: s.phone, href: `tel:${s.phone.replace(/\s/g, '')}`, onClick: () => track('call'), tone: 'bg-deep text-linen' },
-    s.email && { key: 'email', icon: <Mail size={22} />, label: t('contact.email'), hint: t('contact.emailHint'), value: s.email, href: `mailto:${s.email}`, tone: 'bg-amber text-deep-900' },
+    s.cath_phone && { key: 'cath', icon: <Phone size={22} />, label: t('contact.cath'), hint: t('contact.cathHint'), value: s.cath_phone, href: `tel:${s.cath_phone.replace(/\s/g, '')}`, onClick: () => track('call'), tone: 'bg-amber text-deep-900' },
     s.website && { key: 'website', icon: <Globe size={22} />, label: t('contact.website'), hint: t('contact.websiteHint'), value: site, href: s.website, ext: true, tone: 'bg-calm text-linen' },
   ].filter(Boolean);
   const socials = filledSocials(s);

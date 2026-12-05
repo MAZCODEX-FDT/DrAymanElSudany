@@ -11,6 +11,7 @@ import { about } from './content.js';
 export const MEDIA_SLOTS = [
   { slot: 'hero_doctor', ar: 'صورة الدكتور فى البانر', en: 'Doctor photo in the banner' },
   { slot: 'home_doctor', ar: 'صورة الدكتور فى قسم «عن الدكتور» بالرئيسية', en: 'Doctor photo in the home “About the doctor” section' },
+  { slot: 'milestone_doctor', ar: 'صورة الدكتور فى قسم «أول قسطرة مخية»', en: 'Doctor photo in the “first brain cath” section' },
   { slot: 'about_doctor', ar: 'صورة صفحة «عن الدكتور»', en: 'About page photo' },
   { slot: 'for_doctors', ar: 'صورة صفحة «للأطباء»', en: 'For Doctors page photo' },
   { slot: 'book', ar: 'صورة صفحة الحجز', en: 'Booking page photo' },
@@ -60,7 +61,7 @@ export function seedContent() {
     ...about.credentials.map((c, i) => row('credential', 30 + i, c, none)),
   ];
 
-  const media = MEDIA_SLOTS.map((m, i) => ({ slot: m.slot, url: '', alt_ar: 'د. أيمن حسن السودانى', alt_en: 'Dr. Ayman Hassan El Sudany', enabled: true, sort: i + 1 }));
+  const media = MEDIA_SLOTS.map((m, i) => ({ slot: m.slot, url: '', alt_ar: 'د. أيمن حسن السودانى', alt_en: 'Dr. Ayman Hassan El-Sudany', enabled: true, sort: i + 1 }));
 
   return { procedures: procs, faqs, branches, about: aboutRows, media, articles: defaultArticles };
 }

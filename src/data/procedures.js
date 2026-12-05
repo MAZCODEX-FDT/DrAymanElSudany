@@ -15,11 +15,11 @@ const baseProcedures = [
       en: 'A precise view of the brain’s arteries from the inside, so we know exactly what is there before any treatment decision.',
     },
     whatIs: {
-      ar: 'القسطرة التشخيصية فحص بيتعمل عن طريق أنبوب رفيع جدًا بيدخل من شريان فى الفخذ أو الرسغ، وبيوصل لشرايين الرقبة والمخ. بنحقن صبغة وبناخد صور أشعة متتابعة بتوضح شكل الشرايين ومسار الدم بتفاصيل مش بتظهر فى الرنين أو المقطعية.',
+      ar: 'القسطرة المخية التشخيصية فحص بيتعمل عن طريق أنبوب رفيع جدًا بيدخل من شريان فى الفخذ أو الرسغ، وبيوصل لشرايين الرقبة والمخ. بنحقن صبغة وبناخد صور أشعة متتابعة بتوضح شكل الشرايين ومسار الدم بتفاصيل مش بتظهر فى الرنين أو المقطعية.',
       en: 'Diagnostic angiography uses a very thin tube introduced through an artery in the groin or wrist and guided to the arteries of the neck and brain. Contrast dye is injected while a series of X-ray images map the arteries and blood flow in detail that MRI or CT may not show.',
     },
     whoFor: {
-      ar: ['لو الرنين أو المقطعية أظهروا اشتباه فى تمدد أو تشوه فى الشرايين', 'قبل تحديد هل الحالة محتاجة دعامة أو علاج بالقسطرة', 'لتقييم ضيق فى الشريان السباتى أو شرايين المخ', 'للمتابعة بعد علاج سابق بالقسطرة'],
+      ar: ['لو الرنين أو المقطعية أظهروا اشتباه فى تمدد أو تشوه فى الشرايين', 'قبل تحديد هل الحالة محتاجة دعامة أو علاج بالقسطرة المخية', 'لتقييم ضيق فى الشريان السباتى أو شرايين المخ', 'للمتابعة بعد علاج سابق بالقسطرة المخية'],
       en: ['When MRI or CT suggests an aneurysm or vascular malformation', 'Before deciding whether a stent or endovascular treatment is needed', 'To assess narrowing of the carotid or brain arteries', 'For follow-up after a previous endovascular treatment'],
     },
     steps: {
@@ -28,7 +28,7 @@ const baseProcedures = [
       after: { ar: 'راحة بضع ساعات تحت الملاحظة، وغالبًا الخروج فى نفس اليوم أو تانى يوم، مع شرح النتيجة لحضرتك وللأهل.', en: 'A few hours of rest under observation, usually going home the same or next day, with the results explained to you and your family.' },
     },
     risky: {
-      ar: 'القسطرة التشخيصية من الإجراءات الآمنة لما بتتعمل فى مكان مجهز وعلى إيد متخصص، ومضاعفاتها قليلة. بنشرح لحضرتك قبلها كل احتمال بصراحة، وبنقيّم الحالة كويس عشان نتأكد إنها فعلًا محتاجاها.',
+      ar: 'القسطرة المخية التشخيصية من الإجراءات الآمنة لما بتتعمل فى مكان مجهز وعلى إيد متخصص، ومضاعفاتها قليلة. بنشرح لحضرتك قبلها كل احتمال بصراحة، وبنقيّم الحالة كويس عشان نتأكد إنها فعلًا محتاجاها.',
       en: 'Diagnostic angiography is considered a safe procedure when performed in an equipped center by a specialist, and complications are uncommon. We explain every possibility honestly beforehand and assess the case carefully to make sure it is truly needed.',
     },
     costFactors: {
@@ -36,20 +36,20 @@ const baseProcedures = [
       en: ['The hospital or center where it is performed', 'The type of contrast and tools used', 'Length of stay after the procedure', 'Whether treatment is done in the same session'],
     },
     faqs: [
-      { q: { ar: 'هل القسطرة التشخيصية بتوجع؟', en: 'Is diagnostic angiography painful?' }, a: { ar: 'غالبًا لأ. بيتعمل تخدير موضعى، وممكن حضرتك تحس بدفا بسيط لحظة الصبغة.', en: 'Usually not. Local anesthesia is used, and you may feel brief warmth when the dye is injected.' } },
-      { q: { ar: 'ليه محتاج قسطرة لو عملت رنين؟', en: 'Why angiography if I already had an MRI?' }, a: { ar: 'الرنين بيدى صورة عامة، والقسطرة بتدى تفاصيل الشرايين اللى بنبنى عليها قرار العلاج.', en: 'MRI gives a general picture; angiography gives the arterial detail a treatment decision depends on.' } },
+      { q: { ar: 'هل القسطرة المخية التشخيصية بتوجع؟', en: 'Is diagnostic angiography painful?' }, a: { ar: 'غالبًا لأ. بيتعمل تخدير موضعى، وممكن حضرتك تحس بدفا بسيط لحظة الصبغة.', en: 'Usually not. Local anesthesia is used, and you may feel brief warmth when the dye is injected.' } },
+      { q: { ar: 'ليه محتاج قسطرة مخية لو عملت رنين؟', en: 'Why angiography if I already had an MRI?' }, a: { ar: 'الرنين بيدى صورة عامة، والقسطرة المخية بتدى تفاصيل الشرايين اللى بنبنى عليها قرار العلاج.', en: 'MRI gives a general picture; angiography gives the arterial detail a treatment decision depends on.' } },
     ],
   },
   {
     slug: 'carotid-stenting',
     icon: 'carotid',
-    title: { ar: 'دعامة الشريان السباتى', en: 'Carotid Artery Stenting' },
+    title: { ar: 'دعامة الشريان السباتى المغذى للمخ', en: 'Carotid Artery Stenting for the Brain' },
     short: {
       ar: 'فتح الضيق فى شريان الرقبة اللى بيغذى المخ، بدون جراحة مفتوحة.',
       en: 'Opening a narrowing in the neck artery that supplies the brain, without open surgery.',
     },
     whatIs: {
-      ar: 'الشريان السباتى هو الشريان الرئيسى فى الرقبة اللى بيوصّل الدم للمخ. لما يحصل فيه ضيق بسبب ترسبات، ممكن نركّب دعامة معدنية دقيقة عن طريق القسطرة بتفتح الشريان وتحسّن وصول الدم، ومعاها فلتر حماية أثناء الإجراء.',
+      ar: 'الشريان السباتى هو الشريان الرئيسى فى الرقبة اللى بيوصّل الدم للمخ. لما يحصل فيه ضيق بسبب ترسبات، ممكن نركّب دعامة معدنية دقيقة عن طريق القسطرة المخية بتفتح الشريان وتحسّن وصول الدم، ومعاها فلتر حماية أثناء الإجراء.',
       en: 'The carotid artery is the main neck artery carrying blood to the brain. When plaque narrows it, a fine metal stent can be placed by catheter to open the artery and improve blood flow, with a protection filter used during the procedure.',
     },
     whoFor: {
@@ -83,7 +83,7 @@ const baseProcedures = [
       en: 'Treating a bulge in a brain artery wall from inside the vessel, without opening the skull.',
     },
     whatIs: {
-      ar: 'التمدد هو منطقة ضعيفة فى جدار شريان بالمخ بتنتفخ زى البالونة الصغيرة. بالقسطرة ممكن نقفل التمدد من جوه باستخدام ملفات دقيقة (Coils) أو دعامات خاصة بتحوّل مسار الدم بعيد عنه.',
+      ar: 'التمدد هو منطقة ضعيفة فى جدار شريان بالمخ بتنتفخ زى البالونة الصغيرة. بالقسطرة المخية ممكن نقفل التمدد من جوه باستخدام ملفات دقيقة (Coils) أو دعامات خاصة بتحوّل مسار الدم بعيد عنه.',
       en: 'An aneurysm is a weak spot in a brain artery wall that bulges like a small balloon. By catheter, it can be closed from within using fine coils or special flow-diverting stents.',
     },
     whoFor: {
@@ -91,7 +91,7 @@ const baseProcedures = [
       en: ['An aneurysm found incidentally whose size or shape needs treatment', 'After bleeding from an aneurysm', 'Monitoring a known aneurysm'],
     },
     steps: {
-      before: { ar: 'قسطرة تشخيصية لتحديد الحجم والشكل بدقة، ومناقشة الاختيارات كلها.', en: 'Diagnostic angiography to define size and shape precisely, and a discussion of all options.' },
+      before: { ar: 'قسطرة مخية تشخيصية لتحديد الحجم والشكل بدقة، ومناقشة الاختيارات كلها.', en: 'Diagnostic angiography to define size and shape precisely, and a discussion of all options.' },
       during: { ar: 'تحت تخدير كلى غالبًا، بنوصل للتمدد ونقفله بالملفات أو الدعامة المناسبة.', en: 'Usually under general anesthesia, the aneurysm is reached and closed with coils or a suitable stent.' },
       after: { ar: 'ملاحظة فى المستشفى، ثم متابعة بالأشعة فى مواعيد محددة للتأكد من القفل.', en: 'Observation in hospital, then scheduled imaging to confirm closure.' },
     },
@@ -110,13 +110,13 @@ const baseProcedures = [
   {
     slug: 'avm',
     icon: 'avm',
-    title: { ar: 'التشوه الشريانى الوريدى', en: 'Arteriovenous Malformation (AVM)' },
+    title: { ar: 'التشوه الشريانى الوريدى بالمخ', en: 'Brain Arteriovenous Malformation (AVM)' },
     short: {
       ar: 'قفل الوصلات غير الطبيعية بين الشرايين والأوردة فى المخ من جوه الأوعية.',
       en: 'Closing abnormal connections between arteries and veins in the brain from inside the vessels.',
     },
     whatIs: {
-      ar: 'التشوه الشريانى الوريدى هو تشابك غير طبيعى بين الشرايين والأوردة من غير الشعيرات اللى المفروض تكون بينهم. ممكن نعالجه بالقسطرة عن طريق حقن مادة لاصقة طبية بتقفل الأوعية غير الطبيعية، لوحده أو مع علاجات تانية.',
+      ar: 'التشوه الشريانى الوريدى هو تشابك غير طبيعى بين الشرايين والأوردة من غير الشعيرات اللى المفروض تكون بينهم. ممكن نعالجه بالقسطرة المخية عن طريق حقن مادة لاصقة طبية بتقفل الأوعية غير الطبيعية، لوحده أو مع علاجات تانية.',
       en: 'An AVM is an abnormal tangle where arteries connect directly to veins without the normal capillaries between them. It can be treated by catheter with a medical glue that seals the abnormal vessels, alone or alongside other treatments.',
     },
     whoFor: {
@@ -124,7 +124,7 @@ const baseProcedures = [
       en: ['An AVM found after headaches or seizures', 'After bleeding from the AVM', 'As part of a combined plan with surgery or radiosurgery'],
     },
     steps: {
-      before: { ar: 'قسطرة تشخيصية لرسم خريطة التشوه بالتفصيل، وتحديد عدد الجلسات المتوقعة.', en: 'Diagnostic angiography to map the AVM in detail and plan the expected number of sessions.' },
+      before: { ar: 'قسطرة مخية تشخيصية لرسم خريطة التشوه بالتفصيل، وتحديد عدد الجلسات المتوقعة.', en: 'Diagnostic angiography to map the AVM in detail and plan the expected number of sessions.' },
       during: { ar: 'تحت تخدير كلى، بنوصل لأوعية التشوه ونقفلها تدريجيًا.', en: 'Under general anesthesia, the AVM vessels are reached and closed in stages.' },
       after: { ar: 'ملاحظة فى المستشفى، وأحيانًا جلسات تانية، ومتابعة بالأشعة.', en: 'Hospital observation, sometimes further sessions, and imaging follow-up.' },
     },
@@ -145,11 +145,11 @@ const baseProcedures = [
     icon: 'stroke',
     title: { ar: 'جلطة المخ الحادة', en: 'Acute Ischemic Stroke' },
     short: {
-      ar: 'سحب الجلطة من شريان المخ بالقسطرة فى الساعات الأولى، لأن كل دقيقة فارقة.',
+      ar: 'سحب الجلطة من شريان المخ بالقسطرة المخية فى الساعات الأولى، لأن كل دقيقة فارقة.',
       en: 'Removing a clot from a brain artery by catheter in the first hours, because every minute matters.',
     },
     whatIs: {
-      ar: 'جلطة المخ بتحصل لما شريان فى المخ يتقفل فجأة. فى حالات مناسبة، ممكن نسحب الجلطة بالقسطرة (Thrombectomy) ونرجّع الدم للمخ. الوقت هنا أهم عامل، عشان كده لازم المريض يوصل للطوارئ بأسرع ما يمكن.',
+      ar: 'جلطة المخ بتحصل لما شريان فى المخ يتقفل فجأة. فى حالات مناسبة، ممكن نسحب الجلطة بالقسطرة المخية (Thrombectomy) ونرجّع الدم للمخ. الوقت هنا أهم عامل، عشان كده لازم المريض يوصل للطوارئ بأسرع ما يمكن.',
       en: 'An ischemic stroke happens when a brain artery is suddenly blocked. In suitable cases the clot can be removed by catheter (thrombectomy) to restore blood flow. Time is the most important factor, so the patient must reach emergency care as fast as possible.',
     },
     whoFor: {
@@ -158,7 +158,7 @@ const baseProcedures = [
     },
     steps: {
       before: { ar: 'تقييم سريع فى الطوارئ بأشعة المخ والشرايين لتحديد مكان الانسداد.', en: 'Rapid emergency assessment with brain and vessel imaging to locate the blockage.' },
-      during: { ar: 'الوصول للجلطة بالقسطرة وسحبها بأدوات مخصصة.', en: 'Reaching the clot by catheter and retrieving it with dedicated devices.' },
+      during: { ar: 'الوصول للجلطة بالقسطرة المخية وسحبها بأدوات مخصصة.', en: 'Reaching the clot by catheter and retrieving it with dedicated devices.' },
       after: { ar: 'رعاية مركزة ومتابعة دقيقة، ثم خطة تأهيل ووقاية من التكرار.', en: 'Intensive care and close monitoring, then rehabilitation and a plan to prevent recurrence.' },
     },
     risky: {
@@ -171,19 +171,19 @@ const baseProcedures = [
     },
     faqs: [
       { q: { ar: 'إيه أعراض جلطة المخ اللى متتأجلش؟', en: 'Which stroke symptoms cannot wait?' }, a: { ar: 'ميل فى الوش، ضعف أو تنميل فى دراع أو رجل، تقل أو لخبطة فى الكلام، أو فقدان مفاجئ للنظر. ساعتها روح أقرب طوارئ فورًا.', en: 'Face drooping, weakness or numbness in an arm or leg, slurred or confused speech, or sudden loss of vision. Go to the nearest emergency room immediately.' } },
-      { q: { ar: 'هل جلطة المخ ليها علاج؟', en: 'Is there treatment for stroke?' }, a: { ar: 'أيوه، فيه علاجات بتفرق جدًا لو بدأت بدرى، منها الأدوية المذيبة وسحب الجلطة بالقسطرة فى الحالات المناسبة.', en: 'Yes. Treatments make a real difference when started early, including clot-dissolving medicine and catheter clot removal in suitable cases.' } },
+      { q: { ar: 'هل جلطة المخ ليها علاج؟', en: 'Is there treatment for stroke?' }, a: { ar: 'أيوه، فيه علاجات بتفرق جدًا لو بدأت بدرى، منها الأدوية المذيبة وسحب الجلطة بالقسطرة المخية فى الحالات المناسبة.', en: 'Yes. Treatments make a real difference when started early, including clot-dissolving medicine and catheter clot removal in suitable cases.' } },
     ],
   },
   {
     slug: 'chronic-subdural-hematoma',
     icon: 'subdural',
-    title: { ar: 'النزيف المزمن تحت الأم الجافية', en: 'Chronic Subdural Hematoma (MMA Embolization)' },
+    title: { ar: 'نزيف المخ المزمن تحت الأم الجافية', en: 'Chronic Subdural Hematoma of the Brain (MMA Embolization)' },
     short: {
-      ar: 'قفل الشريان المغذى للنزيف المزمن بالقسطرة، لتقليل فرصة رجوعه.',
+      ar: 'قفل الشريان المغذى للنزيف المزمن بالقسطرة المخية، لتقليل فرصة رجوعه.',
       en: 'Closing the artery that feeds a chronic subdural bleed by catheter, to reduce the chance of recurrence.',
     },
     whatIs: {
-      ar: 'النزيف المزمن تحت الأم الجافية بيحصل غالبًا عند كبار السن بعد خبطة بسيطة، وبيتجمع ببطء. بالقسطرة ممكن نقفل الشريان السحائى الأوسط اللى بيغذى الغشاء حوالين النزيف، لوحده أو مع الجراحة، لتقليل فرص التكرار.',
+      ar: 'النزيف المزمن تحت الأم الجافية بيحصل غالبًا عند كبار السن بعد خبطة بسيطة، وبيتجمع ببطء. بالقسطرة المخية ممكن نقفل الشريان السحائى الأوسط اللى بيغذى الغشاء حوالين النزيف، لوحده أو مع الجراحة، لتقليل فرص التكرار.',
       en: 'A chronic subdural hematoma often occurs in older adults after a minor head bump and collects slowly. By catheter, the middle meningeal artery feeding the membrane around it can be closed, alone or with surgery, to lower the chance of recurrence.',
     },
     whoFor: {
@@ -192,7 +192,7 @@ const baseProcedures = [
     },
     steps: {
       before: { ar: 'أشعة مقطعية أو رنين وتقييم الأدوية، خصوصًا السيولة.', en: 'CT or MRI and a medication review, especially blood thinners.' },
-      during: { ar: 'دخول بالقسطرة لشريان الرأس وقفل الفروع المغذية بمادة دقيقة.', en: 'Catheter access to the head artery and closure of the feeding branches with a fine material.' },
+      during: { ar: 'دخول بالقسطرة المخية لشريان الرأس وقفل الفروع المغذية بمادة دقيقة.', en: 'Catheter access to the head artery and closure of the feeding branches with a fine material.' },
       after: { ar: 'ملاحظة قصيرة، ومتابعة بالأشعة لمتابعة امتصاص النزيف تدريجيًا.', en: 'Short observation and imaging follow-up as the collection is gradually absorbed.' },
     },
     risky: {

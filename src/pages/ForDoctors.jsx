@@ -3,13 +3,13 @@ import { Link } from 'react-router-dom';
 import { AlertTriangle, Check, FileText } from 'lucide-react';
 import { referSteps, whenToRefer, whatToSend, reportIncludes, doctorFaqs } from '@/data/forDoctors';
 import { Accordion } from '@/components/ui/Accordion';
-import { useSettings, whatsappHref } from '@/lib/settings';
+import { useSettings, whatsappHref, openWhatsApp } from '@/lib/settings';
 import { WhatsAppIcon } from '@/site/WhatsAppFab';
 import { ProcedureIcon } from '@/components/ui/ProcedureIcon';
 import { CheckCircle2, PhoneCall, FileCheck2, Undo2 } from 'lucide-react';
 import { useLang } from '@/i18n';
-import { submitLead, track } from '@/lib/api';
-import { attribution, trackLead, newEventId } from '@/lib/analytics';
+import { track } from '@/lib/api';
+import { trackLead, newEventId } from '@/lib/analytics';
 import { Seo } from '@/site/Seo';
 import { FormConsent } from '@/site/FormConsent';
 import { PageHero } from '@/site/PageHero';
@@ -34,30 +34,32 @@ export default function ForDoctors() {
   const [f, setF] = useState({ docName: '', docSpecialty: '', docPhone: '', docCity: '', ...saved, ...blankCase });
   const [state, setState] = useState('idle');
   const set = (k) => (e) => setF({ ...f, [k]: e?.target ? e.target.value : e });
-  const submit = async (e) => {
+  // The referral goes straight to the clinic's WhatsApp as a ready message (doctor's request, Dec 2026), not to the dashboard.
+  const waText = [
+    lang === 'en' ? 'New patient referral from the website' : 'تحويل حالة جديد من الموقع',
+    `${t('refer.docName')}: ${f.docName}`,
+    f.docSpecialty && `${t('refer.docSpecialty')}: ${f.docSpecialty}`,
+    `${t('refer.docPhone')}: ${f.docPhone}`,
+    f.docCity && `${t('refer.docCity')}: ${f.docCity}`,
+    `${t('refer.patientName')}: ${f.patientName}`,
+    `${t('refer.patientPhone')}: ${f.patientPhone}`,
+    `${t('refer.urgency')}: ${t(`refer.${f.urgency}`)}`,
+    `${t('refer.caseSummary')}: ${f.summary}`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+  const waLink = whatsappHref(s, lang, waText);
+  const submit = (e) => {
     e.preventDefault();
-    setState('sending');
+    track('whatsapp');
+    trackLead('referral', newEventId('lead'));
+    openWhatsApp(waLink);
     try {
-      const eventId = newEventId('lead');
-      await submitLead({
-        type: 'referral',
-        event_id: eventId,
-        page: window.location.pathname,
-        name: f.docName,
-        phone: f.docPhone,
-        payload: { specialty: f.docSpecialty, city: f.docCity, patient: f.patientName, patientPhone: f.patientPhone, summary: f.summary, urgency: f.urgency, lang, ...attribution() },
-      });
-      track('form');
-      trackLead('referral', eventId);
-      try {
-        localStorage.setItem('aes-referrer', JSON.stringify({ docName: f.docName, docSpecialty: f.docSpecialty, docPhone: f.docPhone, docCity: f.docCity }));
-      } catch {
-        /* optional */
-      }
-      setState('done');
+      localStorage.setItem('aes-referrer', JSON.stringify({ docName: f.docName, docSpecialty: f.docSpecialty, docPhone: f.docPhone, docCity: f.docCity }));
     } catch {
-      setState('error');
+      /* optional */
     }
+    setState('done');
   };
   const promises = [
     [PhoneCall, t('refer.promise1')],
@@ -82,6 +84,9 @@ export default function ForDoctors() {
                 <div className="py-14 text-center">
                   <CheckCircle2 size={56} className="mx-auto text-calm" />
                   <p className="font-display mt-6 text-2xl text-deep">{t('refer.success')}</p>
+                  <Button className="mt-6" variant="outline" href={waLink} target="_blank" rel="noopener">
+                    <WhatsAppIcon size={18} /> {t('book.notOpened')}
+                  </Button>
                   <Button className="mt-8" variant="outline" onClick={() => (setF({ ...f, ...blankCase }), setState('idle'))}>
                     {en ? 'Refer another patient' : 'حوّل حالة تانية'}
                   </Button>
@@ -115,9 +120,8 @@ export default function ForDoctors() {
                     <Segmented name="urgency" value={f.urgency} onChange={set('urgency')} options={[['routine', t('refer.routine')], ['soon', t('refer.soon')], ['urgent', t('refer.urgent')]]} />
                   </div>
                   <FormConsent referral className="sm:col-span-2" />
-                  {state === 'error' && <p className="text-sm text-[#B8461A] sm:col-span-2">{t('book.error')}</p>}
-                  <Button type="submit" size="lg" className="sm:col-span-2 sm:justify-self-start" disabled={state === 'sending'}>
-                    {state === 'sending' ? t('cta.sending') : t('cta.refer')}
+                  <Button type="submit" size="lg" className="bg-[#178245] hover:bg-[#126b39] sm:col-span-2 sm:justify-self-start">
+                    <WhatsAppIcon size={18} /> {t('cta.refer')}
                   </Button>
                 </form>
               )}
@@ -135,7 +139,7 @@ export default function ForDoctors() {
               <AlertTriangle size={20} className="mt-0.5 shrink-0 text-amber" />
               <span>{L2(doctorFaqs[0].a)}</span>
             </div>
-            <Button href={whatsappHref(s, lang, en ? 'Hello, I am a doctor and would like to refer a patient to Dr. Ayman El Sudany.' : 'السلام عليكم، أنا دكتور وعايز أحوّل حالة لدكتور أيمن السودانى.')} target="_blank" rel="noopener" onClick={() => track('whatsapp')} variant="outline" className="w-full">
+            <Button href={whatsappHref(s, lang, en ? 'Hello, I am a doctor and would like to refer a patient to Dr. Ayman El-Sudany.' : 'السلام عليكم، أنا دكتور وعايز أحوّل حالة لدكتور أيمن السودانى.')} target="_blank" rel="noopener" onClick={() => track('whatsapp')} variant="outline" className="w-full">
               <WhatsAppIcon size={18} /> {en ? 'Refer on WhatsApp instead' : 'أو حوّل على واتساب'}
             </Button>
           </aside>

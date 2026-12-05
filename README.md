@@ -1,7 +1,7 @@
-# Dr. Ayman El Sudany — Website & Dashboard
+# Dr. Ayman El-Sudany — Website & Dashboard
 
 Bilingual (Arabic RTL first, English under `/en`) website and clinic dashboard for
-**Dr. Ayman Hassan El Sudany**, neurology and brain catheterization (neuro-intervention), Obour City.
+**Dr. Ayman Hassan El-Sudany**, neurology and brain catheterization (neuro-intervention), Obour City.
 Built by MAZCODEX.
 
 - **Public site:** home, about the doctor, six procedure pages, for referring doctors, FAQ, booking.

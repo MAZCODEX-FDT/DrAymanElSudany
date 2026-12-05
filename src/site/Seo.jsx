@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { useLang, switchLangPath, langFromPath } from '@/i18n';
 import { seoPages, seoProcedures, seoArticles } from '@/data/seo';
 
-const BRAND = { ar: 'د. أيمن السودانى', en: 'Dr. Ayman El Sudany' };
+const BRAND = { ar: 'د. أيمن السودانى', en: 'Dr. Ayman El-Sudany' };
 
 function setMeta(name, content, attr = 'name') {
   let el = document.head.querySelector(`meta[${attr}="${name}"]`);

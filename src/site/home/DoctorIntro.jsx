@@ -1,4 +1,5 @@
-import { Quote } from 'lucide-react';
+import { Quote, Award } from 'lucide-react';
+import { doctorTitles } from '@/data/content';
 import { useLang } from '@/i18n';
 import { useContent, imgSrc } from '@/lib/content';
 import { Button } from '@/components/ui/Button';
@@ -33,7 +34,14 @@ export function DoctorIntro() {
         <div className="lg:col-span-7">
           <p className="eyebrow mb-5">{L(intro.title) || t('about.eyebrow')}</p>
           <h2 className="font-display text-4xl leading-tight text-deep sm:text-5xl">{t('brand.fullName')}</h2>
-          <p className="mt-2 text-lg text-calm-ink">{t('brand.tagline')}</p>
+          <ul className="mt-5 space-y-2">
+            {doctorTitles.map((ti) => (
+              <li key={ti.ar} className="flex items-start gap-3 text-lg text-calm-ink">
+                <Award size={18} className="mt-1.5 shrink-0 text-amber" />
+                {L(ti)}
+              </li>
+            ))}
+          </ul>
           <p className="mt-8 whitespace-pre-line text-lg leading-loose text-ink/80">{L(intro.body)}</p>
           {about.statement && L(about.statement.body) && (
             <blockquote className="mt-8 flex gap-4 rounded-3xl bg-white p-6 text-ink/75">
