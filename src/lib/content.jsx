@@ -6,7 +6,7 @@ import { cairoToday, isScheduled } from './schedule';
 // about-the-doctor blocks and images. Loaded once per visit; the last copy is kept in
 // localStorage so returning visitors see it instantly while the fresh copy loads.
 
-const CACHE = 'aes-content-v3';
+const CACHE = 'aes-content-v4';
 const ContentContext = createContext({ ready: false });
 export const useContent = () => useContext(ContentContext);
 

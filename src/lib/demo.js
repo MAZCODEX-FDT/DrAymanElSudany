@@ -4,7 +4,7 @@ import { CLINIC } from '@/data/clinic';
 import { seedContent } from '@/data/seed';
 import { STOCK_SLOTS, STOCK_GALLERY, STOCK_BRANCH, STOCK_NOTE } from '@/data/stock';
 
-const KEY = 'aes-demo-v8';
+const KEY = 'aes-demo-v9';
 
 function rng(seed) {
   let s = seed;
