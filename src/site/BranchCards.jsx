@@ -92,7 +92,7 @@ export function BranchCards() {
 }
 
 /** Section with a heading that reads right for one place or several. */
-export function BranchSection({ className = 'bg-white py-20 sm:py-24' }) {
+export function BranchSection({ className = 'bg-white py-20 sm:py-24', withMap = false }) {
   const { lang } = useLang();
   const places = usePlaces();
   if (!places.length) return null;
@@ -104,7 +104,27 @@ export function BranchSection({ className = 'bg-white py-20 sm:py-24' }) {
         <p className="eyebrow mb-4">{one ? (en ? 'The clinic' : 'العيادة') : en ? 'Our clinics' : 'أماكن الكشف'}</p>
         <h2 className="font-display mb-10 text-3xl text-deep sm:text-4xl">{one ? (en ? 'Where to find us' : 'مكان العيادة') : en ? 'Where to find us' : 'تقدر تكشف فين'}</h2>
         <BranchCards />
+        {withMap && <BranchMap place={places[0]} />}
       </div>
     </section>
+  );
+}
+
+/** Google map of a place, from its address (a place search, so it needs no API key). Loads only when scrolled near. */
+function BranchMap({ place }) {
+  const { L, lang } = useLang();
+  const q = place.address?.ar || place.address?.en || L(place.address);
+  if (!q) return null;
+  return (
+    <div className="mt-8 overflow-hidden rounded-[2rem] border border-deep/10 bg-white">
+      <iframe
+        title={lang === 'en' ? 'Clinic map' : 'خريطة العيادة'}
+        src={`https://www.google.com/maps?output=embed&hl=${lang}&q=${encodeURIComponent(q)}`}
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        className="block h-[360px] w-full border-0"
+        allowFullScreen
+      />
+    </div>
   );
 }
