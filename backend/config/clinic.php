@@ -40,6 +40,8 @@ return [
     // the site shows the live Google rating and recent reviews.
     'google_places_key' => env('GOOGLE_PLACES_KEY', ''),
     'google_refresh_days' => 7,
+    // Used when Dashboard > Settings has no Place ID: the clinic's Google Maps profile (verified 7 Dec 2026).
+    'google_place_id' => env('GOOGLE_PLACE_ID', 'ChIJx0RUawAFWBQRWG-g5UMiSTI'),
 
     // Optional: push each new booking or referral to the clinic WhatsApp (WhatsApp Business Cloud API).
     // Needs an approved template with 5 body variables: type, name, phone, reason, preferred date.
