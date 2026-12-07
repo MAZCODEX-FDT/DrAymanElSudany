@@ -174,6 +174,16 @@ class ApiTest extends TestCase
         $this->assertTrue(User::where('email', 'doc@clinic.test')->exists());
     }
 
+    public function test_deploy_finish_is_token_guarded(): void
+    {
+        config(['clinic.deploy_token' => '']);
+        $this->post('/deploy/finish', [], ['X-Deploy-Token' => ''])->assertForbidden();
+        config(['clinic.deploy_token' => str_repeat('d', 40)]);
+        $this->post('/deploy/finish')->assertForbidden();
+        $this->post('/deploy/finish', [], ['X-Deploy-Token' => 'wrong'])->assertForbidden();
+        $this->post('/deploy/finish', [], ['X-Deploy-Token' => str_repeat('d', 40)])->assertOk()->assertJsonPath('ok', true);
+    }
+
     public function test_meta_conversions_api_is_off_without_token(): void
     {
         Http::fake();

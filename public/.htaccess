@@ -14,6 +14,7 @@ RewriteRule ^api/ index.php [L]
 RewriteRule ^sitemap\.xml$ index.php [L]
 RewriteRule ^google[A-Za-z0-9]+\.html$ index.php [L]
 RewriteRule ^setup$ index.php [L]
+RewriteRule ^deploy/finish$ index.php [L]
 
 # Real files (assets, images, uploads), then the React app.
 RewriteCond %{REQUEST_FILENAME} -f [OR]

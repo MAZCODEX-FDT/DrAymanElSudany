@@ -1,0 +1,102 @@
+name: Deploy to Bluehost
+
+# Every push to main (and a manual run from the Actions tab) builds the site and the Laravel app,
+# copies them to Bluehost over FTPS (only changed files), then calls /deploy/finish to run the database updates.
+#
+# Server layout (home folder of the hosting account):
+#   draymanel-sudany/public_html/   document root of draymanel-sudany.com (React site + index.php)
+#   draymanel-sudany/drayman-app/   the Laravel app, outside the web root (.env lives here, never in git)
+# The FTP account's home is draymanel-sudany/, so it cannot touch the other sites on the account.
+#
+# Repository secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, CLINIC_DEPLOY_TOKEN (same value as in the server .env).
+# Repository variable: SITE_URL (default https://draymanel-sudany.com).
+# Until the FTP secrets exist the deploy job is skipped, so the workflow never fails on a fork or a fresh repo.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-bluehost
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: ${{ vars.SITE_URL || 'https://draymanel-sudany.com' }}
+      HAS_FTP: ${{ secrets.FTP_SERVER != '' && secrets.FTP_USERNAME != '' && secrets.FTP_PASSWORD != '' }}
+    steps:
+      - name: Skip until the FTP secrets are set
+        if: env.HAS_FTP != 'true'
+        run: echo "::notice::FTP_SERVER / FTP_USERNAME / FTP_PASSWORD are not set yet, so nothing was deployed."
+
+      - uses: actions/checkout@v4
+        if: env.HAS_FTP == 'true'
+      - uses: actions/setup-node@v4
+        if: env.HAS_FTP == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - uses: shivammathur/setup-php@v2
+        if: env.HAS_FTP == 'true'
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, pdo_mysql, fileinfo, gd
+          tools: composer
+      - run: npm ci
+        if: env.HAS_FTP == 'true'
+
+      - name: Test the Laravel API
+        if: env.HAS_FTP == 'true'
+        working-directory: backend
+        run: |
+          composer install --no-interaction --no-progress --prefer-dist
+          php artisan test
+
+      - name: Build for Bluehost
+        if: env.HAS_FTP == 'true'
+        run: bash scripts/package-bluehost.sh
+
+      - name: Upload the website (public_html)
+        if: env.HAS_FTP == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: build/bluehost/public_html/
+          server-dir: public_html/
+          # Images uploaded from the dashboard live only on the server.
+          exclude: |
+            **/.git/**
+            uploads/**
+
+      - name: Upload the Laravel app (drayman-app)
+        if: env.HAS_FTP == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: build/bluehost/drayman-app/
+          server-dir: drayman-app/
+          # .env, logs, sessions and caches are created on the server. The action only ever deletes files it uploaded
+          # itself, so they survive every deploy. The .gitignore placeholders stay in, so the empty storage folders exist.
+          exclude: |
+            **/.git/**
+            .env
+
+      - name: Run database updates
+        if: env.HAS_FTP == 'true'
+        env:
+          TOKEN: ${{ secrets.CLINIC_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "::warning::CLINIC_DEPLOY_TOKEN not set; open /setup?token=... once to run the database updates."; exit 0; fi
+          code=$(curl -s -o /tmp/finish.json -w '%{http_code}' -X POST -H "X-Deploy-Token: $TOKEN" "$SITE_URL/deploy/finish")
+          cat /tmp/finish.json; echo
+          if [ "$code" = "500" ] && ! grep -q '"ok"' /tmp/finish.json; then echo "::warning::/deploy/finish returned 500. Has the server .env been created yet?"; exit 0; fi
+          [ "$code" = "200" ] || { echo "::error::/deploy/finish returned $code"; exit 1; }

@@ -53,6 +53,8 @@ If the API is unreachable the app falls back to demo data automatically and the 
 
 ## Deploy to Bluehost (shared hosting)
 
+**Automatic:** every merge into `main` deploys by itself through `.github/workflows/deploy.yml` (see `docs/DEPLOY-FROM-GITHUB.md`). The manual steps below are the fallback.
+
 Bluehost needs **PHP 8.3 or newer** (cPanel → MultiPHP Manager → set the domain to PHP 8.3).
 The site goes in two folders: the built React site in `public_html`, and the Laravel app next to it in your home folder
 (`~/drayman-app`), out of reach of the web. `public_html/index.php` loads the app from `../drayman-app`.
