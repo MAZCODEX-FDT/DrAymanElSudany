@@ -1,11 +1,11 @@
 // Writes dist/sitemap.xml and dist/robots.txt with absolute URLs after `vite build`.
-// Set SITE_URL (e.g. SITE_URL=https://drayman-elsudany.com npm run build).
+// Set SITE_URL (e.g. SITE_URL=https://draymanel-sudany.com npm run build).
 import { writeFileSync } from 'node:fs';
 import { seedContent } from '../src/data/seed.js';
 import { isScheduled } from '../src/lib/schedule.js';
 
-const site = (process.env.SITE_URL || 'https://draymanelsudany.com').replace(/\/$/, '');
-if (!process.env.SITE_URL) console.warn('[seo-files] SITE_URL not set; using https://draymanelsudany.com.');
+const site = (process.env.SITE_URL || 'https://draymanel-sudany.com').replace(/\/$/, '');
+if (!process.env.SITE_URL) console.warn('[seo-files] SITE_URL not set; using https://draymanel-sudany.com.');
 
 // Static copy for hosts without PHP (GitHub Pages). On Bluehost, /sitemap.xml is served live by api/sitemap.php from the database.
 const { procedures, articles } = seedContent();
