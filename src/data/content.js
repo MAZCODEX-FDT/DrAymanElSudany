@@ -88,7 +88,7 @@ export const about = {
     {
       title: { ar: 'نبذة عن الدكتور', en: 'About Dr. Ayman' },
       body: {
-        ar: 'د. أيمن حسن السودانى حاصل على الدكتوراة فى طب المخ والأعصاب، وأستاذ مساعد بكلية الطب، جامعة عين شمس. بقاله 18 سنة بيعالج أمراض المخ والأعصاب، ومنهم 14 سنة فى القسطرة المخية لعلاج جلطات ونزيف المخ.\nبيجمع بين الاتنين: التشخيص والعلاج الدوائى والمتابعة كاستشارى مخ وأعصاب، والعلاج بالقسطرة المخية لما الحالة تحتاجها. وده معناه إن المريض بيفضل مع نفس الدكتور من أول كشف، للأشعة، للقسطرة المخية لو محتاجها، لحد المتابعة بعدها.',
+        ar: 'د. أيمن حسن السودانى حاصل على الدكتوراه فى طب المخ والأعصاب، وأستاذ مساعد بكلية الطب، جامعة عين شمس. بقاله 18 سنة بيعالج أمراض المخ والأعصاب، ومنهم 14 سنة فى القسطرة المخية لعلاج جلطات ونزيف المخ.\nبيجمع بين الاتنين: التشخيص والعلاج الدوائى والمتابعة كاستشارى مخ وأعصاب، والعلاج بالقسطرة المخية لما الحالة تحتاجها. وده معناه إن المريض بيفضل مع نفس الدكتور من أول كشف، للأشعة، للقسطرة المخية لو محتاجها، لحد المتابعة بعدها.',
         en: 'Dr. Ayman Hassan El-Sudany holds a doctorate in neurology and is an Assistant Professor at the Faculty of Medicine, Ain Shams University. He has treated brain and nerve conditions for 18 years, 14 of them in brain catheterization for brain clots and brain bleeding.\nHe brings both together: diagnosis, medication and follow-up as a neurology consultant, and brain catheterization when a case needs it. So the patient stays with the same doctor from the first visit, through the scans and any brain catheterization, to the follow-up afterwards.',
       },
     },
@@ -129,7 +129,7 @@ export const about = {
   ],
   // Titles exactly as on the doctor's card (Dec 2026), with the Ain Shams title he asked for.
   credentials: [
-    { ar: 'دكتوراة طب المخ والأعصاب', en: 'Doctorate (MD) in Neurology' },
+    { ar: 'دكتوراه طب المخ والأعصاب', en: 'Doctorate (MD) in Neurology' },
     { ar: 'استشارى أمراض المخ والأعصاب والعمود الفقرى', en: 'Consultant in brain, nerve and spine disorders' },
     { ar: 'استشارى القسطرة المخية لعلاج جلطات ونزيف المخ', en: 'Consultant in brain catheterization for brain clots and bleeding' },
     { ar: 'أستاذ مساعد بكلية الطب، جامعة عين شمس', en: 'Assistant Professor, Faculty of Medicine, Ain Shams University' },

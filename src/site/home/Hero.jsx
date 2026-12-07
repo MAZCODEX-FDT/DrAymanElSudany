@@ -8,6 +8,7 @@ import { useSettings, whatsappHref } from '@/lib/settings';
 import { track } from '@/lib/api';
 import { prefersReducedMotion } from '@/lib/smooth';
 import { useContent, imgSrc } from '@/lib/content';
+import { doctorTitles } from '@/data/content';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { LogoMark, Emblem } from '@/components/ui/Logo';
@@ -72,7 +73,14 @@ export function Hero() {
             <span className="block">{lineA.split(' ').map((w, i) => word(w, i, ''))}</span>
             {lineB && <span className="block">{lineB.split(' ').map((w, i) => word(w, i, 'text-mist'))}</span>}
           </h1>
-          <p className="h-sub mt-7 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl">{t('hero.sub')}</p>
+          {/* The doctor's titles, as in the v4 logo (last one, the Ain Shams title, in Pulse Orange). */}
+          <ul className="h-sub mt-7 max-w-xl space-y-1.5 text-[15px] leading-relaxed text-white/80 sm:text-lg">
+            {doctorTitles.map((ti, i) => (
+              <li key={ti.ar} className={i === doctorTitles.length - 1 ? 'font-medium text-amber-soft' : ''}>
+                {L(ti)}
+              </li>
+            ))}
+          </ul>
           <div className="h-cta mt-10 flex flex-wrap items-center gap-4">
             <Magnet padding={50} magnetStrength={4}>
               <Button href={whatsappHref(settings, lang)} target="_blank" rel="noopener" onClick={() => track('whatsapp')} variant="amber" size="lg">
