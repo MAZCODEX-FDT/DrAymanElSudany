@@ -8,9 +8,13 @@ name: Deploy to Bluehost
 #   draymanel-sudany/drayman-app/   the Laravel app, outside the web root (.env lives here, never in git)
 # The FTP account's home is draymanel-sudany/, so it cannot touch the other sites on the account.
 #
-# Repository secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, CLINIC_DEPLOY_TOKEN (same value as in the server .env).
-# Repository variable: SITE_URL (default https://draymanel-sudany.com).
-# Until the FTP secrets exist the deploy job is skipped, so the workflow never fails on a fork or a fresh repo.
+# Only one repository secret is needed: FTP_PASSWORD (the password of the FTP account deploy@draymanel-sudany.com).
+# Optional repository variables: FTP_SERVER (default sh00464.bluehost.com), FTP_USERNAME (default deploy@draymanel-sudany.com),
+# SITE_URL (default https://draymanel-sudany.com).
+# Until FTP_PASSWORD exists the deploy job is skipped, so the workflow never fails on a fork or a fresh repo.
+#
+# No shared deploy token: each run writes a fresh random code to drayman-app/storage/app/deploy.pending over FTPS
+# and sends the same code to /deploy/finish. The server deletes the file on the first attempt, right or wrong.
 
 on:
   push:
@@ -26,11 +30,13 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SITE_URL: ${{ vars.SITE_URL || 'https://draymanel-sudany.com' }}
-      HAS_FTP: ${{ secrets.FTP_SERVER != '' && secrets.FTP_USERNAME != '' && secrets.FTP_PASSWORD != '' }}
+      FTP_SERVER: ${{ vars.FTP_SERVER || 'sh00464.bluehost.com' }}
+      FTP_USERNAME: ${{ vars.FTP_USERNAME || 'deploy@draymanel-sudany.com' }}
+      HAS_FTP: ${{ secrets.FTP_PASSWORD != '' }}
     steps:
       - name: Skip until the FTP secrets are set
         if: env.HAS_FTP != 'true'
-        run: echo "::notice::FTP_SERVER / FTP_USERNAME / FTP_PASSWORD are not set yet, so nothing was deployed."
+        run: echo "::notice::The FTP_PASSWORD secret is not set yet, so nothing was deployed."
 
       - uses: actions/checkout@v4
         if: env.HAS_FTP == 'true'
@@ -63,8 +69,8 @@ jobs:
         if: env.HAS_FTP == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
+          server: ${{ env.FTP_SERVER }}
+          username: ${{ env.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: build/bluehost/public_html/
@@ -78,8 +84,8 @@ jobs:
         if: env.HAS_FTP == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
+          server: ${{ env.FTP_SERVER }}
+          username: ${{ env.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: build/bluehost/drayman-app/
@@ -93,10 +99,17 @@ jobs:
       - name: Run database updates
         if: env.HAS_FTP == 'true'
         env:
-          TOKEN: ${{ secrets.CLINIC_DEPLOY_TOKEN }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
-          if [ -z "$TOKEN" ]; then echo "::warning::CLINIC_DEPLOY_TOKEN not set; open /setup?token=... once to run the database updates."; exit 0; fi
-          code=$(curl -s -o /tmp/finish.json -w '%{http_code}' -X POST -H "X-Deploy-Token: $TOKEN" "$SITE_URL/deploy/finish")
-          cat /tmp/finish.json; echo
-          if [ "$code" = "500" ] && ! grep -q '"ok"' /tmp/finish.json; then echo "::warning::/deploy/finish returned 500. Has the server .env been created yet?"; exit 0; fi
-          [ "$code" = "200" ] || { echo "::error::/deploy/finish returned $code"; exit 1; }
+          set -euo pipefail
+          umask 077
+          code=$(openssl rand -hex 32)
+          echo "::add-mask::$code"
+          printf '%s' "$code" > /tmp/deploy.pending
+          curl -sS --ssl-reqd --ftp-create-dirs -T /tmp/deploy.pending \
+            --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/drayman-app/storage/app/deploy.pending"
+          rm -f /tmp/deploy.pending
+          http=$(curl -s -o /tmp/finish.json -w '%{http_code}' -X POST -H "X-Deploy-Code: $code" "$SITE_URL/deploy/finish" || true)
+          cat /tmp/finish.json || true; echo
+          if [ "$http" = "500" ] && ! grep -q '"ok"' /tmp/finish.json; then echo "::warning::/deploy/finish returned 500. Has the server .env got the database password yet?"; exit 0; fi
+          [ "$http" = "200" ] || { echo "::error::/deploy/finish returned $http"; exit 1; }
