@@ -8,18 +8,23 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 
 /**
- * Called by the GitHub deploy workflow right after it copies the new files to Bluehost:
- * POST /deploy/finish with header X-Deploy-Token: <CLINIC_DEPLOY_TOKEN>.
+ * Called by the GitHub deploy workflow right after it copies the new files to Bluehost: POST /deploy/finish.
+ * Proof that the caller may do this: just before the call, the workflow writes a one-time random code over FTP to
+ * storage/app/deploy.pending and sends the same code in the X-Deploy-Code header. Only someone who can write files on
+ * the server can do that, so no extra shared secret is needed. The file is deleted on every attempt.
  * Runs the database migrations, adds any default content that is missing, and clears the cached config and views.
- * Hosts without SSH cannot run artisan, so this is the only way to finish an update automatically.
  */
 class DeployController extends Controller
 {
     public function __invoke(Request $request): JsonResponse
     {
-        $expected = (string) config('clinic.deploy_token');
-        $token = (string) $request->header('X-Deploy-Token', '');
-        if (strlen($expected) < 32 || ! hash_equals($expected, $token)) {
+        $file = storage_path('app/deploy.pending');
+        $expected = is_file($file) ? trim((string) file_get_contents($file)) : '';
+        if (is_file($file)) {
+            @unlink($file);
+        }
+        $code = (string) $request->header('X-Deploy-Code', '');
+        if (strlen($expected) < 32 || ! hash_equals($expected, $code)) {
             return response()->json(['error' => 'forbidden'], 403);
         }
 

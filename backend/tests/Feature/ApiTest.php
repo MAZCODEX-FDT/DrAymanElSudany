@@ -174,14 +174,37 @@ class ApiTest extends TestCase
         $this->assertTrue(User::where('email', 'doc@clinic.test')->exists());
     }
 
-    public function test_deploy_finish_is_token_guarded(): void
+    public function test_deploy_finish_needs_the_one_time_code_written_over_ftp(): void
     {
-        config(['clinic.deploy_token' => '']);
-        $this->post('/deploy/finish', [], ['X-Deploy-Token' => ''])->assertForbidden();
-        config(['clinic.deploy_token' => str_repeat('d', 40)]);
-        $this->post('/deploy/finish')->assertForbidden();
-        $this->post('/deploy/finish', [], ['X-Deploy-Token' => 'wrong'])->assertForbidden();
-        $this->post('/deploy/finish', [], ['X-Deploy-Token' => str_repeat('d', 40)])->assertOk()->assertJsonPath('ok', true);
+        $file = storage_path('app/deploy.pending');
+        @mkdir(dirname($file), 0775, true);
+        @unlink($file);
+        $code = str_repeat('d', 40);
+
+        $this->post('/deploy/finish', [], ['X-Deploy-Code' => ''])->assertForbidden();
+
+        file_put_contents($file, $code."\n");
+        $this->post('/deploy/finish', [], ['X-Deploy-Code' => 'wrong'])->assertForbidden();
+        $this->assertFileDoesNotExist($file, 'a wrong guess burns the code');
+        $this->post('/deploy/finish', [], ['X-Deploy-Code' => $code])->assertForbidden();
+
+        file_put_contents($file, $code);
+        $this->post('/deploy/finish', [], ['X-Deploy-Code' => $code])->assertOk()->assertJsonPath('ok', true);
+        $this->assertFileDoesNotExist($file);
+        $this->post('/deploy/finish', [], ['X-Deploy-Code' => $code])->assertForbidden();
+    }
+
+    public function test_setup_opens_only_while_the_marker_file_exists(): void
+    {
+        $open = storage_path('app/setup.open');
+        @mkdir(dirname($open), 0775, true);
+        @unlink($open);
+        config(['clinic.setup_token' => '']);
+        $this->get('/setup')->assertForbidden();
+
+        touch($open);
+        $this->get('/setup')->assertOk();
+        @unlink($open);
     }
 
     public function test_meta_conversions_api_is_off_without_token(): void
