@@ -28,8 +28,9 @@ class DeployController extends Controller
             return response()->json(['error' => 'forbidden'], 403);
         }
 
-        Artisan::call('optimize:clear');
+        // Migrate first: with CACHE_STORE=database, clearing the cache needs the cache table.
         Artisan::call('migrate', ['--force' => true]);
+        Artisan::call('optimize:clear');
         $seeded = (new ContentSeeder)->run();
 
         return response()->json(['ok' => true, 'seeded' => $seeded], 200, ['Cache-Control' => 'no-store']);

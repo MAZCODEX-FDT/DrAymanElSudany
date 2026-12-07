@@ -1,25 +1,42 @@
 <?php
 
 /*
-| Unpacks the Laravel app uploaded by the GitHub deploy (.github/workflows/deploy.yml).
-| Shared hosting drops FTP connections when thousands of small files are copied one by one, so the workflow uploads
-| one zip next to public_html and calls this page. It needs no Laravel (vendor may not exist yet).
-|
-| Guard: the workflow writes a fresh random code to ../deploy-unpack.code over FTP and sends the same code in the
-| X-Deploy-Code header. The file is deleted on the first attempt, right or wrong, so a code works once.
-|
-| Swap: the zip is extracted to ../drayman-app.next, the server-only .env and storage/ are moved into it from the
-| current app, then the folders are swapped and the old one removed. Anything else in the old app is replaced.
+| Runs on Bluehost from a cPanel cron job, every minute:
+|   /opt/cpanel/ea-php85/root/usr/bin/php -q /home1/zobblamy/draymanel-sudany/deploy-cron.php
+| The GitHub deploy (.github/workflows/deploy.yml) uploads drayman-app.zip (and this file) next to public_html over FTP.
+| When a new zip is there, this script swaps it in as drayman-app (keeping the server-only .env and storage/), then
+| runs the database updates. It writes deploy-status.json, which the workflow reads back over FTP.
+| No web request is involved, so nothing here is reachable from the internet and Bluehost's firewall never sees it.
 */
 
-header('Content-Type: application/json');
-header('Cache-Control: no-store');
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
+
+$home = __DIR__;
+$zipFile = $home.'/drayman-app.zip';
+if (! is_file($zipFile)) {
+    exit(0); // nothing to deploy
+}
+
+$lock = fopen($home.'/deploy-cron.lock', 'c');
+if (! $lock || ! flock($lock, LOCK_EX | LOCK_NB)) {
+    exit(0); // a previous run is still busy
+}
+
+$release = is_file($home.'/drayman-app.release') ? trim((string) file_get_contents($home.'/drayman-app.release')) : '';
 
 function done(int $status, array $body): void
 {
-    http_response_code($status);
-    echo json_encode($body);
-    exit;
+    global $home, $release, $zipFile;
+    if ($status !== 200) {
+        @unlink($zipFile); // don't retry a broken upload every minute; the next deploy uploads a fresh one
+    }
+    $body = ['release' => $release, 'status' => $status, 'at' => date('c')] + $body;
+    file_put_contents($home.'/deploy-status.json', json_encode($body, JSON_PRETTY_PRINT)."\n");
+    echo json_encode($body), "\n";
+    exit($status === 200 ? 0 : 1);
 }
 
 function rrmdir(string $dir): void
@@ -36,26 +53,8 @@ function rrmdir(string $dir): void
     @rmdir($dir);
 }
 
-if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
-    done(405, ['error' => 'POST only']);
-}
-
-$home = dirname(__DIR__);
-$codeFile = $home.'/deploy-unpack.code';
-$expected = is_file($codeFile) ? trim((string) file_get_contents($codeFile)) : '';
-if (is_file($codeFile)) {
-    @unlink($codeFile);
-}
-$given = (string) ($_SERVER['HTTP_X_DEPLOY_CODE'] ?? '');
-if (strlen($expected) < 32 || ! hash_equals($expected, $given)) {
-    done(403, ['error' => 'forbidden']);
-}
-
-$zipFile = $home.'/drayman-app.zip';
-if (! is_file($zipFile)) {
-    done(400, ['error' => 'drayman-app.zip not found']);
-}
 if (! class_exists('ZipArchive')) {
+    @unlink($zipFile);
     done(500, ['error' => 'PHP zip extension is missing']);
 }
 
@@ -70,6 +69,7 @@ rrmdir($old);
 
 $zip = new ZipArchive();
 if ($zip->open($zipFile) !== true) {
+    @unlink($zipFile);
     done(500, ['error' => 'cannot open zip']);
 }
 $files = $zip->numFiles;
@@ -123,4 +123,19 @@ if (function_exists('opcache_reset')) {
     @opcache_reset();
 }
 
-done(200, ['ok' => true, 'files' => $files]);
+
+// Database updates, the same as /deploy/finish: clear caches, run migrations, add missing default content.
+try {
+    require $app.'/vendor/autoload.php';
+    $laravel = require $app.'/bootstrap/app.php';
+    $kernel = $laravel->make(Illuminate\Contracts\Console\Kernel::class);
+    $kernel->bootstrap();
+    // Migrate first: with CACHE_STORE=database, clearing the cache needs the cache table.
+    $kernel->call('migrate', ['--force' => true]);
+    $kernel->call('optimize:clear');
+    $seeded = (new Database\Seeders\ContentSeeder)->run();
+} catch (Throwable $e) {
+    done(500, ['ok' => false, 'files' => $files, 'error' => 'database update failed: '.$e->getMessage()]);
+}
+
+done(200, ['ok' => true, 'files' => $files, 'seeded' => $seeded]);
