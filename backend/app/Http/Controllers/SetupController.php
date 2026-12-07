@@ -9,7 +9,9 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Artisan;
 
 /**
- * One-time setup for hosts without SSH: /setup?token=<CLINIC_SETUP_TOKEN>.
+ * One-time setup for hosts without SSH: /setup?token=<CLINIC_SETUP_TOKEN>, or plain /setup while the file
+ * storage/app/setup.open exists on the server (only someone with File Manager or FTP access can create it).
+ * The file is deleted as soon as the first admin is created.
  * Creates the app key (if .env has none), the tables, the default website content and the first admin.
  * Safe to open again after each update (it only adds what is missing). Remove CLINIC_SETUP_TOKEN from .env when done.
  */
@@ -19,7 +21,9 @@ class SetupController extends Controller
     {
         $expected = (string) config('clinic.setup_token');
         $token = (string) $request->query('token', '');
-        if (strlen($expected) < 20 || str_starts_with($expected, 'CHANGE_ME') || ! hash_equals($expected, $token)) {
+        $open = storage_path('app/setup.open');
+        $byToken = strlen($expected) >= 20 && ! str_starts_with($expected, 'CHANGE_ME') && hash_equals($expected, $token);
+        if (! $byToken && ! is_file($open)) {
             return response('Forbidden', 403);
         }
 
@@ -44,7 +48,15 @@ class SetupController extends Controller
                 User::create(['email' => $email, 'name' => 'Clinic Admin', 'password' => $pass]);
                 $hasUser = true;
                 $notes[] = '<b>Admin created.</b>';
+                if (is_file($open)) {
+                    @unlink($open);
+                    $notes[] = 'Setup is now closed (setup.open removed).';
+                }
             }
+        }
+
+        if ($hasUser && is_file($open)) {
+            @unlink($open);
         }
 
         $t = htmlspecialchars($token, ENT_QUOTES);
@@ -54,8 +66,8 @@ class SetupController extends Controller
             $html .= "<p>$n</p>";
         }
         $html .= $hasUser
-            ? "<p>An admin exists. <b>Now remove CLINIC_SETUP_TOKEN from .env</b> (or set it to empty), then sign in at <a href='/dashboard'>/dashboard</a>.</p>"
-            : "<form method=post action='?token=$t'><p><input name=email type=email placeholder='admin email' required style='width:100%;padding:8px'></p>"
+            ? ($byToken ? "<p>An admin exists. <b>Now remove CLINIC_SETUP_TOKEN from .env</b> (or set it to empty), then sign in at <a href='/dashboard'>/dashboard</a>.</p>" : "<p>An admin exists. Sign in at <a href='/dashboard'>/dashboard</a>.</p>")
+            : "<form method=post action='".($byToken ? "?token=$t" : '')."'><p><input name=email type=email placeholder='admin email' required style='width:100%;padding:8px'></p>"
               ."<p><input name=password type=password minlength=10 placeholder='password (10+ characters)' required style='width:100%;padding:8px'></p><button>Create admin</button></form>";
 
         return response($html, 200, ['Content-Type' => 'text/html; charset=utf-8', 'Cache-Control' => 'no-store']);
