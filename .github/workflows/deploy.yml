@@ -1,7 +1,7 @@
 name: Deploy to Bluehost
 
 # Every push to main (and a manual run from the Actions tab) builds the site and the Laravel app,
-# copies them to Bluehost over FTPS (only changed files), then calls /deploy/finish to run the database updates.
+# copies the site to Bluehost over FTPS (only changed files) and the Laravel app as one zip that the server unpacks, then calls /deploy/finish to run the database updates.
 #
 # Server layout (home folder of the hosting account):
 #   draymanel-sudany/public_html/   document root of draymanel-sudany.com (React site + index.php)
@@ -80,21 +80,26 @@ jobs:
             **/.git/**
             uploads/**
 
-      - name: Upload the Laravel app (drayman-app)
+      # One zip instead of ~16,000 small files: Bluehost drops FTP data connections on long file-by-file copies.
+      # public_html/deploy-unpack.php (uploaded in the step above) swaps it in and keeps the server's .env and storage/.
+      - name: Upload and unpack the Laravel app (drayman-app)
         if: env.HAS_FTP == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ env.FTP_SERVER }}
-          username: ${{ env.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: build/bluehost/drayman-app/
-          server-dir: drayman-app/
-          # .env, logs, sessions and caches are created on the server. The action only ever deletes files it uploaded
-          # itself, so they survive every deploy. The .gitignore placeholders stay in, so the empty storage folders exist.
-          exclude: |
-            **/.git/**
-            .env
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          ls -la build/bluehost/drayman-app.zip
+          ftp() { curl -sS --ssl-reqd --retry 5 --retry-delay 10 --retry-all-errors --user "$FTP_USERNAME:$FTP_PASSWORD" "$@"; }
+          ftp -T build/bluehost/drayman-app.zip "ftp://$FTP_SERVER/drayman-app.zip"
+          code=$(openssl rand -hex 32)
+          echo "::add-mask::$code"
+          printf '%s' "$code" > /tmp/unpack.code
+          ftp -T /tmp/unpack.code "ftp://$FTP_SERVER/deploy-unpack.code"
+          rm -f /tmp/unpack.code
+          http=$(curl -s -o /tmp/unpack.json -w '%{http_code}' --max-time 600 -X POST -H "X-Deploy-Code: $code" "$SITE_URL/deploy-unpack.php" || true)
+          cat /tmp/unpack.json || true; echo
+          [ "$http" = "200" ] || { echo "::error::deploy-unpack.php returned $http"; exit 1; }
 
       - name: Run database updates
         if: env.HAS_FTP == 'true'

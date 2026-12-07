@@ -8,7 +8,9 @@ To publish again without a change, open **Actions → Deploy to Bluehost → Run
 1. GitHub builds the React site and the Laravel app and runs the API tests.
 2. It copies only the changed files to Bluehost over FTPS:
    - `build/bluehost/public_html/` → `~/draymanel-sudany/public_html/` (the domain's document root)
-   - `build/bluehost/drayman-app/` → `~/draymanel-sudany/drayman-app/` (outside the web root)
+   - the Laravel app as one zip (`drayman-app.zip`, outside the web root). `public_html/deploy-unpack.php`, guarded by
+     a one-time code written over FTP, unpacks it to `~/draymanel-sudany/drayman-app/` and keeps the server's `.env` and
+     `storage/`. (Copying its ~16,000 files one by one made Bluehost drop the FTP connection.)
 3. It writes a fresh random code to `drayman-app/storage/app/deploy.pending` over FTPS and calls
    `POST https://draymanel-sudany.com/deploy/finish` with the same code (`X-Deploy-Code`). The server deletes the file on
    the first attempt, then runs the database updates and clears Laravel's caches. There is no shared deploy token.
