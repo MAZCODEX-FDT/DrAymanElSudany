@@ -65,7 +65,7 @@ export function Navbar() {
           )}
         >
           <Link to={to('/')} aria-label={t('brand.name')} className="shrink-0">
-            <LogoFull light tight className="h-12 w-auto sm:h-14 xl:h-16" />
+            <LogoFull light tight className="h-10 w-auto sm:h-11 xl:h-12" />
           </Link>
           <ul className="hidden items-center gap-0.5 xl:flex">
             {links.map(([href, key]) => (
@@ -98,7 +98,7 @@ export function Navbar() {
       {open && (
         <div ref={panel} className="bg-deep-glow fixed inset-0 z-[60] flex flex-col px-6 pb-10 pt-6 text-linen xl:hidden overflow-y-auto" data-lenis-prevent>
           <div className="flex items-center justify-between">
-            <LogoFull light tight className="h-14 w-auto" />
+            <LogoFull light tight className="h-11 w-auto" />
             <button onClick={() => setOpen(false)} className="grid h-11 w-11 place-items-center rounded-full bg-white/10" aria-label={t('nav.close')}>
               <X size={22} />
             </button>

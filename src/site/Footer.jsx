@@ -21,7 +21,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-6 pb-10 pt-20">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
-            <LogoFull light />
+            <LogoFull light tight className="h-12 w-auto" />
             <ul className="mt-6 max-w-sm space-y-1.5 text-sm leading-relaxed text-linen/70">
               {doctorTitles.map((ti) => (
                 <li key={ti.ar}>{L(ti)}</li>
