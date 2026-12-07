@@ -1,7 +1,8 @@
 name: Deploy to Bluehost
 
 # Every push to main (and a manual run from the Actions tab) builds the site and the Laravel app,
-# copies the site to Bluehost over FTPS (only changed files) and the Laravel app as one zip that the server unpacks, then calls /deploy/finish to run the database updates.
+# copies the site to Bluehost over FTPS (only changed files) and the Laravel app as one zip, which a cron job on the
+# server installs (swap + database updates).
 #
 # Server layout (home folder of the hosting account):
 #   draymanel-sudany/public_html/   document root of draymanel-sudany.com (React site + index.php)
@@ -13,8 +14,7 @@ name: Deploy to Bluehost
 # SITE_URL (default https://draymanel-sudany.com).
 # Until FTP_PASSWORD exists the deploy job is skipped, so the workflow never fails on a fork or a fresh repo.
 #
-# No shared deploy token: each run writes a fresh random code to drayman-app/storage/app/deploy.pending over FTPS
-# and sends the same code to /deploy/finish. The server deletes the file on the first attempt, right or wrong.
+# Cron job (cPanel → Cron Jobs, every minute): /opt/cpanel/ea-php85/root/usr/bin/php -q /home1/zobblamy/draymanel-sudany/deploy-cron.php
 
 on:
   push:
@@ -33,8 +33,6 @@ jobs:
       FTP_SERVER: ${{ vars.FTP_SERVER || 'sh00464.bluehost.com' }}
       FTP_USERNAME: ${{ vars.FTP_USERNAME || 'deploy@draymanel-sudany.com' }}
       HAS_FTP: ${{ secrets.FTP_PASSWORD != '' }}
-      # Bluehost's ModSecurity answers 406 to curl's default user agent and to empty POSTs.
-      UA: 'Mozilla/5.0 (X11; Linux x86_64) DrAymanDeploy/1.0'
     steps:
       - name: Skip until the FTP secrets are set
         if: env.HAS_FTP != 'true'
@@ -82,41 +80,34 @@ jobs:
             **/.git/**
             uploads/**
 
-      # One zip instead of ~16,000 small files: Bluehost drops FTP data connections on long file-by-file copies.
-      # public_html/deploy-unpack.php (uploaded in the step above) swaps it in and keeps the server's .env and storage/.
-      - name: Upload and unpack the Laravel app (drayman-app)
+      # One zip instead of ~20,000 small files: Bluehost drops FTP data connections on long file-by-file copies.
+      # A cPanel cron job runs deploy-cron.php every minute: it swaps the zip in as drayman-app (keeping the server's .env
+      # and storage/), runs the database updates and writes deploy-status.json, which this step waits for.
+      # GitHub never calls the website, so Bluehost's firewall (ModSecurity) is not involved.
+      - name: Upload the Laravel app and wait for the server to install it
         if: env.HAS_FTP == 'true'
         env:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          RELEASE: ${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
           set -euo pipefail
-          umask 077
-          ls -la build/bluehost/drayman-app.zip
           ftp() { curl -sS --ssl-reqd --retry 5 --retry-delay 10 --retry-all-errors --user "$FTP_USERNAME:$FTP_PASSWORD" "$@"; }
-          ftp -T build/bluehost/drayman-app.zip "ftp://$FTP_SERVER/drayman-app.zip"
-          code=$(openssl rand -hex 32)
-          echo "::add-mask::$code"
-          printf '%s' "$code" > /tmp/unpack.code
-          ftp -T /tmp/unpack.code "ftp://$FTP_SERVER/deploy-unpack.code"
-          rm -f /tmp/unpack.code
-          http=$(curl -s -o /tmp/unpack.json -w '%{http_code}' --max-time 600 -A "$UA" -H 'Accept: application/json' -H "X-Deploy-Code: $code" --data 'run=1' "$SITE_URL/deploy-unpack.php" || true)
-          cat /tmp/unpack.json || true; echo
-          [ "$http" = "200" ] || { echo "::error::deploy-unpack.php returned $http"; exit 1; }
-
-      - name: Run database updates
-        if: env.HAS_FTP == 'true'
-        env:
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: |
-          set -euo pipefail
-          umask 077
-          code=$(openssl rand -hex 32)
-          echo "::add-mask::$code"
-          printf '%s' "$code" > /tmp/deploy.pending
-          curl -sS --ssl-reqd --ftp-create-dirs -T /tmp/deploy.pending \
-            --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/drayman-app/storage/app/deploy.pending"
-          rm -f /tmp/deploy.pending
-          http=$(curl -s -o /tmp/finish.json -w '%{http_code}' -A "$UA" -H 'Accept: application/json' -H "X-Deploy-Code: $code" --data 'run=1' "$SITE_URL/deploy/finish" || true)
-          cat /tmp/finish.json || true; echo
-          if [ "$http" = "500" ] && ! grep -q '"ok"' /tmp/finish.json; then echo "::warning::/deploy/finish returned 500. Has the server .env got the database password yet?"; exit 0; fi
-          [ "$http" = "200" ] || { echo "::error::/deploy/finish returned $http"; exit 1; }
+          ls -la build/bluehost/drayman-app.zip
+          ftp -T scripts/server/deploy-cron.php "ftp://$FTP_SERVER/deploy-cron.php"
+          printf '%s' "$RELEASE" > /tmp/release
+          ftp -T /tmp/release "ftp://$FTP_SERVER/drayman-app.release"
+          # Upload under a temporary name, then rename, so the cron job never opens a half-uploaded zip.
+          ftp -T build/bluehost/drayman-app.zip "ftp://$FTP_SERVER/drayman-app.zip.part"
+          ftp -Q "-RNFR drayman-app.zip.part" -Q "-RNTO drayman-app.zip" "ftp://$FTP_SERVER/" -o /dev/null
+          echo "Uploaded release $RELEASE. Waiting for the server's cron job (runs every minute)..."
+          for i in $(seq 1 30); do
+            sleep 15
+            ftp "ftp://$FTP_SERVER/deploy-status.json" -o /tmp/status.json 2>/dev/null || continue
+            if grep -q "\"$RELEASE\"" /tmp/status.json; then
+              cat /tmp/status.json
+              grep -q '"ok": true' /tmp/status.json && exit 0
+              echo "::error::The server could not install this release (see the status above)."; exit 1
+            fi
+          done
+          echo "::error::The server did not pick up the upload within 7 minutes. Is the cPanel cron job for deploy-cron.php set up?"
+          exit 1
