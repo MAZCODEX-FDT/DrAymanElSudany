@@ -3,7 +3,7 @@
 // Meta Pixel / Conversions API, Google Analytics). Have a lawyer review before launch, and update `updated` on every change.
 // Each section is { h: {ar,en}, p: [{ar,en}, ...] } or { h, list: [{ar,en}, ...] }. {phone} is filled from Settings.
 
-export const legalUpdated = '2026-11-30';
+export const legalUpdated = '2026-12-07';
 
 export const privacy = {
   title: { ar: 'سياسة الخصوصية', en: 'Privacy policy' },
@@ -31,6 +31,10 @@ export const privacy = {
         {
           ar: 'نموذج تحويل الأطباء: اسم الطبيب وتخصصه ومدينته، اسم المريض ورقمه، ملخص الحالة، ومدى الاستعجال.',
           en: 'Doctor referral form: the referring doctor’s name, specialty and city, the patient’s name and number, a case summary and the urgency.',
+        },
+        {
+          ar: 'نموذج الحجز ونموذج التحويل مش بيتسجلوا على الموقع: لما تدوس «ابعت على واتساب» بيفتح واتساب برسالة فيها البيانات اللى كتبتها، وبتوصل للعيادة بس لما تبعتها أنت.',
+          en: 'The booking and referral forms are not saved on the website: when you tap “Send on WhatsApp”, WhatsApp opens with a message containing what you typed, and it reaches the clinic only when you send it.',
         },
         {
           ar: 'بيانات الزيارة: الصفحة اللى دخلت منها، الموقع أو الحملة اللى وصلتك لينا (زى روابط الإعلانات اللى فيها utm)، والضغط على أزرار واتساب أو الاتصال أو الخريطة. البيانات دى مش بتتربط باسمك.',
@@ -160,8 +164,8 @@ export const terms = {
       h: { ar: 'طلبات الحجز', en: 'Booking requests' },
       p: [
         {
-          ar: 'نموذج الحجز بيبعت طلب للعيادة، والميعاد بيتأكد بعد ما العيادة تتواصل معاك بالتليفون أو واتساب. الرسوم بتتوضح من العيادة مباشرة حسب نوع الكشف أو الإجراء، والموقع مش بيعرض أسعار.',
-          en: 'The booking form sends a request to the clinic; the appointment is confirmed once the clinic contacts you by phone or WhatsApp. Fees are explained by the clinic directly according to the type of visit or procedure; the website does not show prices.',
+          ar: 'نموذج الحجز بيجهز رسالة واتساب للعيادة، والميعاد بيتأكد بعد ما العيادة تتواصل معاك بالتليفون أو واتساب. الرسوم بتتوضح من العيادة مباشرة حسب نوع الكشف أو الإجراء، والموقع مش بيعرض أسعار.',
+          en: 'The booking form prepares a WhatsApp message to the clinic; the appointment is confirmed once the clinic contacts you by phone or WhatsApp. Fees are explained by the clinic directly according to the type of visit or procedure; the website does not show prices.',
         },
         {
           ar: 'من فضلك اكتب بيانات صحيحة ورقم تقدر ترد عليه، ولو حجزت لحد تانى يكون عارف وموافق.',

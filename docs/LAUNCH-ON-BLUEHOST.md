@@ -1,6 +1,6 @@
 # Launch on Bluehost: checklist
 
-The upload steps themselves are in the README ("Deploy to Bluehost"). This page covers what the README leaves out:
+Deploys run from GitHub on every merge into main: see `docs/DEPLOY-FROM-GITHUB.md`. This page covers what the README leaves out:
 domain, SSL, weekly backups, and the checks before and after the site goes live. Planned launch: **10 January 2027** (plan task WE8).
 
 Everything here needs the Bluehost account login. Nothing in it needs code changes.
@@ -68,7 +68,7 @@ Bluehost's own backups are not guaranteed on every plan, so keep our own copy.
 ## 5. Launch day checks
 
 - [ ] Home, About, every procedure page, FAQ, articles, For doctors, Contact, `/privacy`, `/terms` open over HTTPS with no errors.
-- [ ] Booking form and doctors' referral form arrive in the dashboard (and by email if `CLINIC_NOTIFY_EMAIL` is set).
+- [ ] Booking form and doctors' referral form open WhatsApp to the clinic number with the typed details (they are not saved in the dashboard).
 - [ ] WhatsApp and call buttons open the right number.
 - [ ] Tested on 3 phones: one iPhone (Safari), one Android (Chrome), one older/small Android.
 - [ ] Page speed: PageSpeed Insights, mobile score noted in the monthly report.

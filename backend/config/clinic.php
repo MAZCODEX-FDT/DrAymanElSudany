@@ -33,6 +33,9 @@ return [
     // Needed once for /setup?token=..., which creates the tables, the default content and the first admin.
     'setup_token' => env('CLINIC_SETUP_TOKEN', ''),
 
+    // Lets the GitHub deploy workflow finish an update (migrations + cache clear) at POST /deploy/finish.
+    'deploy_token' => env('CLINIC_DEPLOY_TOKEN', ''),
+
     // Optional: email told about each new booking or referral (uses the MAIL_* settings).
     'notify_email' => env('CLINIC_NOTIFY_EMAIL', ''),
 
