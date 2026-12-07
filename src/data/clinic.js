@@ -10,5 +10,9 @@ export const CLINIC = {
   website: 'https://draymanel-sudany.com',
   address_ar: 'مدينة العبور، الحى الأول، أمام سنتر العبور، أعلى ماركت الفرجانى، الدور الثانى',
   address_en: 'Obour City, First District, opposite Obour Center, above El Fargany Market, 2nd floor',
-  map_url: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('ماركت الفرجانى، الحى الأول، مدينة العبور'),
+  // The clinic's own Google Maps profile («دكتور ايمن حسن السودانى», Obour, verified 7 Dec 2026).
+  google_place_id: 'ChIJx0RUawAFWBQRWG-g5UMiSTI',
+  map_url: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('دكتور ايمن حسن السودانى') + '&query_place_id=ChIJx0RUawAFWBQRWG-g5UMiSTI',
+  // Opens the "write a review" box on that profile; same link as the A3 review QR poster.
+  review_url: 'https://search.google.com/local/writereview?placeid=ChIJx0RUawAFWBQRWG-g5UMiSTI',
 };

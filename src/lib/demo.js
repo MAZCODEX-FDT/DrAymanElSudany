@@ -172,7 +172,7 @@ function seed() {
       map_url: CLINIC.map_url,
       hours_ar: 'السبت إلى الخميس، 5 مساءً إلى 10 مساءً',
       hours_en: 'Saturday to Thursday, 5 PM to 10 PM',
-      review_url: '',
+      review_url: CLINIC.review_url,
       // Social links stay empty in the demo; only filled ones show on the site.
       google_reviews: 4,
       google_reviews_goal: 35,

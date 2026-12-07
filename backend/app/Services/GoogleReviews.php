@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Log;
 
 /**
  * Google rating and recent 4-5 star reviews from the clinic's Google Business profile (Places API, New).
- * Needs GOOGLE_PLACES_KEY in .env and the Place ID in dashboard Settings. Refreshed once a week (or from the
+ * Needs GOOGLE_PLACES_KEY in .env; the Place ID comes from dashboard Settings, else config('clinic.google_place_id'). Refreshed once a week (or from the
  * dashboard button); the last good answer is kept in the settings table so a Google outage never empties the block.
  */
 class GoogleReviews
@@ -16,7 +16,7 @@ class GoogleReviews
     public function get(bool $force = false): array
     {
         $key = (string) config('clinic.google_places_key');
-        $place = trim(Settings::get('google_place_id'));
+        $place = trim(Settings::get('google_place_id')) ?: (string) config('clinic.google_place_id');
         $cache = json_decode(Settings::get('google_cache'), true);
         $maxAge = (int) config('clinic.google_refresh_days', 7) * 86400;
         $fresh = is_array($cache) && ($cache['place'] ?? '') === $place && (time() - (int) ($cache['at'] ?? 0)) < $maxAge;
