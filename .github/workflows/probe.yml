@@ -1,0 +1,21 @@
+name: Probe Bluehost firewall
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          U=https://draymanel-sudany.com
+          CH='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+          t() { printf '%-28s ' "$1"; shift; curl -s -o /tmp/o -w '%{http_code}\n' "$@"; }
+          t "GET / default" $U/
+          t "GET robots default" $U/robots.txt
+          t "GET robots chrome" -A "$CH" $U/robots.txt
+          t "GET unpack chrome" -A "$CH" $U/deploy-unpack.php
+          t "POST unpack default" -X POST $U/deploy-unpack.php
+          t "POST unpack chrome" -A "$CH" -X POST $U/deploy-unpack.php
+          t "POST chrome+hdrs" -A "$CH" -H 'Accept: text/html,application/json' -H 'Accept-Language: en-US,en;q=0.9' --data 'run=1' $U/deploy-unpack.php
+          t "POST chrome+hdrs+code" -A "$CH" -H 'Accept: text/html,application/json' -H 'Accept-Language: en-US,en;q=0.9' -H 'X-Deploy-Code: abc' --data 'run=1' $U/deploy-unpack.php
+          t "POST custom UA+code" -A 'Mozilla/5.0 (X11; Linux x86_64) DrAymanDeploy/1.0' -H 'X-Deploy-Code: abc' --data 'run=1' $U/deploy-unpack.php
+          t "POST setup chrome" -A "$CH" --data 'run=1' $U/deploy/finish
+          curl -s https://api.ipify.org; echo
