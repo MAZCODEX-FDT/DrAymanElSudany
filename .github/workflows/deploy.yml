@@ -33,6 +33,8 @@ jobs:
       FTP_SERVER: ${{ vars.FTP_SERVER || 'sh00464.bluehost.com' }}
       FTP_USERNAME: ${{ vars.FTP_USERNAME || 'deploy@draymanel-sudany.com' }}
       HAS_FTP: ${{ secrets.FTP_PASSWORD != '' }}
+      # Bluehost's ModSecurity answers 406 to curl's default user agent and to empty POSTs.
+      UA: 'Mozilla/5.0 (X11; Linux x86_64) DrAymanDeploy/1.0'
     steps:
       - name: Skip until the FTP secrets are set
         if: env.HAS_FTP != 'true'
@@ -97,7 +99,7 @@ jobs:
           printf '%s' "$code" > /tmp/unpack.code
           ftp -T /tmp/unpack.code "ftp://$FTP_SERVER/deploy-unpack.code"
           rm -f /tmp/unpack.code
-          http=$(curl -s -o /tmp/unpack.json -w '%{http_code}' --max-time 600 -X POST -H "X-Deploy-Code: $code" "$SITE_URL/deploy-unpack.php" || true)
+          http=$(curl -s -o /tmp/unpack.json -w '%{http_code}' --max-time 600 -A "$UA" -H 'Accept: application/json' -H "X-Deploy-Code: $code" --data 'run=1' "$SITE_URL/deploy-unpack.php" || true)
           cat /tmp/unpack.json || true; echo
           [ "$http" = "200" ] || { echo "::error::deploy-unpack.php returned $http"; exit 1; }
 
@@ -114,7 +116,7 @@ jobs:
           curl -sS --ssl-reqd --ftp-create-dirs -T /tmp/deploy.pending \
             --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/drayman-app/storage/app/deploy.pending"
           rm -f /tmp/deploy.pending
-          http=$(curl -s -o /tmp/finish.json -w '%{http_code}' -X POST -H "X-Deploy-Code: $code" "$SITE_URL/deploy/finish" || true)
+          http=$(curl -s -o /tmp/finish.json -w '%{http_code}' -A "$UA" -H 'Accept: application/json' -H "X-Deploy-Code: $code" --data 'run=1' "$SITE_URL/deploy/finish" || true)
           cat /tmp/finish.json || true; echo
           if [ "$http" = "500" ] && ! grep -q '"ok"' /tmp/finish.json; then echo "::warning::/deploy/finish returned 500. Has the server .env got the database password yet?"; exit 0; fi
           [ "$http" = "200" ] || { echo "::error::/deploy/finish returned $http"; exit 1; }
