@@ -9,9 +9,9 @@ Everything here needs the Bluehost account login. Nothing in it needs code chang
 
 | Step | Where | Done when |
 | --- | --- | --- |
-| Domain `DrAymanElsudany.com` bought or confirmed, and pointed at the hosting | Bluehost → Domains | `https://DrAymanElsudany.com` shows the Bluehost placeholder page |
+| Domain `draymanel-sudany.com` bought or confirmed, and pointed at the hosting | Bluehost → Domains | `https://draymanel-sudany.com` shows the Bluehost placeholder page |
 | PHP 8.3 or newer for the domain | cPanel → MultiPHP Manager | `php -v` (SSH) or the manager shows 8.3+ |
-| Email `info@DrAymanElsudany.com` created | Bluehost → Email | test mail sent and received |
+| Email `info@draymanel-sudany.com` created | Bluehost → Email | test mail sent and received |
 | MySQL database + user with all privileges | cPanel → MySQL Databases | names written in the team password manager, not in chat |
 | Approved address, phone, WhatsApp number and hours | from the clinic | same text as the Google Business profile |
 
@@ -27,9 +27,9 @@ points at the hosting. It can take a few hours after the DNS change.
 
 1. Bluehost → Websites → *Manage* on the site → **Security** → check that the free SSL shows **Active**.
    (On plans that still show plain cPanel: cPanel → **SSL/TLS Status** → *Run AutoSSL*.)
-2. Open `http://DrAymanElsudany.com`: it must jump to `https://`. `public_html/.htaccess` from the build already forces HTTPS,
+2. Open `http://draymanel-sudany.com`: it must jump to `https://`. `public_html/.htaccess` from the build already forces HTTPS,
    so if it does not, the certificate is not active yet.
-3. Set `APP_URL=https://DrAymanElsudany.com` in `drayman-app/.env` and keep `SESSION_SECURE_COOKIE=true`.
+3. Set `APP_URL=https://draymanel-sudany.com` in `drayman-app/.env` and keep `SESSION_SECURE_COOKIE=true`.
 
 ## 4. Weekly backup
 
@@ -72,7 +72,7 @@ Bluehost's own backups are not guaranteed on every plan, so keep our own copy.
 - [ ] WhatsApp and call buttons open the right number.
 - [ ] Tested on 3 phones: one iPhone (Safari), one Android (Chrome), one older/small Android.
 - [ ] Page speed: PageSpeed Insights, mobile score noted in the monthly report.
-- [ ] Google Search Console verified and `https://DrAymanElsudany.com/sitemap.xml` submitted (README step 7).
+- [ ] Google Search Console verified and `https://draymanel-sudany.com/sitemap.xml` submitted (README step 7).
 - [ ] Meta Pixel ID and GA4 ID in dashboard Settings; a test booking shows as `Lead` in Meta Events Manager (README step 9).
 - [ ] Doctor's written approval of the site (plan task MG2) saved in the client folder.
 

@@ -59,10 +59,10 @@ Every link we post or pay for carries UTM tags, so the dashboard and GA4 can tel
 Examples:
 
 ```
-https://draymanelsudany.com/?utm_source=instagram&utm_medium=bio&utm_campaign=always-on_profile
-https://draymanelsudany.com/procedures/acute-stroke?utm_source=facebook&utm_medium=organic-social&utm_campaign=2026-12_awareness_stroke-signs&utm_content=reel-01
-https://draymanelsudany.com/book?utm_source=facebook&utm_medium=paid-social&utm_campaign=2027-01_leads_brain-cath&utm_content=video-02-a&utm_term=families-45plus
-https://draymanelsudany.com/for-doctors?utm_source=qr&utm_medium=print&utm_campaign=always-on_referral-card
+https://draymanel-sudany.com/?utm_source=instagram&utm_medium=bio&utm_campaign=always-on_profile
+https://draymanel-sudany.com/procedures/acute-stroke?utm_source=facebook&utm_medium=organic-social&utm_campaign=2026-12_awareness_stroke-signs&utm_content=reel-01
+https://draymanel-sudany.com/book?utm_source=facebook&utm_medium=paid-social&utm_campaign=2027-01_leads_brain-cath&utm_content=video-02-a&utm_term=families-45plus
+https://draymanel-sudany.com/for-doctors?utm_source=qr&utm_medium=print&utm_campaign=always-on_referral-card
 ```
 
 ### Ready-made links
@@ -80,7 +80,7 @@ https://draymanelsudany.com/for-doctors?utm_source=qr&utm_medium=print&utm_campa
 | QR on referral cards for doctors | `/for-doctors?utm_source=qr&utm_medium=print&utm_campaign=always-on_referral-card` |
 | QR on waiting-room posters and roll-up | `/?utm_source=qr&utm_medium=print&utm_campaign=always-on_clinic-poster` |
 
-Prefix each with the site address (`https://draymanelsudany.com`) once the domain is live.
+Prefix each with the site address (`https://draymanel-sudany.com`) once the domain is live.
 
 ### Meta ads URL parameters
 
