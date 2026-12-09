@@ -30,7 +30,22 @@ export function Milestone() {
               // Built-in cut-out on a Pulse Orange disc; the head rises above the circle.
               <div className="relative aspect-[4/5] w-full">
                 <div className="absolute inset-x-0 bottom-0 aspect-square rounded-full bg-amber" />
-                <img src={imgSrc('images/dr-ayman-side.webp')} alt={t('brand.fullName')} width="726" height="1140" loading="lazy" className="absolute inset-x-0 bottom-0 mx-auto h-full w-auto max-w-none" />
+                {/* Clipped to the disc below its centre line, so the photo's bottom crop follows the circle; the head rises above it. */}
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    WebkitMaskImage: 'radial-gradient(50% 40% at 50% 60%, #000 99.5%, transparent 100%), linear-gradient(#000, #000)',
+                    maskImage: 'radial-gradient(50% 40% at 50% 60%, #000 99.5%, transparent 100%), linear-gradient(#000, #000)',
+                    WebkitMaskSize: '100% 100%, 100% 60%',
+                    maskSize: '100% 100%, 100% 60%',
+                    WebkitMaskPosition: 'center, top',
+                    maskPosition: 'center, top',
+                    WebkitMaskRepeat: 'no-repeat',
+                    maskRepeat: 'no-repeat',
+                  }}
+                >
+                  <img src={imgSrc('images/dr-ayman-milestone.webp')} alt={t('brand.fullName')} width="760" height="1225" loading="lazy" className="absolute inset-x-0 bottom-0 mx-auto h-full w-auto max-w-none" />
+                </div>
               </div>
             )}
             <div className="absolute -bottom-5 start-1/2 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-full bg-white px-5 py-3 text-deep shadow-xl rtl:translate-x-1/2">
