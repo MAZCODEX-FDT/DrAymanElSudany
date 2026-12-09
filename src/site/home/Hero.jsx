@@ -16,7 +16,7 @@ import { WhatsAppIcon } from '@/site/WhatsAppFab';
 import Magnet from '@/components/reactbits/Magnet';
 
 const DEFAULT_PHOTO = 'images/dr-ayman-hero.webp';
-const DEFAULT_PHOTO_SM = 'images/dr-ayman-hero-480.webp';
+const DEFAULT_PHOTO_SM = 'images/dr-ayman-hero-620.webp';
 
 export function Hero() {
   const { t, L, to, lang, dir } = useLang();
@@ -101,14 +101,14 @@ export function Hero() {
         ) : (
           // Built-in cut-out: stands on the bottom edge of the banner, in front of a flat Pulse Orange disc
           // (the navy scrubs would disappear against Neuro Blue without it).
-          <div className="relative order-first mx-auto w-full max-w-[260px] self-end sm:max-w-[380px] lg:order-none lg:col-span-5 lg:max-w-[470px]">
+          <div className="relative order-first mx-auto w-full max-w-[310px] self-end sm:max-w-[450px] lg:order-none lg:col-span-5 lg:-me-[6%] lg:w-[112%] lg:max-w-[600px]">
             <div aria-hidden="true" className="h-disc absolute inset-x-0 top-[6%] mx-auto aspect-square w-[92%] rounded-full bg-amber" />
             <img
               src={imgSrc(DEFAULT_PHOTO)}
-              srcSet={`${imgSrc(DEFAULT_PHOTO_SM)} 480w, ${imgSrc(DEFAULT_PHOTO)} 822w`}
-              sizes="(min-width: 1024px) 470px, (min-width: 640px) 400px, 340px"
-              width="822"
-              height="1121"
+              srcSet={`${imgSrc(DEFAULT_PHOTO_SM)} 620w, ${imgSrc(DEFAULT_PHOTO)} 1240w`}
+              sizes="(min-width: 1024px) 620px, (min-width: 640px) 450px, 310px"
+              width="1240"
+              height="1691"
               fetchPriority="high"
               alt={t('brand.fullName')}
               className="h-photo relative block h-auto w-full"
@@ -134,7 +134,7 @@ function HeroChips({ cutout = false, className = '' }) {
   const { t, lang } = useLang();
   return (
     <>
-      <div className={`h-chip absolute ${cutout ? 'top-[30%] -end-6' : 'top-6 -end-4'} ${className} rounded-2xl bg-white px-5 py-4 text-ink`}>
+      <div className={`h-chip absolute ${cutout ? 'top-[30%] end-0' : 'top-6 -end-4'} ${className} rounded-2xl bg-white px-5 py-4 text-ink`}>
         <div className="flex items-center gap-1 text-amber">
           {[0, 1, 2, 3, 4].map((i) => (
             <Star key={i} size={14} fill="currentColor" className={i === 4 ? 'opacity-40' : ''} />
