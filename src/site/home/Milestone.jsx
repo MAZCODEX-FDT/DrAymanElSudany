@@ -30,7 +30,7 @@ export function Milestone() {
               // Built-in cut-out on a Pulse Orange disc; the head rises above the circle.
               <div className="relative aspect-[4/5] w-full">
                 <div className="absolute inset-x-0 bottom-0 aspect-square rounded-full bg-amber" />
-                <img src={imgSrc('images/dr-ayman-side.webp')} alt={t('brand.fullName')} width="726" height="1140" loading="lazy" className="absolute inset-x-0 bottom-0 mx-auto h-full w-auto max-w-none" />
+                <img src={imgSrc('images/dr-ayman-milestone.webp')} alt={t('brand.fullName')} width="760" height="1225" loading="lazy" className="absolute inset-x-0 bottom-0 mx-auto h-full w-auto max-w-none" />
               </div>
             )}
             <div className="absolute -bottom-5 start-1/2 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-full bg-white px-5 py-3 text-deep shadow-xl rtl:translate-x-1/2">
