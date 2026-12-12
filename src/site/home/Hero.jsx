@@ -35,7 +35,7 @@ export function Hero() {
         .from('.h-word', { yPercent: 110, opacity: 0, duration: 1.2, stagger: 0.06 }, '-=0.6')
         .from('.h-sub', { y: 24, opacity: 0, duration: 1 }, '-=0.8')
         .fromTo('.h-cta > *', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.1, clearProps: 'transform,opacity' }, '-=0.7')
-        .from('.h-emblem .emblem-contour', { scale: 0.6, opacity: 0, transformOrigin: '500px 494px', duration: 1.6, stagger: -0.18, ease: 'expo.out' }, 0.1)
+        .from('.h-emblem .emblem-contour', { scale: 0.6, opacity: 0, transformOrigin: '764px 810px', duration: 1.6, stagger: -0.18, ease: 'expo.out' }, 0.1)
         .from('.h-photo', { y: 60, opacity: 0, duration: 1.4 }, 0.3)
         .from('.h-disc', { scale: 0.7, opacity: 0, duration: 1.4 }, 0.2)
         .from('.h-chip', { y: 24, opacity: 0, duration: 0.9, stagger: 0.15 }, '-=0.6');
