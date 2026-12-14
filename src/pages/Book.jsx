@@ -154,7 +154,7 @@ export default function Book() {
               </div>
             ))}
             {s.cath_phone && (
-              <a href={`tel:${s.cath_phone.replace(/\s/g, '')}`} onClick={() => track('call')} className="flex gap-4 rounded-[2rem] bg-amber p-8 text-deep-900">
+              <a href={`tel:${s.cath_phone.replace(/\s/g, '')}`} onClick={() => track('call')} className="flex gap-4 rounded-[2rem] bg-amber p-8 text-white">
                 <Phone className="shrink-0" />
                 <span>
                   <span className="block font-medium">{t('contact.cathHint')}</span>

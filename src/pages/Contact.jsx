@@ -19,7 +19,7 @@ export default function Contact() {
   const cards = [
     { key: 'whatsapp', icon: <WhatsAppIcon size={24} />, label: t('contact.whatsapp'), hint: t('contact.whatsappHint'), value: s.whatsapp || t('contact.openChat'), href: whatsappHref(s, lang), ext: !!s.whatsapp, onClick: () => track('whatsapp'), tone: 'bg-[#178245] text-white' },
     s.phone && { key: 'call', icon: <Phone size={22} />, label: t('contact.call'), hint: t('contact.callHint'), value: s.phone, href: `tel:${s.phone.replace(/\s/g, '')}`, onClick: () => track('call'), tone: 'bg-deep text-linen' },
-    s.cath_phone && { key: 'cath', icon: <Phone size={22} />, label: t('contact.cath'), hint: t('contact.cathHint'), value: s.cath_phone, href: `tel:${s.cath_phone.replace(/\s/g, '')}`, onClick: () => track('call'), tone: 'bg-amber text-deep-900' },
+    s.cath_phone && { key: 'cath', icon: <Phone size={22} />, label: t('contact.cath'), hint: t('contact.cathHint'), value: s.cath_phone, href: `tel:${s.cath_phone.replace(/\s/g, '')}`, onClick: () => track('call'), tone: 'bg-amber text-white' },
     s.website && { key: 'website', icon: <Globe size={22} />, label: t('contact.website'), hint: t('contact.websiteHint'), value: site, href: s.website, ext: true, tone: 'bg-calm text-linen' },
   ].filter(Boolean);
   const socials = filledSocials(s);
@@ -58,7 +58,7 @@ export default function Contact() {
               <p className="font-display text-2xl">{t('contact.social')}</p>
               <div className="flex flex-wrap gap-3">
                 {socials.map((k) => (
-                  <a key={k} href={s[k]} target="_blank" rel="noopener" aria-label={SOCIAL_NAMES[k]} className="inline-flex h-12 items-center gap-2.5 rounded-full border border-white/15 px-5 text-sm transition-colors hover:border-amber hover:bg-amber hover:text-deep-900">
+                  <a key={k} href={s[k]} target="_blank" rel="noopener" aria-label={SOCIAL_NAMES[k]} className="inline-flex h-12 items-center gap-2.5 rounded-full border border-white/15 px-5 text-sm transition-colors hover:border-amber hover:bg-amber hover:text-white">
                     <SocialIcon name={k} size={18} /> {SOCIAL_NAMES[k]}
                   </a>
                 ))}

@@ -526,7 +526,7 @@ export default function Website() {
       <div className="scroll-thin -mx-1 overflow-x-auto px-1 pb-1">
         <Segment value={tab} onChange={choose} options={Object.keys(tabs).map((k) => [k, tabs[k].title])} />
       </div>
-      {api.isDemo() && <p className="rounded-2xl bg-amber/10 px-4 py-3 text-sm text-[#8a5a1e]">{d('w_demoNote')}</p>}
+      {api.isDemo() && <p className="rounded-2xl bg-amber/10 px-4 py-3 text-sm text-[#9a0f1a]">{d('w_demoNote')}</p>}
       <Collection
         key={tab}
         {...cfg}

@@ -10,13 +10,13 @@
   --color-calm: #2e7bef;        /* Signal Blue: secondary, links, highlights */
   --color-linen: #ececec;       /* Cloud: main light background */
   --color-mist: #dce5fa;        /* Mist: cool panels */
-  --color-sand: #fce3d6;        /* Peach: warm panels */
+  --color-sand: #f4dcdd;        /* Blush: warm panels */
   --color-slate: #5b6275;       /* Slate: captions */
   --color-ink: #121521;         /* Ink: body text */
-  --color-amber: #f26a2e;       /* Pulse Orange: the accent and CTAs */
-  --color-amber-soft: #ffa27a;  /* orange for small text on Neuro Blue */
+  --color-amber: #b3121f;       /* Pulse Red (from the doctor's card): the accent and CTAs */
+  --color-amber-soft: #ff9aa2;  /* light red for text on Neuro Blue (5.7:1) */
   --color-calm-ink: #1a56c4;    /* Signal Blue darkened for small text on light (AA 5.6:1 on Cloud) */
-  --color-amber-ink: #c2491a;   /* Pulse Orange darkened for small text on white (AA) */
+  --color-amber-ink: #b3121f;   /* Pulse Red for small text on white (6.9:1) */
 
   --font-display-ar: "Cairo", system-ui, sans-serif;
   --font-body-ar: "Tajawal", system-ui, sans-serif;

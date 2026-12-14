@@ -5,8 +5,8 @@ import { cn } from '@/lib/cn';
 // shadcn / 21st.dev style button with a sliding sheen on hover.
 const variants = {
   primary: 'bg-deep text-white hover:bg-deep-700',
-  // Navy text on Pulse Orange: 5:1 contrast (white on this orange is only 3:1).
-  amber: 'bg-amber text-deep-950 hover:bg-[#ff8a55]',
+  // White text on Pulse Red: 6.9:1 contrast.
+  amber: 'bg-amber text-white hover:bg-[#9a0f1a]',
   light: 'bg-white text-deep hover:bg-mist',
   outline: 'border border-deep/20 text-deep hover:border-deep/50 hover:bg-deep/5',
   ghostDark: 'border border-white/15 text-linen hover:border-white/35 hover:bg-white/5',

@@ -27,7 +27,7 @@ THEMES.deep = {
   surface: '#2238A8',
   border: 'rgba(255, 255, 255, 0.08)',
   shadow: 'none',
-  light: '#FFA27A',
+  light: '#FF9AA2',
   fill: 0,
   edge: 0
 };

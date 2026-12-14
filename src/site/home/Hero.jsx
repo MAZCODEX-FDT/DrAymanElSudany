@@ -73,7 +73,7 @@ export function Hero() {
             <span className="block">{lineA.split(' ').map((w, i) => word(w, i, ''))}</span>
             {lineB && <span className="block">{lineB.split(' ').map((w, i) => word(w, i, 'text-mist'))}</span>}
           </h1>
-          {/* The doctor's titles, as in the v4 logo (last one, the Ain Shams title, in Pulse Orange). */}
+          {/* The doctor's titles, as in the v4 logo (last one, the Ain Shams title, in Pulse Red). */}
           <ul className="h-sub mt-7 max-w-xl space-y-1.5 text-[15px] leading-relaxed text-white/80 sm:text-lg">
             {doctorTitles.map((ti, i) => (
               <li key={ti.ar} className={i === doctorTitles.length - 1 ? 'font-medium text-amber-soft' : ''}>
@@ -99,7 +99,7 @@ export function Hero() {
             <HeroChips className="-end-4 hidden sm:block" />
           </div>
         ) : (
-          // Built-in cut-out: stands on the bottom edge of the banner, in front of a flat Pulse Orange disc
+          // Built-in cut-out: stands on the bottom edge of the banner, in front of a flat Pulse Red disc
           // (the navy scrubs would disappear against Neuro Blue without it).
           <div className="relative order-first mx-auto w-full max-w-[310px] self-end sm:max-w-[450px] lg:order-none lg:col-span-5 lg:-me-[6%] lg:w-[112%] lg:max-w-[600px]">
             <div aria-hidden="true" className="h-disc absolute inset-x-0 top-[6%] mx-auto aspect-square w-[92%] rounded-full bg-amber" />

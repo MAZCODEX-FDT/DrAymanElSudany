@@ -8,7 +8,7 @@ import { useProcedures } from '../useResource';
 import { useResource } from '../useResource';
 import { useD, Card, Kpi, Pill, fmtDate, todayIso } from '../ui';
 
-export const CHART = ['#1B2D8F', '#2E7BEF', '#F26A2E', '#9DBBF7', '#F7B596', '#5B6275'];
+export const CHART = ['#1B2D8F', '#2E7BEF', '#B3121F', '#9DBBF7', '#E3A7AC', '#5B6275'];
 
 function dayKey(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -91,7 +91,7 @@ export default function Overview() {
                 <XAxis dataKey="day" tick={{ fontSize: 11, fill: '#5B6275' }} tickLine={false} axisLine={false} interval={4} />
                 <YAxis tick={{ fontSize: 11, fill: '#5B6275' }} tickLine={false} axisLine={false} allowDecimals={false} />
                 <Tooltip contentStyle={{ borderRadius: 14, border: '1px solid rgba(15,59,87,.1)', fontSize: 13 }} />
-                <Area type="monotone" dataKey="clicks" name={d('analytics')} stroke="#F26A2E" strokeWidth={2} fill="#F26A2E" fillOpacity={0.08} />
+                <Area type="monotone" dataKey="clicks" name={d('analytics')} stroke="#B3121F" strokeWidth={2} fill="#B3121F" fillOpacity={0.08} />
                 <Area type="monotone" dataKey="visits" name={d('st_completed')} stroke="#1B2D8F" strokeWidth={2.2} fill="#1B2D8F" fillOpacity={0.08} />
               </AreaChart>
             </ResponsiveContainer>
@@ -142,7 +142,7 @@ export default function Overview() {
               <li key={c.id} className="rounded-2xl border border-amber/30 bg-amber/5 px-4 py-3">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-medium text-deep">{c.patient_name}</span>
-                  <span className="text-xs text-[#B8461A]">{fmtDate(c.next_follow_up, lang)}</span>
+                  <span className="text-xs text-[#9a0f1a]">{fmtDate(c.next_follow_up, lang)}</span>
                 </div>
                 <p className="mt-1 text-xs text-slate">
                   {L(getProcedure(c.procedure)?.title) || c.procedure} · {d(`sg_${c.stage}`)}
