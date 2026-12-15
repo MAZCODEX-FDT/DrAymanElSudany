@@ -16,14 +16,19 @@ if (PHP_SAPI !== 'cli') {
 
 $home = __DIR__;
 $zipFile = $home.'/drayman-app.zip';
+// Heartbeat: proves the cron job really fires. The workflow prints it when it has to wait.
+$beat = fn (string $state) => @file_put_contents($home.'/deploy-cron.heartbeat', date('c').' '.$state."\n");
 if (! is_file($zipFile)) {
+    $beat('idle');
     exit(0); // nothing to deploy
 }
 
 $lock = fopen($home.'/deploy-cron.lock', 'c');
 if (! $lock || ! flock($lock, LOCK_EX | LOCK_NB)) {
+    $beat('busy: a previous run still holds the lock');
     exit(0); // a previous run is still busy
 }
+$beat('installing');
 
 $release = is_file($home.'/drayman-app.release') ? trim((string) file_get_contents($home.'/drayman-app.release')) : '';
 
