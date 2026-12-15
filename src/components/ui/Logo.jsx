@@ -82,7 +82,7 @@ export function LogoFull({ light, tight, className }) {
   const [w, h] = tight ? [1209, 361] : [1265, 488];
   return (
     <img
-      src={`${import.meta.env.BASE_URL}brand/${tight ? 'logo-name' : 'logo-horizontal'}-${light ? 'reverse' : 'color'}.svg`}
+      src={`${import.meta.env.BASE_URL}brand/${tight ? 'logo-name' : 'logo-horizontal'}-${light ? 'reverse' : 'color'}.svg?v=8`}
       alt="د. أيمن السودانى"
       width={w}
       height={h}
