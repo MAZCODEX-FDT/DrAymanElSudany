@@ -28,6 +28,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     env:
       SITE_URL: ${{ vars.SITE_URL || 'https://draymanel-sudany.com' }}
       FTP_SERVER: ${{ vars.FTP_SERVER || 'sh00464.bluehost.com' }}
@@ -99,9 +100,12 @@ jobs:
           # Upload under a temporary name, then rename, so the cron job never opens a half-uploaded zip.
           ftp -T build/bluehost/drayman-app.zip "ftp://$FTP_SERVER/drayman-app.zip.part"
           ftp -Q "-RNFR drayman-app.zip.part" -Q "-RNTO drayman-app.zip" "ftp://$FTP_SERVER/" -o /dev/null
-          echo "Uploaded release $RELEASE. Waiting for the server's cron job (runs every minute)..."
-          for i in $(seq 1 30); do
+          echo "Uploaded release $RELEASE. Waiting for the server's cron job (set to every minute, but Bluehost can delay it)..."
+          beat() { ftp "ftp://$FTP_SERVER/deploy-cron.heartbeat" 2>/dev/null || echo "no heartbeat file yet"; }
+          # Bluehost has left gaps of 8 to 18+ minutes between cron runs, so wait up to 25 minutes.
+          for i in $(seq 1 100); do
             sleep 15
+            if (( i % 8 == 0 )); then echo "Still waiting ($((i / 4)) min). Cron last ran: $(beat)"; fi
             ftp "ftp://$FTP_SERVER/deploy-status.json" -o /tmp/status.json 2>/dev/null || continue
             if grep -q "\"$RELEASE\"" /tmp/status.json; then
               cat /tmp/status.json
@@ -109,5 +113,5 @@ jobs:
               echo "::error::The server could not install this release (see the status above)."; exit 1
             fi
           done
-          echo "::error::The server did not pick up the upload within 7 minutes. Is the cPanel cron job for deploy-cron.php set up?"
+          echo "::error::The server did not pick up the upload within 25 minutes. Cron last ran: $(beat). Check cPanel → Cron Jobs for deploy-cron.php."
           exit 1
