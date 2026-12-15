@@ -19,7 +19,7 @@ function Item({ q, a, open, onToggle, dark }) {
         <span
           className={cn(
             'grid h-10 w-10 shrink-0 place-items-center rounded-full border transition-all duration-500',
-            open ? 'rotate-45 border-amber bg-amber text-deep-900' : dark ? 'border-white/15 text-linen' : 'border-deep/15 text-deep'
+            open ? 'rotate-45 border-amber bg-amber text-white' : dark ? 'border-white/15 text-linen' : 'border-deep/15 text-deep'
           )}
         >
           <Plus size={18} />

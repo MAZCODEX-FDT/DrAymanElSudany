@@ -91,7 +91,7 @@ export function ContactDock() {
       {/* desktop */}
       <div className="fixed bottom-8 end-8 z-40 hidden flex-col items-end gap-3 sm:flex print:hidden">
         {(
-          <a href={callHref} onClick={onTap('call')} aria-label={t('cta.call')} className="group flex min-h-14 items-center gap-3 rounded-full bg-amber p-4 text-deep shadow-lg transition-all hover:pe-6">
+          <a href={callHref} onClick={onTap('call')} aria-label={t('cta.call')} className="group flex min-h-14 items-center gap-3 rounded-full bg-amber p-4 text-white shadow-lg transition-all hover:pe-6">
             <Phone size={22} />
             <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-medium transition-all duration-500 group-hover:max-w-40">{t('cta.call')}</span>
           </a>

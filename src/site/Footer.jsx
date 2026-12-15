@@ -21,7 +21,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-6 pb-10 pt-20">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
-            <LogoFull light tight className="h-12 w-auto" />
+            <LogoFull light tight className="h-16 w-auto" />
             <ul className="mt-6 max-w-sm space-y-1.5 text-sm leading-relaxed text-linen/70">
               {doctorTitles.map((ti) => (
                 <li key={ti.ar}>{L(ti)}</li>
@@ -65,23 +65,23 @@ export function Footer() {
               <div key={b.id} className="space-y-2">
                 {L(b.name) && <p className="font-medium text-linen">{L(b.name)}</p>}
                 <a href={b.map_url || '#'} onClick={() => track('map')} target="_blank" rel="noopener" className="flex min-h-11 gap-3 py-2 text-linen/75 hover:text-linen">
-                  <MapPin size={18} className="mt-1 shrink-0 text-amber" /> {L(b.address)}
+                  <MapPin size={18} className="mt-1 shrink-0 text-amber-soft" /> {L(b.address)}
                 </a>
                 {L(b.hours) && (
                   <p className="flex gap-3 text-linen/70">
-                    <Clock size={18} className="mt-1 shrink-0 text-amber" /> {L(b.hours)}
+                    <Clock size={18} className="mt-1 shrink-0 text-amber-soft" /> {L(b.hours)}
                   </p>
                 )}
               </div>
             ))}
             {telHref(s) && (
               <a href={telHref(s)} onClick={() => track('call')} className="flex gap-3 text-linen/70 hover:text-linen" dir="ltr">
-                <Phone size={18} className="mt-1 shrink-0 text-amber" /> {s.phone}
+                <Phone size={18} className="mt-1 shrink-0 text-amber-soft" /> {s.phone}
               </a>
             )}
             {s.cath_phone && (
               <a href={`tel:${s.cath_phone.replace(/\s/g, '')}`} onClick={() => track('call')} className="flex gap-3 text-linen/70 hover:text-linen">
-                <Phone size={18} className="mt-1 shrink-0 text-amber" />
+                <Phone size={18} className="mt-1 shrink-0 text-amber-soft" />
                 <span>
                   <span className="block text-sm text-linen/55">{t('contact.cathHint')}</span>
                   <span dir="ltr">{s.cath_phone}</span>
@@ -94,7 +94,7 @@ export function Footer() {
             {filledSocials(s).length > 0 && (
               <div className="flex flex-wrap gap-2 pt-2">
                 {filledSocials(s).map((k) => (
-                  <a key={k} href={s[k]} target="_blank" rel="noopener" aria-label={SOCIAL_NAMES[k]} className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-linen/80 transition-colors hover:border-amber hover:bg-amber hover:text-deep-900">
+                  <a key={k} href={s[k]} target="_blank" rel="noopener" aria-label={SOCIAL_NAMES[k]} className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-linen/80 transition-colors hover:border-amber hover:bg-amber hover:text-white">
                     <SocialIcon name={k} size={17} />
                   </a>
                 ))}

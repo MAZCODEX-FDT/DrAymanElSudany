@@ -25,7 +25,7 @@ export function Card({ title, action, children, className }) {
 }
 
 export function Kpi({ icon: Icon, label, value, hint, tone = 'deep' }) {
-  const tones = { deep: 'bg-deep text-linen', amber: 'bg-amber/15 text-[#B8461A]', calm: 'bg-mist text-deep', sand: 'bg-sand text-deep' };
+  const tones = { deep: 'bg-deep text-linen', amber: 'bg-amber/15 text-[#9a0f1a]', calm: 'bg-mist text-deep', sand: 'bg-sand text-deep' };
   return (
     <div className="group relative overflow-hidden rounded-3xl border border-deep/[.07] bg-white p-5 transition-all duration-500 hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-30px_rgba(15,59,87,.45)]">
       <div className="flex items-start justify-between">
@@ -43,13 +43,13 @@ export function Kpi({ icon: Icon, label, value, hint, tone = 'deep' }) {
 }
 
 export const pillTones = {
-  requested: 'bg-amber/15 text-[#B8461A]',
+  requested: 'bg-amber/15 text-[#9a0f1a]',
   confirmed: 'bg-mist text-deep',
   arrived: 'bg-calm/15 text-calm',
   completed: 'bg-[#e3efe7] text-[#2f6b49]',
   no_show: 'bg-sand text-[#5B6275]',
   cancelled: 'bg-slate/10 text-slate',
-  open: 'bg-amber/15 text-[#B8461A]',
+  open: 'bg-amber/15 text-[#9a0f1a]',
   handled: 'bg-[#e3efe7] text-[#2f6b49]',
 };
 export function Pill({ tone, children, className }) {
@@ -121,7 +121,7 @@ export function DToggle({ checked, onChange, label }) {
 export function Btn({ variant = 'primary', className, children, ...p }) {
   const v = {
     primary: 'bg-deep text-linen hover:bg-deep-700',
-    amber: 'bg-amber text-deep-900 hover:bg-amber-soft',
+    amber: 'bg-amber text-white hover:bg-[#9a0f1a]',
     ghost: 'text-deep hover:bg-deep/5',
     outline: 'border border-deep/15 text-deep hover:bg-deep/5',
     danger: 'text-[#9a3b1e] hover:bg-[#9a3b1e]/10',

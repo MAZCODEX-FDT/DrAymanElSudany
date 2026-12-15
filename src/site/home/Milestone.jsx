@@ -27,7 +27,7 @@ export function Milestone() {
             {upload ? (
               <img src={imgSrc(upload.url)} alt={L(upload.alt) || t('brand.fullName')} loading="lazy" className="aspect-[4/5] w-full rounded-[2.5rem] object-cover object-top" />
             ) : (
-              // Built-in cut-out on a Pulse Orange disc; the head rises above the circle.
+              // Built-in cut-out on a Pulse Red disc; the head rises above the circle.
               <div className="relative aspect-[4/5] w-full">
                 <div className="absolute inset-x-0 bottom-0 aspect-square rounded-full bg-amber" />
                 {/* Clipped to the disc below its centre line, so the photo's bottom crop follows the circle; the head rises above it. */}

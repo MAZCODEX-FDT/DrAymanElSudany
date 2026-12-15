@@ -79,7 +79,7 @@ export default function Cases() {
                       <p className="mt-1 text-xs text-calm">{L(getProcedure(c.procedure)?.title) || c.procedure}</p>
                       <div className="mt-3 flex flex-wrap gap-2 text-[11px]">
                         {c.next_follow_up && (
-                          <span className={cn('inline-flex items-center gap-1 rounded-full px-2 py-0.5', due ? 'bg-amber/15 text-[#B8461A]' : 'bg-deep/5 text-slate')}>
+                          <span className={cn('inline-flex items-center gap-1 rounded-full px-2 py-0.5', due ? 'bg-amber/15 text-[#9a0f1a]' : 'bg-deep/5 text-slate')}>
                             <CalendarClock size={11} /> {fmtDate(c.next_follow_up, lang)}
                           </span>
                         )}

@@ -136,7 +136,7 @@ function Shell({ user, onLogout, lang, setLang }) {
           <p className="text-sm text-slate">{new Date().toLocaleDateString(lang === 'en' ? 'en-GB' : 'ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>
           {demo && (
             <div className="flex items-center gap-2">
-              <span title={d('demoHint')} className="inline-flex items-center gap-1.5 rounded-full bg-amber/15 px-3 py-1.5 text-xs font-medium text-[#B8461A]">
+              <span title={d('demoHint')} className="inline-flex items-center gap-1.5 rounded-full bg-amber/15 px-3 py-1.5 text-xs font-medium text-[#9a0f1a]">
                 <Database size={13} /> {d('demo')}
               </span>
               <button
