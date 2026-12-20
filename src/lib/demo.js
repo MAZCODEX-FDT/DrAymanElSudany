@@ -170,8 +170,8 @@ function seed() {
       address_ar: CLINIC.address_ar,
       address_en: CLINIC.address_en,
       map_url: CLINIC.map_url,
-      hours_ar: 'السبت إلى الخميس، 5 مساءً إلى 10 مساءً',
-      hours_en: 'Saturday to Thursday, 5 PM to 10 PM',
+      hours_ar: 'من الأحد إلى الخميس، من 7 مساءً لـ 10 مساءً',
+      hours_en: 'Sunday to Thursday, 7 PM to 10 PM',
       review_url: CLINIC.review_url,
       // Social links stay empty in the demo; only filled ones show on the site.
       google_reviews: 4,

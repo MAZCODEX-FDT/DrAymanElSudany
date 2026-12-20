@@ -31,9 +31,16 @@ function Details({ b, big }) {
         </p>
       )}
       {phone && (
-        <a href={`tel:${phone.replace(/\s/g, '')}`} onClick={() => track('call')} className="flex gap-3 text-ink/75 hover:text-deep">
-          <Phone size={big ? 22 : 18} className="mt-1 shrink-0 text-amber" /> <span dir="ltr">{phone}</span>
-        </a>
+        // The branch number, then the clinic's second number beside it (doctor's edits, Dec 2026).
+        <p className="flex flex-wrap items-center gap-x-3 text-ink/75">
+          <Phone size={big ? 22 : 18} className="shrink-0 text-amber" />
+          {[phone, s.phone2].filter((n, i, all) => n && all.indexOf(n) === i).map((n, i) => (
+            <span key={n} className="inline-flex items-center gap-3">
+              {i > 0 && <span aria-hidden="true">-</span>}
+              <a href={`tel:${n.replace(/\s/g, '')}`} onClick={() => track('call')} dir="ltr" className="hover:text-deep">{n}</a>
+            </span>
+          ))}
+        </p>
       )}
     </div>
   );

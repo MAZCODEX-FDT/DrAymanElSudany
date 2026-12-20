@@ -392,6 +392,7 @@ function useTabs() {
         { key: 'content.steps.before', label: 'f_before', type: 'area', rows: 2, bi: true },
         { key: 'content.steps.during', label: 'f_during', type: 'area', rows: 2, bi: true },
         { key: 'content.steps.after', label: 'f_after', type: 'area', rows: 2, bi: true },
+        { key: 'content.steps.extra', label: 'f_extra', type: 'area', rows: 2, bi: true },
         { key: 'content.risky', label: 'f_risky', type: 'area', rows: 3, bi: true },
         { key: 'content.costFactors', label: 'f_costFactors', type: 'lines', bi: true },
         { key: 'content.faqs', label: 'f_procFaqs', type: 'qa' },

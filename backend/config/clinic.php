@@ -5,7 +5,7 @@
 */
 
 $social = ['facebook', 'instagram', 'tiktok', 'x', 'threads', 'snapchat', 'linkedin', 'telegram', 'whatsapp_channel', 'pinterest', 'vezeeta'];
-$public = array_merge(['phone', 'whatsapp', 'website', 'address_ar', 'address_en', 'hours_ar', 'hours_en', 'map_url', 'review_url', 'cath_phone', 'directorate_url'], $social, ['ga_id', 'meta_pixel_id']);
+$public = array_merge(['phone', 'whatsapp', 'website', 'address_ar', 'address_en', 'hours_ar', 'hours_en', 'map_url', 'review_url', 'phone2', 'cath_phone', 'directorate_url'], $social, ['ga_id', 'meta_pixel_id']);
 
 return [
     'resources' => [

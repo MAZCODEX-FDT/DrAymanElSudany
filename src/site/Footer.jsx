@@ -21,7 +21,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-6 pb-10 pt-20">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
-            <LogoFull light className="h-28 w-auto" />
+            <LogoFull light className="h-32 w-auto" />
             <ul className="mt-6 max-w-sm space-y-1.5 text-sm leading-relaxed text-linen/70">
               {doctorTitles.map((ti) => (
                 <li key={ti.ar}>{L(ti)}</li>
@@ -77,6 +77,11 @@ export function Footer() {
             {telHref(s) && (
               <a href={telHref(s)} onClick={() => track('call')} className="flex gap-3 text-linen/70 hover:text-linen" dir="ltr">
                 <Phone size={18} className="mt-1 shrink-0 text-amber-soft" /> {s.phone}
+              </a>
+            )}
+            {s.phone2 && (
+              <a href={`tel:${s.phone2.replace(/\s/g, '')}`} onClick={() => track('call')} className="flex gap-3 text-linen/70 hover:text-linen" dir="ltr">
+                <Phone size={18} className="mt-1 shrink-0 text-amber-soft" /> {s.phone2}
               </a>
             )}
             {s.cath_phone && (

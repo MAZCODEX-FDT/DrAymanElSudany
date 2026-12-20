@@ -75,18 +75,16 @@ export function Logo({ light, className }) {
   );
 }
 
-/** v8 lockups (text outlined): the VINC logo with the doctor's name. */
-export function LogoFull({ light, tight, className }) {
-  // tight: the compact lockup (VINC mark + name, no titles), for the header and menu.
-  // Otherwise the full v8 lockup with the English/Arabic clinic lines and the doctor's titles (footer).
-  const [w, h] = tight ? [1209, 361] : [1265, 488];
+/** v9: the doctor's VINC logo exactly as he sent it, alone (no name or titles beside it; doctor's edits 20 Dec 2026).
+ *  White version on navy, colour version on light backgrounds. `tight` is kept for old call sites. */
+export function LogoFull({ light, tight, className }) { // eslint-disable-line no-unused-vars
   return (
     <img
-      src={`${import.meta.env.BASE_URL}brand/${tight ? 'logo-name' : 'logo-horizontal'}-${light ? 'reverse' : 'color'}.svg?v=8`}
-      alt="د. أيمن السودانى"
-      width={w}
-      height={h}
-      className={cn('h-auto w-72', className)}
+      src={`${import.meta.env.BASE_URL}brand/logo-vinc-${light ? 'white' : 'color'}.webp?v=9`}
+      alt="VINC, Dr. Ayman El-Sudany"
+      width={640}
+      height={474}
+      className={cn('h-auto w-40', className)}
     />
   );
 }

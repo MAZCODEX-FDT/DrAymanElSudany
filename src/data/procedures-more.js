@@ -28,13 +28,13 @@ export const moreProcedures = [
       'القرار هنا بيتاخد بعناية، لأن العلاج الدوائى المنتظم بيكفى ناس كتير. بنشرح لحضرتك وللأهل الفرق بين الاختيارين بصراحة قبل أى خطوة.',
       'This decision is taken carefully, because regular medical treatment is enough for many people. We explain the difference between the two options honestly to you and your family before any step.'
     ),
-    costFactors: list(['نوع الدعامة والبالونة', 'المستشفى ومدة الإقامة', 'نوع التخدير'], ['The type of stent and balloon', 'Hospital and length of stay', 'Type of anesthesia']),
+    costFactors: list(['نوع الدعامة والبالونة', 'المستشفى ومدة الإقامة', 'الفحوصات قبل الإجراء'], ['The type of stent and balloon', 'Hospital and length of stay', 'Investigations before the procedure']),
     faqs: [qa('هل كل ضيق فى شرايين المخ محتاج دعامة؟', 'Does every narrowing need a stent?', 'لأ. ناس كتير بيكفيهم العلاج الدوائى والمتابعة، والدعامة لحالات مختارة بعد تقييم.', 'No. Many people do well with medication and follow-up; a stent is for selected cases after assessment.')],
   },
   {
     slug: 'vertebral-artery-stenting',
     icon: 'vertebral',
-    title: t('دعامة الشريان الفقرى المغذى للمخ', 'Vertebral Artery Stenting for the Brain'),
+    title: t('دعامة الشريان الفقرى المغذى للمخ', 'Vertebral Artery Stenting'),
     short: t('علاج ضيق الشريان الفقرى اللى بيغذى مؤخرة المخ، عن طريق القسطرة المخية.', 'Treating narrowing of the vertebral artery, which supplies the back of the brain, by catheter.'),
     whatIs: t(
       'الشرايين الفقرية بتطلع من الرقبة وبتغذى المخيخ وجذع المخ. الضيق فيها ممكن يسبب دوخة متكررة أو عدم اتزان أو جلطات فى مؤخرة المخ. فى حالات مختارة بنوسّع الضيق ونركّب دعامة بالقسطرة المخية.',
@@ -50,13 +50,13 @@ export const moreProcedures = [
       after: t('ملاحظة يوم تقريبًا، واستمرار الأدوية، ومتابعة بالأشعة.', 'About a day of observation, continued medication and imaging follow-up.'),
     },
     risky: t('مش كل دوخة سببها الشريان. بنتأكد الأول من السبب، وبنشرح لحضرتك كل الاحتمالات قبل القرار.', 'Not every dizziness comes from the artery. We confirm the cause first and explain every possibility before a decision.'),
-    costFactors: list(['نوع الدعامة', 'المستشفى ومدة الإقامة', 'الفحوصات قبل الإجراء'], ['The type of stent', 'Hospital and length of stay', 'Tests before the procedure']),
+    costFactors: list(['نوع الدعامة', 'المستشفى ومدة الإقامة', 'الفحوصات قبل الإجراء'], ['The type of stent', 'Hospital and length of stay', 'Investigations before the procedure']),
     faqs: [qa('الدوخة عندى من الشريان؟', 'Is my dizziness from the artery?', 'ممكن، وممكن من أسباب تانية كتير. الكشف والأشعة هما اللى بيحددوا.', 'Possibly, but there are many other causes. The consultation and imaging decide.')],
   },
   {
     slug: 'dural-av-fistula',
     icon: 'fistula',
-    title: t('الناسور الشريانى الوريدى الجافى بالمخ', 'Brain Dural Arteriovenous Fistula'),
+    title: t('الناسور الشريانى الوريدى الجافى بالمخ', 'Dural Arteriovenous Fistula'),
     short: t('قفل الوصلة الغير طبيعية بين شريان ووريد فى أغشية المخ، عن طريق القسطرة المخية.', 'Closing an abnormal connection between an artery and a vein in the brain’s coverings, by catheter.'),
     whatIs: t(
       'الناسور الجافى وصلة مباشرة بين شريان ووريد فى الغشاء اللى حوالين المخ. ممكن يسبب صوت نبض فى الودن، أو صداع، أو فى حالات أقل نزيف. بالقسطرة المخية بنقفل الوصلة بمواد دقيقة من جوه الشرايين أو الأوردة.',
@@ -78,15 +78,15 @@ export const moreProcedures = [
   {
     slug: 'carotid-cavernous-fistula',
     icon: 'fistula',
-    title: t('ناسور الشريان السباتى الكهفى بالمخ', 'Brain Carotid-Cavernous Fistula'),
+    title: t('ناسور الشريان السباتى الكهفى بالمخ', 'Carotid-Cavernous Fistula'),
     short: t('علاج الوصلة بين الشريان السباتى والجيب الكهفى ورا العين، بالقسطرة المخية.', 'Treating the connection between the carotid artery and the cavernous sinus behind the eye, by catheter.'),
     whatIs: t(
-      'الناسور ده وصلة بين الشريان السباتى ومنطقة وريدية ورا العين. بيظهر غالبًا فى صورة احمرار وبروز فى العين، أو زغللة، أو صوت نبض. بالقسطرة المخية بنقفل الوصلة ونحافظ على مسار الدم الطبيعى.',
-      'This fistula is a connection between the carotid artery and a venous area behind the eye. It often shows as a red, bulging eye, blurred or double vision, or a pulsing sound. By catheter the connection is closed while preserving normal blood flow.'
+      'الناسور ده وصلة بين الشريان السباتى ومنطقة وريدية ورا العين تسمى الجيب الكهفى. بيظهر غالبًا فى صورة احمرار وبروز فى العين، أو زغللة، أو صوت نبض. بالقسطرة المخية بنقفل الوصلة ونحافظ على مسار الدم الطبيعى.',
+      'This fistula connects the carotid artery to a venous area behind the eye called the cavernous sinus. It often shows as a red, bulging eye, blurred or double vision, or a pulsing sound. By catheter the connection is closed while preserving normal blood flow.'
     ),
     whoFor: list(
-      ['احمرار وبروز فى العين مع صوت نبض', 'زغللة أو ازدواج فى الرؤية بعد إصابة أو من غير سبب واضح', 'ناسور مؤكد بالأشعة'],
-      ['A red, bulging eye with a pulsing sound', 'Blurred or double vision after an injury or without a clear cause', 'A fistula confirmed on imaging']
+      ['احمرار وبروز فى العين مع صوت نبض جوه العين بعد إصابة أو من غير سبب واضح', 'ناسور مؤكد بالأشعة'],
+      ['A red, bulging eye with a pulsing sound after an injury or without a clear cause', 'A fistula confirmed on imaging']
     ),
     steps: {
       before: t('كشف عيون وأشعة، ثم قسطرة مخية تشخيصية لتحديد نوع الناسور.', 'Eye examination and imaging, then diagnostic angiography to define the fistula type.'),
@@ -144,29 +144,31 @@ export const moreProcedures = [
   {
     slug: 'spinal-angiography',
     icon: 'spinal',
-    title: t('قسطرة المخ والنخاع الشوكى التشخيصية', 'Spinal Angiography'),
-    short: t('صورة دقيقة لشرايين النخاع الشوكى لتشخيص التشوهات والوصلات الغير طبيعية.', 'A detailed view of the spinal cord arteries to diagnose malformations and abnormal connections.'),
+    title: t('القسطرة التشخيصية والعلاجية على النخاع الشوكى', 'Spinal Angiography'),
+    short: t('صورة دقيقة لشرايين النخاع الشوكى لتشخيص وعلاج التشوهات والوصلات الغير طبيعية.', 'A detailed view of the spinal cord arteries to diagnose and treat malformations and abnormal connections.'),
     whatIs: t(
-      'زى القسطرة المخية التشخيصية، لكن لشرايين النخاع الشوكى. بتساعد فى تشخيص تشوهات الأوعية والوصلات الغير طبيعية اللى ممكن تسبب ضعف أو تنميل فى الرجلين أو مشاكل فى التحكم فى البول.',
-      'Like cerebral angiography, but for the spinal cord arteries. It helps diagnose vascular malformations and abnormal connections that can cause leg weakness, numbness or bladder problems.'
+      'زى القسطرة المخية بالظبط، ولكن لشرايين النخاع الشوكى. بتساعد فى تشخيص وعلاج تشوهات الأوعية والوصلات الغير طبيعية اللى ممكن تسبب ضعف أو تنميل فى الرجلين أو مشاكل فى التحكم فى البول.',
+      'Like cerebral angiography, but for the spinal cord arteries, it helps diagnose and treat vascular malformations and abnormal connections that can cause leg weakness, numbness or bladder problems.'
     ),
     whoFor: list(
-      ['اشتباه تشوه فى أوعية النخاع فى الرنين', 'ضعف أو تنميل متدرج فى الرجلين بدون سبب واضح', 'قبل تحديد خطة علاج لتشوه فى النخاع'],
-      ['A suspected spinal vascular malformation on MRI', 'Gradual leg weakness or numbness without a clear cause', 'Before planning treatment for a spinal malformation']
+      ['اشتباه تشوه فى أوعية النخاع الشوكى فى الرنين', 'قبل تحديد خطة علاج لتشوه فى النخاع الشوكى', 'علاج تشوه أو ناسور فى النخاع الشوكى'],
+      ['A suspected spinal vascular malformation on MRI', 'Before planning treatment for a spinal malformation', 'Treatment of spinal vascular malformations']
     ),
     steps: {
       before: t('رنين على النخاع، وتحاليل، وصيام قبل الإجراء.', 'Spinal MRI, blood tests and fasting before the procedure.'),
       during: t('دخول من شريان الفخذ وتصوير الشرايين المغذية للنخاع واحد واحد، وبياخد وقت أطول من قسطرة المخ.', 'Access via the groin and imaging of each artery supplying the spinal cord; it takes longer than brain angiography.'),
       after: t('راحة تحت الملاحظة، وشرح النتيجة وخطة العلاج لحضرتك وللأهل.', 'Rest under observation, and the results and plan explained to you and your family.'),
+      // Fourth step (doctor's edits, 20 Dec 2026).
+      extra: t('يمكن علاج التشوهات الشريانية الوريدية فى النخاع الشوكى بنفس الطريقة بعد ذلك، فى جلسة منفصلة بالتخدير الكلى.', 'You can also treat the spinal vascular malformations in a separate session after initial diagnosis, in the same way but under general anaesthesia.'),
     },
-    risky: t('إجراء تشخيصى آمن بشكل عام لما بيتعمل على إيد متخصص، وبنشرح لحضرتك كل خطوة قبلها.', 'A generally safe diagnostic procedure in specialist hands, and we explain each step beforehand.'),
-    costFactors: list(['عدد الشرايين اللى محتاجة تصوير', 'المستشفى', 'مدة الإقامة'], ['The number of arteries to image', 'The hospital', 'Length of stay']),
+    risky: t('إجراء آمن بشكل عام لما بيتعمل على إيد متخصص، وبنشرح لحضرتك كل خطوة قبلها.', 'A generally safe procedure in specialist hands, and we explain each step beforehand.'),
+    costFactors: list(['عدد الشرايين اللى محتاجة تصوير', 'المستشفى ومدة الإقامة', 'إجراء تشخيصى أم علاجى'], ['The number of arteries to image', 'The hospital and length of stay', 'Whether diagnostic or therapeutic']),
     faqs: [qa('ليه الإجراء ده بياخد وقت؟', 'Why does it take longer?', 'لأن النخاع بيتغذى من شرايين كتير صغيرة، وبنصوّر كل واحد فيهم بدقة.', 'Because many small arteries supply the spinal cord, and each one is imaged carefully.')],
   },
   {
     slug: 'vasospasm-treatment',
     icon: 'vasospasm',
-    title: t('علاج تقلص شرايين المخ بعد النزيف', 'Cerebral Vasospasm Treatment'),
+    title: t('علاج تقلص شرايين المخ بعد النزيف تحت الأم العنكبوتية', 'Cerebral Vasospasm Treatment after Subarachnoid Haemorrhage'),
     short: t('علاج انقباض شرايين المخ اللى ممكن يحصل بعد نزيف تمدد الشرايين، بالقسطرة المخية.', 'Treating the narrowing of brain arteries that can follow a ruptured aneurysm, by catheter.'),
     whatIs: t(
       'بعد نزيف تمدد شرايين المخ، الشرايين ممكن تنقبض فى الأيام اللى بعده وتقلل وصول الدم. لما الأدوية لوحدها مش كفاية، بنوصل بالقسطرة المخية للشريان وبنحقن دوا موسّع، أو نوسّعه ببالونة دقيقة.',

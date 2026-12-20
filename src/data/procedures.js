@@ -43,7 +43,7 @@ const baseProcedures = [
   {
     slug: 'carotid-stenting',
     icon: 'carotid',
-    title: { ar: 'دعامة الشريان السباتى المغذى للمخ', en: 'Carotid Artery Stenting for the Brain' },
+    title: { ar: 'دعامة الشريان السباتى المغذى للمخ', en: 'Carotid Artery Stenting' },
     short: {
       ar: 'فتح الضيق فى شريان الرقبة اللى بيغذى المخ، بدون جراحة مفتوحة.',
       en: 'Opening a narrowing in the neck artery that supplies the brain, without open surgery.',
@@ -177,7 +177,7 @@ const baseProcedures = [
   {
     slug: 'chronic-subdural-hematoma',
     icon: 'subdural',
-    title: { ar: 'نزيف المخ المزمن تحت الأم الجافية', en: 'Chronic Subdural Hematoma of the Brain (MMA Embolization)' },
+    title: { ar: 'نزيف المخ المزمن تحت الأم الجافية', en: 'Middle Meningeal Artery Embolization to Treat Chronic Subdural Hematoma' },
     short: {
       ar: 'قفل الشريان المغذى للنزيف المزمن بالقسطرة المخية، لتقليل فرصة رجوعه.',
       en: 'Closing the artery that feeds a chronic subdural bleed by catheter, to reduce the chance of recurrence.',

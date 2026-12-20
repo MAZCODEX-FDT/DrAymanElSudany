@@ -9,7 +9,6 @@ export const guideSections = [
     title: t('قبل الكشف', 'Before the consultation'),
     intro: t('الكشف الأول هو اللى بنفهم فيه الحالة كويس. كل ما تجيب ورق أكتر، كل ما الشرح يبقى أوضح.', 'The first visit is where we understand the case properly. The more papers you bring, the clearer the explanation.'),
     items: [
-      t('البطاقة الشخصية أو شهادة الميلاد للأطفال', 'National ID, or birth certificate for children'),
       t('كل الأشعة: رنين، مقطعية، أو قسطرة مخية سابقة. السى دى نفسه مع التقرير', 'All imaging: MRI, CT or previous angiography. The CD itself as well as the report'),
       t('آخر تحاليل، خصوصًا وظائف الكلى وصورة الدم والسيولة', 'Recent blood tests, especially kidney function, blood count and clotting'),
       t('الأدوية اللى بتاخدها، أو العلب نفسها لو أسهل', 'The medicines you take, or the boxes themselves if easier'),
@@ -23,10 +22,8 @@ export const guideSections = [
     title: t('الصيام قبل القسطرة المخية أو التخدير', 'Fasting before angiography or anaesthesia'),
     intro: t('دى القاعدة العامة. العيادة بتأكدلك المواعيد بالظبط قبل الإجراء بيوم.', 'This is the general rule. The clinic confirms your exact times the day before.'),
     items: [
-      t('آخر أكل تقيل قبل الإجراء بـ 6 ساعات على الأقل', 'Last solid meal at least 6 hours before the procedure'),
-      t('المية الصافية مسموحة لحد ساعتين قبل الميعاد، إلا لو العيادة قالت غير كده', 'Clear water is allowed up to 2 hours before, unless the clinic says otherwise'),
-      t('لو هيبقى فى تخدير كلى، الالتزام بالصيام ضرورى عشان سلامتك', 'If general anaesthesia is planned, fasting is essential for your safety'),
-      t('مريض السكر يسأل العيادة عن جرعة الصبح يوم الإجراء', 'Patients with diabetes should ask the clinic about the morning dose on the day'),
+      t('صيام زى رمضان بالظبط (لا أكل ولا شرب) من الليلة اللى قبل القسطرة المخية، أو على الأقل 6 ساعات قبلها', 'Fasting (like Ramadan fasting) from the day before, or at least 6 hours before the procedure'),
+      t('مريض السكر أو الضغط يسأل العيادة عن جرعة الصبح يوم القسطرة المخية', 'Patients with diabetes and hypertension should ask the clinic about the morning dose on the day'),
     ],
   },
   {

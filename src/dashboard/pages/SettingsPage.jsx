@@ -13,6 +13,7 @@ const CLINIC = [
   ['hours_en', 'ltr'],
   ['map_url', 'ltr'],
   ['review_url', 'ltr'],
+  ['phone2', 'ltr'],
   ['cath_phone', 'ltr'],
   ['directorate_url', 'ltr'],
   ['google_reviews', 'ltr'],
