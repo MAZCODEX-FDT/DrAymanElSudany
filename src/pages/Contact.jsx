@@ -18,7 +18,7 @@ export default function Contact() {
 
   const cards = [
     { key: 'whatsapp', icon: <WhatsAppIcon size={24} />, label: t('contact.whatsapp'), hint: t('contact.whatsappHint'), value: s.whatsapp || t('contact.openChat'), href: whatsappHref(s, lang), ext: !!s.whatsapp, onClick: () => track('whatsapp'), tone: 'bg-[#178245] text-white' },
-    s.phone && { key: 'call', icon: <Phone size={22} />, label: t('contact.call'), hint: t('contact.callHint'), value: s.phone, href: `tel:${s.phone.replace(/\s/g, '')}`, onClick: () => track('call'), tone: 'bg-deep text-linen' },
+    s.phone && { key: 'call', icon: <Phone size={22} />, label: t('contact.call'), hint: t('contact.callHint'), value: s.phone, href: `tel:${s.phone.replace(/\s/g, '')}`, numbers: [s.phone, s.phone2].filter(Boolean), onClick: () => track('call'), tone: 'bg-deep text-linen' },
     s.cath_phone && { key: 'cath', icon: <Phone size={22} />, label: t('contact.cath'), hint: t('contact.cathHint'), value: s.cath_phone, href: `tel:${s.cath_phone.replace(/\s/g, '')}`, onClick: () => track('call'), tone: 'bg-amber text-white' },
     s.website && { key: 'website', icon: <Globe size={22} />, label: t('contact.website'), hint: t('contact.websiteHint'), value: site, href: s.website, ext: true, tone: 'bg-calm text-linen' },
   ].filter(Boolean);
@@ -31,7 +31,21 @@ export default function Contact() {
 
       <section className="bg-linen py-20 sm:py-24">
         <AnimatedContent stagger={0.1} className={cn('mx-auto grid max-w-7xl gap-5 px-6 sm:grid-cols-2', cards.length >= 4 ? 'lg:grid-cols-4' : cards.length === 3 && 'lg:grid-cols-3')}>
-          {cards.map((c) => (
+          {cards.map((c) => c.numbers?.length > 1 ? (
+            // Two clinic numbers: the card holds one link per number.
+            <div key={c.key} className="flex flex-col rounded-3xl border border-deep/10 bg-white p-7">
+              <span className={cn('grid h-14 w-14 place-items-center rounded-2xl', c.tone)}>{c.icon}</span>
+              <p className="font-display mt-8 text-2xl text-deep">{c.label}</p>
+              <p className="mt-1 text-sm text-slate">{c.hint}</p>
+              <div className="mt-4 flex flex-col">
+                {c.numbers.map((n) => (
+                  <a key={n} href={`tel:${n.replace(/\s/g, '')}`} onClick={c.onClick} dir="ltr" style={{ textAlign: 'start' }} className="inline-flex min-h-11 items-center font-medium text-deep underline-offset-4 hover:underline">
+                    {n}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ) : (
             <a
               key={c.key}
               href={c.href}

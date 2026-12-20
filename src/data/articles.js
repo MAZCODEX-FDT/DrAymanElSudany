@@ -8,7 +8,7 @@ export const defaultArticles = [
     category_ar: 'القسطرة المخية',
     category_en: 'Angiography',
     title_ar: 'قسطرة المخ التشخيصية: إيه اللى بيحصل بالظبط؟',
-    title_en: 'Diagnostic brain angiography: what actually happens?',
+    title_en: 'Diagnostic cerebral angiography: what actually happens?',
     excerpt_ar: 'أكتر سؤال بنسمعه من الأهل: هى بتوجع؟ وهيبقى صاحى؟ هنا الخطوات ببساطة.',
     excerpt_en: 'The question families ask most: does it hurt, and will he be awake? Here are the steps, simply.',
     body_ar: `قسطرة المخ التشخيصية هى أدق طريقة نشوف بيها شرايين المخ من جوه. بنستخدمها لما الرنين أو المقطعية مش كفاية عشان ناخد قرار.
@@ -25,7 +25,7 @@ export const defaultArticles = [
 فترة راحة لكام ساعة، وبعدها الدكتور بيقعد مع الأهل ويشرح اللى ظهر والخطوة الجاية.
 
 كل حالة ليها تفاصيلها، والكلام ده عام. اسأل الدكتور عن حالتك أنت.`,
-    body_en: `Diagnostic brain angiography is the most precise way to see the brain's arteries from the inside. We use it when MRI or CT is not enough to make a decision.
+    body_en: `Diagnostic cerebral angiography is the most precise way to see the brain's arteries from the inside. We use it when MRI or CT is not enough to make a decision.
 
 ## Before
 The doctor reviews the imaging and blood tests, especially kidney function, and asks about any contrast allergy. He explains to the patient and family why it is needed and what the alternatives are.

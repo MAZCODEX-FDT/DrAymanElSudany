@@ -89,6 +89,7 @@ export const strings = {
     before: { ar: 'قبل', en: 'Before' },
     during: { ar: 'أثناء', en: 'During' },
     after: { ar: 'بعد', en: 'After' },
+    extra: { ar: 'العلاج بعد التشخيص', en: 'Treatment after diagnosis' },
     risky: { ar: 'هل هو خطير؟', en: 'Is it risky?' },
     cost: { ar: 'التكلفة بتتحدد على إيه؟', en: 'What determines the cost?' },
     faq: { ar: 'أسئلة عن الإجراء', en: 'Questions about this procedure' },

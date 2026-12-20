@@ -143,7 +143,7 @@ export const seoProcedures = {
   ),
   'chronic-subdural-hematoma': e(
     'علاج النزيف المزمن تحت الأم الجافية بالقسطرة المخية',
-    'Chronic Subdural Hematoma (MMA Embolization)',
+    'Middle Meningeal Artery Embolization to Treat Chronic Subdural Hematoma',
     'النزيف المزمن تحت الأم الجافية: الأعراض، وإزاى قسطرة مخية لغلق الشريان السحائى الأوسط (MMA) بتقلل فرصة رجوعه.',
     'Chronic subdural hematoma: the symptoms, and how middle meningeal artery (MMA) embolization helps lower the chance of it returning.',
     ['النزيف تحت الأم الجافية', 'نزيف مزمن على المخ', 'قسطرة مخية للشريان السحائى الأوسط'],
@@ -198,16 +198,16 @@ export const seoProcedures = {
     ['venous sinus stenting', 'idiopathic intracranial hypertension', 'IIH treatment']
   ),
   'spinal-angiography': e(
-    'قسطرة المخ والنخاع الشوكى التشخيصية',
+    'القسطرة التشخيصية والعلاجية على النخاع الشوكى',
     'Spinal Angiography',
-    'قسطرة المخ والنخاع الشوكى التشخيصية: إمتى بنحتاجها لتشخيص تشوهات أو ناسور فى شرايين النخاع.',
-    'Spinal angiography: when it is needed to diagnose malformations or fistulas in the spinal cord arteries.',
-    ['قسطرة المخ والنخاع الشوكى', 'قسطرة مخية تشخيصية للعمود الفقرى', 'ناسور النخاع'],
+    'القسطرة التشخيصية والعلاجية على النخاع الشوكى: إمتى بنحتاجها لتشخيص وعلاج تشوهات أو ناسور فى شرايين النخاع الشوكى.',
+    'Spinal angiography: when it is needed to diagnose and treat malformations or fistulas in the spinal cord arteries.',
+    ['قسطرة النخاع الشوكى', 'علاج تشوهات النخاع الشوكى', 'ناسور النخاع الشوكى'],
     ['spinal angiography', 'spinal AVM', 'spinal dural fistula']
   ),
   'vasospasm-treatment': e(
-    'علاج تقلص شرايين المخ بعد النزيف',
-    'Cerebral Vasospasm Treatment',
+    'علاج تقلص شرايين المخ بعد النزيف تحت الأم العنكبوتية',
+    'Cerebral Vasospasm Treatment after Subarachnoid Haemorrhage',
     'تقلص شرايين المخ بعد نزيف تمدد الشريان: ليه بيحصل، علاماته، وإزاى القسطرة المخية بتساعد فى علاجه.',
     'Cerebral vasospasm after aneurysm bleeding: why it happens, its signs, and how catheter treatment helps.',
     ['تقلص شرايين المخ', 'تقلص الشرايين بعد نزيف المخ', 'علاج التقلص بالقسطرة المخية'],

@@ -44,7 +44,7 @@ export function Milestone() {
                     maskRepeat: 'no-repeat',
                   }}
                 >
-                  <img src={imgSrc('images/dr-ayman-milestone.webp')} alt={t('brand.fullName')} width="760" height="1225" loading="lazy" className="absolute inset-x-0 bottom-0 mx-auto h-full w-auto max-w-none" />
+                  <img src={imgSrc('images/dr-ayman-milestone.webp')} alt={t('brand.fullName')} width="735" height="1225" loading="lazy" className="absolute inset-x-0 bottom-0 mx-auto h-full w-auto max-w-none" />
                 </div>
               </div>
             )}
