@@ -20,12 +20,12 @@ export default function About() {
   const en = lang === 'en';
   const intro = about.intro ? L(about.intro.body) : '';
   // Without an upload in Website > Images > about_doctor, the built-in seated photo is used.
-  const photo = media.about_doctor || { url: 'images/dr-ayman-seated.webp', alt: { ar: 'د. أيمن حسن السودانى', en: 'Dr. Ayman Hassan El-Sudany' } };
+  const photo = media.about_doctor || { url: 'images/dr-ayman-seated.webp?v=2', alt: { ar: 'د. أيمن حسن السودانى', en: 'Dr. Ayman Hassan El-Sudany' } };
 
   return (
     <>
       <Seo page="about" description={intro} />
-      <PageHero eyebrow={t('about.eyebrow')} title={t('about.title')} sub={intro} image={photo?.url} imageAlt={photo ? L(photo.alt) : ''} />
+      <PageHero eyebrow={t('about.eyebrow')} title={t('about.title')} sub={intro} image={photo?.url} imageAlt={photo ? L(photo.alt) : ''} imageClassName={media.about_doctor ? '' : 'rtl:-scale-x-100'} />
 
       {about.statement && L(about.statement.body) && (
         <section className="bg-linen py-24 sm:py-32">

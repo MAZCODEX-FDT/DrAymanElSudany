@@ -43,4 +43,20 @@ class DoctorEditsMigrationTest extends TestCase
         $this->assertSame('Associate Professor of Neurology at the Faculty of Medicine, Ain Shams University', DB::table('about')->value('title_en'));
         $this->assertSame('Diagnostic cerebral angiography: what actually happens?', DB::table('articles')->value('title_en'));
     }
+
+    public function test_doctor_titles_are_synced_by_order(): void
+    {
+        if (! is_file(database_path('data/seed.json'))) {
+            exec('cd '.escapeshellarg(base_path('..')).' && node scripts/seed-content.mjs 2>&1', $out, $code);
+        }
+        foreach (['دكتوراه طب المخ والأعصاب', 'استشارى أمراض المخ والأعصاب والعمود الفقرى', 'استشارى القسطرة المخية لعلاج جلطات ونزيف المخ', 'أستاذ مساعد بكلية الطب، جامعة عين شمس'] as $i => $t) {
+            DB::table('about')->insert(['kind' => 'credential', 'title_ar' => $t, 'title_en' => 'old', 'sort' => 30 + $i]);
+        }
+        (require database_path('migrations/2026_12_20_000001_sync_doctor_titles.php'))->up();
+
+        $rows = DB::table('about')->orderBy('sort')->get();
+        $this->assertSame('إستشارى أمراض المخ والأعصاب والعمود الفقرى', $rows[1]->title_ar);
+        $this->assertSame('Associate Professor of Neurology at the Faculty of Medicine, Ain Shams University', $rows[3]->title_en);
+        $this->assertSame('أستاذ م. بكلية الطب، جامعة عين شمس', $rows[3]->title_ar);
+    }
 }
