@@ -13,6 +13,12 @@ class DoctorEditsMigrationTest extends TestCase
 
     public function test_it_updates_live_content_and_keeps_dashboard_extras(): void
     {
+        // The migration reads database/data/seed.json, which `npm run build` writes; CI tests before building.
+        if (! is_file(database_path('data/seed.json'))) {
+            exec('cd '.escapeshellarg(base_path('..')).' && node scripts/seed-content.mjs 2>&1', $out, $code);
+            $this->assertSame(0, $code, implode("\n", $out));
+        }
+
         DB::table('procedures')->insert([
             'slug' => 'spinal-angiography', 'icon' => 'spinal', 'image' => 'uploads/x.webp', 'enabled' => true, 'sort' => 1,
             'content' => json_encode(['title' => ['ar' => 'قسطرة المخ والنخاع الشوكى التشخيصية', 'en' => 'Spinal Angiography'], 'faqs' => [['q' => ['ar' => 'س', 'en' => 'Q'], 'a' => ['ar' => 'ج', 'en' => 'A']]]], JSON_UNESCAPED_UNICODE),
