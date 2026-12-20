@@ -25,7 +25,7 @@ export default function About() {
   return (
     <>
       <Seo page="about" description={intro} />
-      <PageHero eyebrow={t('about.eyebrow')} title={t('about.title')} sub={intro} image={photo?.url} imageAlt={photo ? L(photo.alt) : ''} />
+      <PageHero eyebrow={t('about.eyebrow')} title={t('about.title')} sub={intro} image={photo?.url} imageAlt={photo ? L(photo.alt) : ''} imageClassName={media.about_doctor ? '' : 'rtl:-scale-x-100'} />
 
       {about.statement && L(about.statement.body) && (
         <section className="bg-linen py-24 sm:py-32">

@@ -6,7 +6,7 @@ import { cn } from '@/lib/cn';
 import { imgSrc } from '@/lib/content';
 
 /** Dark hero band for inner pages, with a slow drifting path line. */
-export function PageHero({ eyebrow, title, sub, children, className, image, imageAlt = '' }) {
+export function PageHero({ eyebrow, title, sub, children, className, image, imageAlt = '', imageClassName }) {
   const root = useRef(null);
   useGSAP(
     () => {
@@ -30,7 +30,7 @@ export function PageHero({ eyebrow, title, sub, children, className, image, imag
         </div>
         {image && (
           <div className="ph-fade lg:col-span-5">
-            <img src={imgSrc(image)} alt={imageAlt} className="aspect-[4/3] w-full rounded-[2rem] object-cover object-top lg:aspect-[4/5]" loading="eager" />
+            <img src={imgSrc(image)} alt={imageAlt} className={cn('aspect-[4/3] w-full rounded-[2rem] object-cover object-top lg:aspect-[4/5]', imageClassName)} loading="eager" />
           </div>
         )}
       </div>
