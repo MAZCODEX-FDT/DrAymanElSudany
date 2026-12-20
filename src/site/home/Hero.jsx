@@ -111,7 +111,7 @@ export function Hero() {
               height="1691"
               fetchPriority="high"
               alt={t('brand.fullName')}
-              className="h-photo relative block h-auto w-full"
+              className="h-photo relative block h-auto w-full rtl:-scale-x-100"
             />
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-deep to-transparent lg:hidden" />
             <HeroChips cutout className="hidden sm:block" />
