@@ -9,7 +9,7 @@ import { ProcedureIcon } from '@/components/ui/ProcedureIcon';
 import { CheckCircle2, PhoneCall, FileCheck2, Undo2 } from 'lucide-react';
 import { useLang } from '@/i18n';
 import { track } from '@/lib/api';
-import { trackLead, newEventId } from '@/lib/analytics';
+import { trackLead } from '@/lib/analytics';
 import { Seo } from '@/site/Seo';
 import { FormConsent } from '@/site/FormConsent';
 import { PageHero } from '@/site/PageHero';
@@ -52,7 +52,7 @@ export default function ForDoctors() {
   const submit = (e) => {
     e.preventDefault();
     track('whatsapp');
-    trackLead('referral', newEventId('lead'));
+    trackLead('referral');
     openWhatsApp(waLink);
     try {
       localStorage.setItem('aes-referrer', JSON.stringify({ docName: f.docName, docSpecialty: f.docSpecialty, docPhone: f.docPhone, docCity: f.docCity }));

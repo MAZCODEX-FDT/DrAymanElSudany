@@ -3,6 +3,10 @@
 Everything here is ready in the code with **empty placeholder IDs**. It switches on by itself once the accounts exist and the IDs are filled in.
 No patient details are ever sent to Google or Meta: only the kind of event, the page, and technical data (IP, browser, Meta's own cookies).
 
+> **Since 2026-12-29 the browser Pixel sends `PageView` only** (Pixel `2226963574841391`, built in; one saved in Settings wins).
+> `ViewContent`, `Contact` and `Lead` are not sent to Meta from the browser, and the server copy stays off while `META_CAPI_TOKEN` is empty.
+> The Meta columns below describe the earlier design.
+
 ## What is measured
 
 | Visitor action | GA4 event | Meta Pixel (browser) | Conversions API (server) | Dashboard |

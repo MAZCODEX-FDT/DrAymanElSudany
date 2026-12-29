@@ -3,6 +3,9 @@ import { getSettings } from './api';
 import { withBase } from './cn';
 import { CLINIC } from '@/data/clinic';
 
+// The clinic's own Meta Pixel, used while dashboard Settings has none.
+const PIXEL = '2226963574841391';
+
 const SettingsContext = createContext({});
 export const useSettings = () => useContext(SettingsContext);
 
@@ -13,7 +16,7 @@ export function SettingsProvider({ children }) {
     getSettings()
       .then((s) => {
         const filled = Object.fromEntries(Object.entries(s || {}).filter(([, v]) => v !== '' && v != null));
-        setSettings({ ...CLINIC, ...filled });
+        setSettings({ ...CLINIC, meta_pixel_id: PIXEL, ...filled });
       })
       .catch(() => {});
   }, []);

@@ -32,7 +32,7 @@ export function attribution() {
   }
 }
 
-/** One id per Pixel event, sent to both the browser Pixel and the server (Conversions API) so Meta counts it once. */
+/** One id per click or form, sent with the server-side event (Conversions API). */
 export function newEventId(prefix = 'ev') {
   const rnd = window.crypto?.randomUUID ? window.crypto.randomUUID().replace(/-/g, '') : Math.random().toString(36).slice(2) + Date.now().toString(36);
   return `${prefix}_${rnd}`.slice(0, 64);
@@ -61,7 +61,7 @@ export function initAnalytics({ ga_id, meta_pixel_id } = {}) {
     window.gtag('config', ga, { send_page_view: false });
   }
   if (px) {
-    /* Meta's standard loader, inlined */
+    /* Meta's standard loader, inlined. Meta gets page views only: no button, form or booking events (patient privacy). */
     const f = window;
     if (!f.fbq) {
       const n = (f.fbq = function fbq() {
@@ -77,6 +77,7 @@ export function initAnalytics({ ga_id, meta_pixel_id } = {}) {
       s.src = 'https://connect.facebook.net/en_US/fbevents.js';
       document.head.appendChild(s);
     }
+    f.fbq('set', 'autoConfig', false, px);
     f.fbq('init', px);
   }
   pageView(window.location.pathname);
@@ -86,29 +87,25 @@ export function pageView(path) {
   try {
     window.gtag?.('event', 'page_view', { page_path: path, page_location: window.location.href, procedure: procedureOf(path), article: articleOf(path) });
     window.fbq?.('track', 'PageView');
-    const p = procedureOf(path);
-    if (p) window.fbq?.('track', 'ViewContent', { content_category: 'procedure', content_ids: [p] });
   } catch {
     /* optional */
   }
 }
 
-/** WhatsApp, call and map taps. `eventId` matches the server-side Contact event. */
-export function trackAction(type, path = window.location.pathname, eventId) {
+/** WhatsApp, call and map taps. Sent to Google only. */
+export function trackAction(type, path = window.location.pathname) {
   try {
     window.gtag?.('event', `click_${type}`, { page_path: path, procedure: procedureOf(path), landing: attribution().landing });
-    if (type === 'whatsapp' || type === 'call') window.fbq?.('track', 'Contact', { content_category: type }, eventId ? { eventID: eventId } : undefined);
   } catch {
     /* optional */
   }
 }
 
-/** A booking or referral form was sent. `eventId` matches the server-side Lead event. */
-export function trackLead(kind, eventId) {
+/** A booking or referral form was sent. Sent to Google only. */
+export function trackLead(kind) {
   try {
     const a = attribution();
     window.gtag?.('event', 'generate_lead', { form: kind, landing: a.landing, procedure: procedureOf(a.landing || ''), source: a.utm_source || a.referrer || 'direct' });
-    window.fbq?.('track', 'Lead', { content_category: kind }, eventId ? { eventID: eventId } : undefined);
   } catch {
     /* optional */
   }
