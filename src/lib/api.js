@@ -159,7 +159,7 @@ export const publicTestimonials = () => call('GET', 'public-testimonials', {}, (
 /** Click tracking (WhatsApp, call, map, form). Fire and forget. */
 export function track(type, page = window.location.pathname) {
   const event_id = newEventId(type);
-  trackAction(type, page, event_id);
+  trackAction(type, page);
   call('POST', 'event', { body: { type, page, event_id } }, () => {
     db().events.push({ id: nextId(), type, page, created_at: now() });
     save();

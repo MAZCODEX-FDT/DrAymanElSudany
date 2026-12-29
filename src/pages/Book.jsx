@@ -4,7 +4,7 @@ import { useLang } from '@/i18n';
 import { useSettings, whatsappHref, openWhatsApp } from '@/lib/settings';
 import { useContent, imgSrc } from '@/lib/content';
 import { track } from '@/lib/api';
-import { trackLead, newEventId } from '@/lib/analytics';
+import { trackLead } from '@/lib/analytics';
 import { Link } from 'react-router-dom';
 import { Seo } from '@/site/Seo';
 import { FormConsent } from '@/site/FormConsent';
@@ -43,7 +43,7 @@ export default function Book() {
   const submit = (e) => {
     e.preventDefault();
     track('whatsapp');
-    trackLead('booking', newEventId('lead'));
+    trackLead('booking');
     openWhatsApp(waLink);
     setState('done');
   };
